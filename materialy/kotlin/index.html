@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta charset="UTF-8">
+  <title>Podstawy języka Kotlin</title>
+  <link rel="stylesheet" href="../../narzedzie/assets/material-icons.css">
+  <link rel="stylesheet" href="../../narzedzie/codelab-soft-brutalism.css">
+</head>
+<body>
+    <div class="codelab"
+      id="kotlin"
+      data-title="Podstawy języka Kotlin"
+      data-author="autor: Marcin Rodziewicz">
+
+      <section class="codelab-step" data-label="Wprowadzenie" data-duration="0">
+        <p>Kotlin to nowoczesny, statycznie typowany język programowania, oficjalnie wspierany przez Google do tworzenia aplikacji na Androida. Jest czytelny, zwięzły i w pełni interoperacyjny z Javą.</p>
+<h3 is-upgraded>Najważniejsze cechy</h3>
+<ul><li><strong>Zwięzłość</strong> – mniej kodu niż w Javie, brak zbędnych getterów/setterów.</li><li><strong>Bezpieczeństwo względem wartości null</strong> – system typów zapobiega wielu błędom z <code>null</code>.</li><li><strong>Współpraca z Javą</strong> – można korzystać z bibliotek Java i stopniowo migrować kod.</li></ul>
+      </section>
+    
+      <section class="codelab-step" data-label="Zmienne i typy danych" data-duration="0">
+        <h3 is-upgraded>Zmienne i stałe</h3>
+<p>W języku Kotlin do przechowywania danych używa się dwóch słów kluczowych: <code>val</code> i <code>var</code>.</p>
+<ul><li><strong>val</strong> – służy do deklarowania stałych (wartość nie może być zmieniona po przypisaniu). Odpowiada to zmiennym tylko do odczytu (read-only).</li><li><strong>var</strong> – służy do deklarowania zmiennych (wartość można zmieniać dowolnie w trakcie działania programu).</li></ul>
+<p><strong>Przykłady:</strong></p>
+<pre><code class="language-kotlin">val pi = 3.14           // stała, nie można przypisać nowej wartości
+var counter = 0         // zmienna, można zmieniać wartość
+
+counter = 5             // OK
+// pi = 3.1415          // Błąd kompilacji!
+</code></pre>
+<ul><li>Typ zmiennej jest zazwyczaj domniemywany automatycznie, ale można go podać jawnie:</li></ul>
+<pre><code class="language-kotlin">val name: String = &quot;Android&quot;
+var age: Int = 20
+</code></pre>
+<ul><li>Można zadeklarować zmienną bez inicjalizacji, ale wtedy należy podać typ:</li></ul>
+<pre><code class="language-kotlin">var result: Int
+result = 42
+</code></pre>
+<p><strong>Dobre praktyki:</strong></p>
+<ul><li>Warto używać <code>val</code> zawsze, gdy wartość się nie zmienia – kod jest wtedy bezpieczniejszy i bardziej czytelny.</li><li>Warto używać <code>var</code> tylko wtedy, gdy wartość zmiennej faktycznie się zmienia.</li></ul>
+<p>Zmienne i stałe w języku Kotlin są podstawą do pracy z danymi w aplikacjach Android.</p>
+<h3 is-upgraded>Podstawowe typy danych</h3>
+<ul><li><code>Int</code>, <code>Long</code>, <code>Double</code>, <code>Float</code> – liczby</li><li><code>Boolean</code> – wartości logiczne (<code>true</code>/<code>false</code>)</li><li><code>String</code> – tekst</li><li><code>Char</code> – pojedynczy znak</li><li><code>List</code>, <code>MutableList</code>, <code>Set</code>, <code>Map</code> – kolekcje</li></ul>
+<pre><code class="language-kotlin">val number: Int = 42
+val text: String = &quot;Hello&quot;
+val list: List&lt;String&gt; = listOf(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;)
+</code></pre>
+      </section>
+    
+      <section class="codelab-step" data-label="Operatory" data-duration="0">
+        <p>Kotlin udostępnia standardowe operatory znane z innych języków programowania, a także kilka operatorów specyficznych, ułatwiających pracę z zakresami i wartościami nullable.</p>
+<h3 is-upgraded>Operatory arytmetyczne</h3>
+<ul><li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> – dodawanie, odejmowanie, mnożenie, dzielenie, reszta z dzielenia</li></ul>
+<pre><code class="language-kotlin">val a = 10
+val b = 3
+println(a + b) // 13
+println(a - b) // 7
+println(a * b) // 30
+println(a / b) // 3  (dzielenie liczb całkowitych zwraca wynik całkowity)
+println(a % b) // 1
+</code></pre>
+<h3 is-upgraded>Operatory przypisania</h3>
+<ul><li><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></li></ul>
+<pre><code class="language-kotlin">var counter = 10
+counter += 5   // counter = counter + 5 -&gt; 15
+counter -= 3   // 12
+counter *= 2   // 24
+counter /= 4   // 6
+counter %= 4   // 2
+</code></pre>
+<h3 is-upgraded>Operatory porównania</h3>
+<ul><li><code>==</code> / <code>!=</code> – równość/nierówność wartości (porównanie strukturalne)</li><li><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> – porównanie wartości</li><li><code>===</code> / <code>!==</code> – porównanie referencyjne (czy to ten sam obiekt w pamięci)</li></ul>
+<pre><code class="language-kotlin">val x = 5
+val y = 8
+println(x == y)  // false
+println(x != y)  // true
+println(x &lt; y)   // true
+
+val a = &quot;kotlin&quot;
+val b = &quot;kotlin&quot;
+println(a == b)  // true - te same wartości
+</code></pre>
+<h3 is-upgraded>Operatory logiczne</h3>
+<ul><li><code>&amp;&amp;</code> – i (AND), <code>||</code> – lub (OR), <code>!</code> – negacja (NOT)</li></ul>
+<pre><code class="language-kotlin">val age = 20
+val hasId = true
+
+if (age &gt;= 18 &amp;&amp; hasId) {
+    println(&quot;Wstęp dozwolony&quot;)
+}
+
+val isMinor = !(age &gt;= 18) // false
+</code></pre>
+<p><strong>Uwaga:</strong> Kotlin udostępnia też funkcje infiksowe <code>and</code> i <code>or</code>, które w odróżnieniu od <code>&amp;&amp;</code> i <code>||</code> nie stosują leniwej ewaluacji (<em>short-circuit</em>) – zawsze obliczają obie strony wyrażenia:</p>
+<pre><code class="language-kotlin">fun checkA(): Boolean { println(&quot;checkA&quot;); return false }
+fun checkB(): Boolean { println(&quot;checkB&quot;); return true }
+
+checkA() &amp;&amp; checkB()   // &quot;checkA&quot; – checkB() nie jest wywoływane (wynik znany po lewej stronie)
+checkA() and checkB()  // &quot;checkA&quot;, &quot;checkB&quot; – obie funkcje są wywoływane
+</code></pre>
+<h3 is-upgraded>Operatory inkrementacji i dekrementacji</h3>
+<ul><li><code>++</code> – zwiększenie wartości o 1, <code>--</code> – zmniejszenie wartości o 1</li></ul>
+<pre><code class="language-kotlin">var i = 0
+i++ // i = 1
+i-- // i = 0
+</code></pre>
+<h3 is-upgraded>Inne operatory</h3>
+<p>Kotlin definiuje też kilka operatorów opisanych szerzej w innych krokach:</p>
+<ul><li><code>..</code> – tworzenie zakresu (krok „Ciągi znaków i warunki”)</li><li><code>in</code> / <code>!in</code> – sprawdzenie przynależności do zakresu lub kolekcji, np. <code>x in 1..10</code></li><li><code>?.</code>, <code>?:</code>, <code>!!</code>, <code>as?</code> – operatory obsługi wartości nullable (krok „Null safety, lateinit i by lazy”)</li></ul>
+      </section>
+    
+      <section class="codelab-step" data-label="Ciągi znaków i warunki" data-duration="0">
+        <h3 is-upgraded>Ciągi znaków</h3>
+<ul><li><strong>Łączenie:</strong> Ciągi znaków można łączyć za pomocą operatora <code>+</code>:</li></ul>
+<pre><code class="language-kotlin">val name = &quot;Jan&quot;
+val greeting = &quot;Cześć, &quot; + name + &quot;!&quot;
+</code></pre>
+<ul><li><strong>Interpolacja:</strong> Najczęściej używany sposób – wstawianie wartości zmiennych bezpośrednio do tekstu za pomocą <code>$</code>:</li></ul>
+<pre><code class="language-kotlin">val name = &quot;Jan&quot;
+val greeting = &quot;Cześć, $name!&quot;
+val age = 20
+val info = &quot;Masz ${age + 1} lat&quot;
+</code></pre>
+<ul><li><strong>Podstawowe operacje na ciągach znaków:</strong></li><li><code>length</code> – długość tekstu: <code>val length = text.length</code></li><li><code>uppercase()</code>, <code>lowercase()</code> – zmiana wielkości liter: <code>text.uppercase()</code></li><li><code>substring()</code> – wycinanie fragmentu: <code>text.substring(0, 3)</code></li><li><code>replace()</code> – zamiana fragmentu: <code>text.replace(&quot;a&quot;, &quot;b&quot;)</code></li><li><code>contains()</code> – sprawdzenie, czy tekst zawiera podciąg: <code>text.contains(&quot;kot&quot;)</code></li><li><code>split()</code> – dzielenie na części: <code>&quot;a,b,c&quot;.split(&quot;,&quot;)</code></li><li><code>trim()</code> – usuwanie białych znaków z początku i końca: <code>text.trim()</code></li></ul>
+<ul><li><strong>Porównywanie ciągów znaków:</strong></li><li>Standardowe porównanie: <code>a == b</code></li><li>Porównanie bez rozróżniania wielkości liter: <code>a.equals(b, ignoreCase = true)</code></li></ul>
+<ul><li><strong>Konwersja innych typów na ciąg znaków:</strong></li></ul>
+<pre><code class="language-kotlin">val number = 123
+val text = number.toString()
+</code></pre>
+<h3 is-upgraded>Wyrażenia warunkowe</h3>
+<ul><li><strong>if / else</strong> – jak w Javie, ale może być też wyrażeniem (zwraca wartość)</li><li><strong>when</strong> – rozbudowana wersja switch</li></ul>
+<pre><code class="language-kotlin">val x = 10
+
+when (x) {
+    1 -&gt; println(&quot;jeden&quot;)
+    in 2..10 -&gt; println(&quot;od 2 do 10&quot;)
+    else -&gt; println(&quot;inne&quot;)
+}
+</code></pre>
+<p><strong>Wskazówka:</strong> Wyrażenia warunkowe &quot;mają&quot; wartość:</p>
+<pre><code class="language-kotlin">val x = 10
+val result = if (x &gt; 5) &quot;duże&quot; else &quot;małe&quot;
+
+val isBig = x &gt; 5
+</code></pre>
+<h4 is-upgraded>Zakresy (range)</h4>
+<ul><li>tworzone za pomocą operatora <code>..</code> (np. <code>1..10</code>).</li><li>Można użyć <code>downTo</code>, <code>until</code>, <code>step</code> do sterowania zakresem.</li><li>Zakresy są często wykorzystywane w pętlach, ale także w warunkach (<code>if (x in 1..10)</code>).</li></ul>
+<p><strong>Przykład użycia zakresu w warunku:</strong></p>
+<pre><code class="language-kotlin">val age = 18
+if (age in 13..19) {
+    println(&quot;Nastolatek&quot;)
+}
+</code></pre>
+      </section>
+    
+      <section class="codelab-step" data-label="Pętle" data-duration="0">
+        <p>W języku Kotlin można korzystać z różnych rodzajów pętli, a także z wygodnych zakresów (range):</p>
+<ul><li><strong>Pętla for z zakresem:</strong></li></ul>
+<pre><code class="language-kotlin">for (i in 1..5) { // od 1 do 5 włącznie
+    println(i)
+}
+for (i in 5 downTo 1) { // od 5 do 1 w dół
+    println(i)
+}
+for (i in 1 until 5) { // od 1 do 4 (5 wyłączone)
+    println(i)
+}
+for (i in 0..10 step 2) { // co 2
+    println(i)
+}
+</code></pre>
+<ul><li><strong>Pętla for po kolekcji:</strong></li></ul>
+<pre><code class="language-kotlin">val list = listOf(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;)
+for (element in list) {
+    println(element)
+}
+</code></pre>
+<ul><li><strong>Pętla while:</strong></li></ul>
+<pre><code class="language-kotlin">var counter = 0
+while (counter &lt; 3) {
+    println(counter)
+    counter++
+}
+</code></pre>
+<ul><li><strong>Pętla do while:</strong></li></ul>
+<pre><code class="language-kotlin">var counter = 0
+do {
+    println(counter)
+    counter++
+} while (counter &lt; 3)
+</code></pre>
+<ul><li><strong>Pętla repeat:</strong></li></ul>
+<pre><code class="language-kotlin">var counter = 0
+repeat(5){
+  println(counter)
+  counter++
+}
+</code></pre>
+      </section>
+    
+      <section class="codelab-step" data-label="Funkcje i lambdy" data-duration="0">
+        <h3 is-upgraded>Funkcje</h3>
+<p>Funkcje w języku Kotlin są podstawowym sposobem organizacji kodu. Pozwalają na wielokrotne użycie logiki, przekazywanie parametrów i zwracanie wartości.</p>
+<pre><code class="language-kotlin">fun add(a: Int, b: Int): Int {
+    return a + b
+}
+
+// Funkcja jako wyrażenie (skrótowa forma):
+fun greet(name: String) = &quot;Cześć, $name!&quot;
+</code></pre>
+<h4 is-upgraded>Rodzaje argumentów funkcji</h4>
+<ul><li><strong>Argumenty domyślne:</strong> Parametrom można przypisać domyślną wartość.</li></ul>
+<pre><code class="language-kotlin">fun greet(name: String = &quot;Gość&quot;) {
+    println(&quot;Cześć, $name!&quot;)
+}
+greet() // Cześć, Gość!
+greet(&quot;Anna&quot;) // Cześć, Anna!
+</code></pre>
+<ul><li><strong>Argumenty nazwane:</strong> Argumenty można przekazywać po nazwie, co zwiększa czytelność. Nie trzeba też przejmować się kolejnością argumentów.</li></ul>
+<pre><code class="language-kotlin">fun order(name: String, quantity: Int, urgent: Boolean = false) { /* ... */ }
+order(name = &quot;Kawa&quot;, quantity = 2, urgent = true)
+</code></pre>
+<ul><li><strong>Argumenty vararg:</strong> Pozwalają przekazać dowolną liczbę argumentów tego samego typu.</li></ul>
+<pre><code class="language-kotlin">fun sum(vararg numbers: Int): Int = numbers.sum()
+val result = sum(1, 2, 3, 4) // 10
+</code></pre>
+<h4 is-upgraded>Nazewnictwo funkcji</h4>
+<ul><li>Nazwy funkcji powinny być czasownikami w trybie oznajmującym, np. <code>add</code>, <code>sendEmail</code>, <code>fetchData</code>.</li><li>Funkcje zwracające wartość logiczną często zaczynają się od <code>is</code>, <code>has</code>, <code>can</code>, np. <code>isActive()</code>, <code>hasPermission()</code>, <code>canEdit()</code>.</li><li>Nazwy powinny być krótkie, ale opisowe.</li></ul>
+<h3 is-upgraded>Funkcje lambda</h3>
+<p>Funkcje lambda to krótkie, anonimowe funkcje, które można przypisać do zmiennej lub przekazać jako argument do innej funkcji.</p>
+<ul><li><strong>Podstawowa składnia funkcji lambda</strong>:</li></ul>
+<pre><code class="language-kotlin">{ parametry -&gt; ciało }   // ogólna składnia
+{ x: Int -&gt; x * 2 }      // przykład: lambda podwajająca liczbę
+</code></pre>
+<ul><li><strong>Lambda bez parametrów:</strong></li></ul>
+<pre><code class="language-kotlin">val greeting = { println(&quot;Cześć!&quot;) }
+greeting() // wypisze: Cześć!
+</code></pre>
+<ul><li><strong>Lambda z jednym parametrem:</strong></li></ul>
+<pre><code class="language-kotlin">val double = { x: Int -&gt; x * 2 }
+println(double(5)) // wypisze: 10
+</code></pre>
+<ul><li><strong>Lambda jako argument funkcji:</strong></li></ul>
+<pre><code class="language-kotlin">fun execute(action: () -&gt; Unit) {
+    action()
+}
+
+execute { println(&quot;To jest lambda!&quot;) }
+</code></pre>
+<ul><li><strong>Domyślny parametr <code>it</code>:</strong> gdy lambda przyjmuje dokładnie jeden parametr i nie nadano mu jawnej nazwy, można odwołać się do niego przez <code>it</code>:</li></ul>
+<pre><code class="language-kotlin">val double = { x: Int -&gt; x * 2 }   // jawna nazwa parametru: x
+val double2: (Int) -&gt; Int = { it * 2 } // to samo, z użyciem it
+
+val numbers = listOf(1, 2, 3, 4)
+val even = numbers.filter { it % 2 == 0 }  // it = bieżący element listy
+val doubled = numbers.map { it * 2 }        // it = bieżący element listy
+</code></pre>
+      </section>
+    
+      <section class="codelab-step" data-label="Kolekcje" data-duration="0">
+        <p>Kotlin oferuje wygodne i bezpieczne kolekcje, które są szeroko wykorzystywane w aplikacjach Android. Najczęściej używane typy kolekcji to:</p>
+<ul><li><strong>List</strong> – lista tylko do odczytu (niemutowalna)</li><li><strong>MutableList</strong> – lista, którą można modyfikować (dodawać, usuwać elementy)</li><li><strong>Set</strong> / <strong>MutableSet</strong> – zbiór unikalnych elementów</li><li><strong>Map</strong> / <strong>MutableMap</strong> – para klucz-wartość</li><li><strong>Array</strong> - tablica z możliwością dostępu do elementów po indeksie (zalecane jest stosowanie List)</li></ul>
+<p><strong>Przykłady deklaracji:</strong></p>
+<pre><code class="language-kotlin">val list = listOf(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;)                  // niemutowalna lista
+val mutableList = mutableListOf(1, 2, 3)          // mutowalna lista
+val set = setOf(&quot;kot&quot;, &quot;pies&quot;, &quot;kot&quot;)             // zbiór (duplikaty ignorowane)
+val map = mapOf(&quot;klucz&quot; to 1, &quot;drugi&quot; to 2)       // mapa tylko do odczytu
+val mutableMap = mutableMapOf(&quot;a&quot; to 1, &quot;b&quot; to 2)
+</code></pre>
+<p><strong>Podstawowe operacje na kolekcjach:</strong></p>
+<ul><li>Odczyt elementu z listy: <code>list[0]</code></li><li>Dodanie elementu do mutowalnej listy: <code>mutableList.add(4)</code></li><li>Usunięcie elementu: <code>mutableList.remove(2)</code></li><li>Sprawdzenie, czy lista zawiera element: <code>list.contains(&quot;A&quot;)</code></li><li>Iteracja po kolekcji:</li></ul>
+<pre><code class="language-kotlin">for (element in list) {
+    println(element)
+}
+</code></pre>
+<p><strong>Wyrażenia lambda i kolekcje:</strong> Kotlin pozwala na wygodne przetwarzanie kolekcji za pomocą funkcji wyższego rzędu i lambd. Poniżej najczęściej używane funkcje:</p>
+<p>Przekazywana lambda przyjmuje jeden argument (element kolekcji) i musi zwracać <code>Boolean</code>:</p>
+<ul><li><strong><code>filter</code></strong> — zwraca nową kolekcję zawierającą tylko elementy spełniające warunek.</li></ul>
+<pre><code class="language-kotlin">// składnia ogólna:
+kolekcja.filter { element -&gt; warunek_zwracający_Boolean }
+
+val numbers = listOf(1, 2, 3, 4, 5, 6)
+
+// pełny zapis — parametr lambdy nazwany jawnie jako &quot;number&quot;:
+val even = numbers.filter { number -&gt; number % 2 == 0 }   // [2, 4, 6]
+
+// skrócony zapis — &quot;it&quot; to niejawna nazwa jedynego parametru lambdy;
+// Kotlin pozwala go pominąć, gdy lambda przyjmuje dokładnie jeden argument
+val evenShort = numbers.filter { it % 2 == 0 }            // [2, 4, 6]
+
+data class Product(val name: String, val price: Double)
+val products = listOf(Product(&quot;Sok&quot;, 3.99), Product(&quot;Kawa&quot;, 12.99), Product(&quot;Herbata&quot;, 6.49))
+
+// to samo zastosowane do listy obiektów:
+val cheap = products.filter { product -&gt; product.price &lt; 7.0 }  // [Sok, Herbata]
+val cheapShort = products.filter { it.price &lt; 7.0 }              // [Sok, Herbata]
+</code></pre>
+<p>Lambda przyjmuje element i zwraca dowolną wartość — typ wynikowej listy zależy od tego, co lambda zwraca:</p>
+<ul><li><strong><code>map</code></strong> — przekształca każdy element kolekcji i zwraca nową listę wyników.</li></ul>
+<pre><code class="language-kotlin">// składnia ogólna:
+kolekcja.map { element -&gt; przekształcona_wartość }
+
+val numbers = listOf(1, 2, 3, 4, 5)
+val doubled = numbers.map { it * 2 }                // [2, 4, 6, 8, 10]
+
+// map może zmienić też typ elementów:
+val products = listOf(Product(&quot;Sok&quot;, 3.99), Product(&quot;Kawa&quot;, 12.99))
+val names = products.map { it.name }                // [&quot;Sok&quot;, &quot;Kawa&quot;]  (List&lt;String&gt;)
+val prices = products.map { it.price }              // [3.99, 12.99]    (List&lt;Double&gt;)
+</code></pre>
+<ul><li><strong><code>forEach</code></strong> — wykonuje operację dla każdego elementu (nie zwraca wartości):</li></ul>
+<pre><code class="language-kotlin">val products = listOf(&quot;Kawa&quot;, &quot;Herbata&quot;, &quot;Sok&quot;)
+products.forEach { println(&quot;Produkt: $it&quot;) }
+</code></pre>
+<ul><li><strong><code>any</code> / <code>all</code> / <code>none</code></strong> — sprawdzają, czy warunek jest spełniony:</li></ul>
+<pre><code class="language-kotlin">val numbers = listOf(1, 2, 3, 4, 5)
+println(numbers.any { it &gt; 4 })   // true  — przynajmniej jeden &gt; 4
+println(numbers.all { it &gt; 0 })   // true  — wszystkie &gt; 0
+println(numbers.none { it &gt; 10 }) // true  — żaden nie &gt; 10
+</code></pre>
+<ul><li><strong><code>find</code> / <code>firstOrNull</code></strong> — zwraca pierwszy element spełniający warunek lub <code>null</code>:</li></ul>
+<pre><code class="language-kotlin">val numbers = listOf(1, 2, 3, 4, 5)
+val first = numbers.find { it &gt; 3 }       // 4
+val missing = numbers.find { it &gt; 10 }    // null
+val sameAsFind = numbers.firstOrNull { it &gt; 3 }  // 4 (firstOrNull działa tak samo jak find)
+</code></pre>
+<p>Lambda zwraca klucz sortowania (wartość porównywalną, np. <code>Int</code>, <code>String</code>, <code>Double</code>):</p>
+<ul><li><strong><code>sortedBy</code> / <code>sortedByDescending</code></strong> — sortuje kolekcję według wybranej właściwości.</li></ul>
+<pre><code class="language-kotlin">// składnia ogólna:
+kolekcja.sortedBy { element -&gt; klucz_sortowania }
+
+data class Product(val name: String, val price: Double)
+val products = listOf(Product(&quot;Sok&quot;, 3.99), Product(&quot;Kawa&quot;, 12.99), Product(&quot;Herbata&quot;, 6.49))
+
+val byPrice = products.sortedBy { it.price }
+// [Sok(3.99), Herbata(6.49), Kawa(12.99)]
+
+val byName = products.sortedBy { it.name }
+// [Herbata, Kawa, Sok]  (alfabetycznie)
+
+val byPriceDesc = products.sortedByDescending { it.price }
+// [Kawa(12.99), Herbata(6.49), Sok(3.99)]
+</code></pre>
+<p>Lambda zwraca klucz grupowania — wszystkie elementy z tym samym kluczem trafiają do jednej listy:</p>
+<ul><li><strong><code>groupBy</code></strong> — grupuje elementy według klucza, zwraca <code>Map&lt;K, List&lt;V&gt;&gt;</code>.</li></ul>
+<pre><code class="language-kotlin">// składnia ogólna:
+kolekcja.groupBy { element -&gt; klucz_grupy }   // → Map&lt;TypKlucza, List&lt;TypElementu&gt;&gt;
+
+data class Product(val name: String, val category: String, val price: Double)
+val products = listOf(
+    Product(&quot;Kawa&quot;, &quot;napój&quot;, 12.99),
+    Product(&quot;Herbata&quot;, &quot;napój&quot;, 6.49),
+    Product(&quot;Chleb&quot;, &quot;pieczywo&quot;, 4.99),
+    Product(&quot;Bułka&quot;, &quot;pieczywo&quot;, 1.50)
+)
+
+val byCategory = products.groupBy { it.category }
+// { &quot;napój&quot; -&gt; [Kawa, Herbata], &quot;pieczywo&quot; -&gt; [Chleb, Bułka] }
+
+// dostęp do konkretnej grupy:
+val drinks = byCategory[&quot;napój&quot;]   // [Kawa, Herbata]
+</code></pre>
+<ul><li><strong>Łączenie operacji w łańcuch:</strong></li></ul>
+<pre><code class="language-kotlin">val numbers = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+val result = numbers
+    .filter { it % 2 == 0 }   // [2, 4, 6, 8, 10]
+    .map { it * it }           // [4, 16, 36, 64, 100]
+    .sum()                     // 220
+</code></pre>
+<p><strong>Wskazówki:</strong></p>
+<ul><li>Domyślnie kolekcje są niemutowalne — jeśli zachodzi potrzeba modyfikacji kolekcji, należy użyć typu <code>MutableList</code>, <code>MutableSet</code> lub <code>MutableMap</code>.</li><li>Operacje na kolekcjach (<code>filter</code>, <code>map</code> itp.) nie modyfikują oryginalnej kolekcji — zwracają nową.</li></ul>
+      </section>
+    
+      <section class="codelab-step" data-label="Null safety, lateinit i by lazy" data-duration="0">
+        <h3 is-upgraded>Null safety</h3>
+<p>Null safety to jedna z najważniejszych cech języka Kotlin, która pomaga unikać błędów związanych z wartością <code>null</code> (tzw. NullPointerException).</p>
+<ul><li><strong>Domyślnie zmienne nie mogą być nullem:</strong></li></ul>
+<pre><code class="language-kotlin">var text: String = &quot;Hello&quot;
+text = null // Błąd kompilacji!
+</code></pre>
+<ul><li><strong>Aby zmienna mogła przyjmować wartość null, należy dodać znak zapytania do typu:</strong></li></ul>
+<pre><code class="language-kotlin">var text: String? = null
+text = &quot;Cześć&quot;
+</code></pre>
+<p>Pozwala wywołać metodę lub uzyskać właściwość tylko, jeśli obiekt nie jest nullem.</p>
+<ul><li><strong>Bezpieczne wywołanie (safe call operator <code>?.</code>):</strong></li></ul>
+<pre><code class="language-kotlin">println(text?.length) // jeśli text == null, wynik to null, nie ma błędu
+</code></pre>
+<p>Pozwala ustawić wartość domyślną, gdy zmienna jest nullem.</p>
+<ul><li><strong>Operator Elvis (<code>?:</code>):</strong></li></ul>
+<pre><code class="language-kotlin">val length = text?.length ?: 0 // jeśli text == null, length = 0
+</code></pre>
+<p>Rzuca wyjątek, jeśli zmienna jest nullem (należy stosować tylko wtedy, gdy mamy pewność, że obiekt nie jest null).</p>
+<ul><li><strong>Wymuszenie nie-null (<code>!!</code>):</strong></li></ul>
+<pre><code class="language-kotlin">val length = text!!.length // jeśli text == null, zostanie rzucony wyjątek NullPointerException
+</code></pre>
+<p>Zwraca null, jeśli rzutowanie się nie powiedzie.</p>
+<ul><li><strong>Bezpieczne rzutowanie (<code>as?</code>):</strong></li></ul>
+<pre><code class="language-kotlin">val obj: Any = &quot;tekst&quot;
+val text: String? = obj as? String  // &quot;tekst&quot;
+val number: Int? = obj as? Int       // null (rzutowanie się nie powiodło)
+</code></pre>
+<ul><li><strong>Przykład praktyczny:</strong></li></ul>
+<pre><code class="language-kotlin">fun showLength(text: String?) {
+    println(&quot;Długość: ${text?.length ?: &quot;brak tekstu&quot;}&quot;)
+}
+showLength(&quot;Kotlin&quot;) // Długość: 6
+showLength(null)     // Długość: brak tekstu
+</code></pre>
+<p><strong>Wskazówki:</strong></p>
+<ul><li>Warto unikać zmiennych nullable, jeśli nie jest to konieczne.</li><li>Null safety sprawia, że kod jest bezpieczniejszy i łatwiejszy w utrzymaniu, co jest szczególnie ważne w aplikacjach Android.</li></ul>
+<h3 is-upgraded><code>lateinit</code> i <code>by lazy</code></h3>
+<p>W języku Kotlin zmienne wymagają inicjalizacji przy deklaracji. Istnieją jednak dwa mechanizmy pozwalające odłożyć inicjalizację na później.</p>
+<h4 is-upgraded><code>lateinit</code></h4>
+<p>Słowo kluczowe <code>lateinit</code> stosuje się do zmiennych <code>var</code> typów nieopcjonalnych (non-null), gdy inicjalizacja nie może nastąpić w momencie deklaracji, lecz zostanie wykonana przed pierwszym użyciem. Działa wyłącznie dla typów obiektowych (nie dla <code>Int</code>, <code>Boolean</code> itp.).</p>
+<pre><code class="language-kotlin">class UserRepository {
+    lateinit var database: Database  // zainicjalizowana później, np. przez framework DI
+
+    fun setup(db: Database) {
+        database = db
+    }
+
+    fun findUser(id: Int) = database.query(id)
+}
+</code></pre>
+<ul><li>Próba odczytu zmiennej <code>lateinit</code> przed inicjalizacją rzuca wyjątek <code>UninitializedPropertyAccessException</code>.</li><li>Można sprawdzić, czy zmienna była już zainicjalizowana: <code>::database.isInitialized</code>.</li></ul>
+<h4 is-upgraded><code>by lazy</code></h4>
+<p>Delegacja <code>by lazy</code> służy do <strong>leniwej inicjalizacji</strong> zmiennych <code>val</code> — wartość jest obliczana dopiero przy pierwszym odczycie, a następnie zapamiętywana.</p>
+<pre><code class="language-kotlin">val processedData: List&lt;String&gt; by lazy {
+    println(&quot;Inicjalizacja listy...&quot;)
+    listOf(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;).map { it.lowercase() }
+}
+
+// Blok lazy nie jest jeszcze uruchomiony
+println(processedData) // dopiero teraz następuje inicjalizacja
+println(processedData) // drugi raz: wynik zapamiętany, blok nie uruchamia się ponownie
+</code></pre>
+<p><strong>Porównanie:</strong></p>
+<table><thead><tr><th>Cecha</th><th><code>lateinit</code></th><th><code>by lazy</code></th></tr></thead><tbody><tr><td>Typ zmiennej</td><td><code>var</code></td><td><code>val</code></td></tr><tr><td>Inicjalizacja</td><td>ręczna, w dowolnym miejscu</td><td>automatyczna, przy pierwszym użyciu</td></tr><tr><td>Dozwolone typy</td><td>tylko obiektowe</td><td>wszystkie</td></tr><tr><td>Bezpieczeństwo wątkowe</td><td>nie</td><td>domyślnie tak</td></tr></tbody></table>
+      </section>
+    
+      <section class="codelab-step" data-label="Klasy i dziedziczenie" data-duration="0">
+        <h3 is-upgraded>Klasy</h3>
+<p>W języku Kotlin klasy są podstawowym sposobem definiowania własnych typów danych.</p>
+<h4 is-upgraded>Nazewnictwo klas</h4>
+<ul><li>Nazwy klas w języku Kotlin powinny być w stylu <strong>PascalCase</strong> – każde słowo zaczyna się wielką literą, bez podkreśleń, np. <code>User</code>, <code>MainActivity</code>, <code>ProductItem</code>.</li><li>Nazwa klasy powinna jasno opisywać, co reprezentuje dana klasa (np. <code>User</code>, <code>Order</code>, <code>LoginViewModel</code>).</li><li>Dla klas danych (<code>data class</code>) należy stosować te same zasady – nazwa powinna być rzeczownikiem.</li><li>Zaleca się unikanie skrótów i nieczytelnych nazw – kod powinien być samoopisujący się.</li><li>Dla obiektów singleton (<code>object</code>) i obiektów companion również należy stosować PascalCase, np. <code>Logger</code>, <code>DatabaseHelper</code>.</li></ul>
+<p><strong>Przykłady dobrego nazewnictwa:</strong></p>
+<pre><code class="language-kotlin">class UserProfile
+data class ProductItem(val name: String, val price: Double)
+object NetworkManager
+</code></pre>
+<p><strong>Przykłady złego nazewnictwa:</strong></p>
+<pre><code class="language-kotlin">class userprofile
+class product_item
+object networkmanager
+</code></pre>
+<p>Dobre nazewnictwo klas ułatwia czytanie, testowanie i utrzymanie kodu w większych projektach Android.</p>
+<ul><li><strong>Zwykła klasa:</strong></li></ul>
+<pre><code class="language-kotlin">class Person(val name: String, var age: Int)
+val jan = Person(&quot;Jan&quot;, 30)
+println(jan.name) // Jan
+jan.age = 31
+</code></pre>
+<ul><li><strong>Klasa z metodami:</strong></li></ul>
+<pre><code class="language-kotlin">class Calculator {
+    fun add(a: Int, b: Int): Int = a + b
+}
+val calc = Calculator()
+println(calc.add(2, 3)) // 5
+</code></pre>
+<h4 is-upgraded>Konstruktor klasy</h4>
+<p>W języku Kotlin konstruktor to specjalna funkcja, która służy do tworzenia obiektów danej klasy. Najczęściej używa się <strong>konstruktora głównego</strong> (primary constructor), który definiuje się bezpośrednio w nagłówku klasy:</p>
+<pre><code class="language-kotlin">class Person(val name: String, var age: Int)
+</code></pre>
+<ul><li>Parametry konstruktora mogą być od razu właściwościami klasy (z <code>val</code> lub <code>var</code>), jak w przykładzie powyżej.</li><li>Tworzenie obiektu:</li></ul>
+<pre><code class="language-kotlin">val jan = Person(&quot;Jan&quot;, 30)
+</code></pre>
+<p>Można też zdefiniować <strong>konstruktor dodatkowy</strong> (secondary constructor), gdy potrzebny jest inny sposób tworzenia obiektu:</p>
+<pre><code class="language-kotlin">class Person(val name: String) {
+    var age: Int = 0
+
+    constructor(name: String, age: Int) : this(name) {
+        this.age = age
+    }
+}
+</code></pre>
+<ul><li>Konstruktor dodatkowy używa słowa kluczowego <code>constructor</code> i zawsze musi wywołać konstruktor główny (<code>: this(...)</code>).</li></ul>
+<p><strong>Ważne:</strong></p>
+<ul><li>Jeśli klasa nie ma żadnych właściwości ani metod, można pominąć nawiasy:</li></ul>
+<pre><code class="language-kotlin">class Pusta
+</code></pre>
+<ul><li>Jeśli potrzebna jest dodatkowa logika podczas tworzenia obiektu, można użyć bloku <code>init</code>:</li></ul>
+<pre><code class="language-kotlin">class Person(val name: String) {
+    init {
+        println(&quot;Tworzę osobę o imieniu $name&quot;)
+    }
+}
+</code></pre>
+<h3 is-upgraded>Dziedziczenie</h3>
+<p>W języku Kotlin można tworzyć hierarchie klas i korzystać z dziedziczenia, aby ponownie wykorzystywać kod i rozszerzać funkcjonalność.</p>
+<ul><li>Domyślnie każda klasa w języku Kotlin jest <strong>finalna</strong> (nie można po niej dziedziczyć). Aby umożliwić dziedziczenie, należy użyć słowa kluczowego <code>open</code> przy definicji klasy i metod.</li></ul>
+<p><strong>Przykład dziedziczenia:</strong></p>
+<pre><code class="language-kotlin">open class Animal(val name: String) {
+    open fun makeSound() {
+        println(&quot;Zwierzę wydaje dźwięk&quot;)
+    }
+}
+
+class Dog(name: String) : Animal(name) {
+    override fun makeSound() {
+        println(&quot;Hau hau!&quot;)
+    }
+}
+
+val dog = Dog(&quot;Reksio&quot;)
+dog.makeSound() // Hau hau!
+</code></pre>
+<ul><li><strong>open</strong> – pozwala na dziedziczenie po klasie lub nadpisywanie metody.</li><li><strong>override</strong> – służy do nadpisywania metod z klasy bazowej.</li><li>Konstruktor klasy pochodnej wywołuje konstruktor klasy bazowej za pomocą <code>: Base(...)</code>.</li></ul>
+<h4 is-upgraded>Słowa kluczowe <code>this</code> i <code>super</code></h4>
+<ul><li><strong><code>this</code></strong> — odwołanie do bieżącego obiektu (instancji klasy). Używane w ciele klasy do odwołania się do jej własnych właściwości i metod, a także w funkcjach zakresu (<code>apply</code>, <code>run</code>, <code>with</code>), gdzie odwołuje się do obiektu, na którym blok jest wykonywany:</li></ul>
+<pre><code class="language-kotlin">class Person(val name: String) {
+    fun greet() = &quot;Cześć, jestem ${this.name}&quot; // this można tu pominąć
+}
+</code></pre>
+<ul><li><strong><code>super</code></strong> — odwołanie do klasy bazowej (nadklasy). Pozwala wywołać metodę lub konstruktor rodzica, gdy klasa pochodna go nadpisuje:</li></ul>
+<pre><code class="language-kotlin">class Dog(name: String) : Animal(name) {
+    override fun makeSound() {
+        super.makeSound()   // wywołanie implementacji z Animal
+        println(&quot;Hau hau!&quot;)
+    }
+}
+</code></pre>
+<h4 is-upgraded>Interfejsy</h4>
+<p>Interfejsy w języku Kotlin definiuje się za pomocą słowa kluczowego <code>interface</code>. Interfejs może zawierać deklaracje metod (bez implementacji) oraz domyślne implementacje metod.</p>
+<ul><li>Klasa może implementować dowolną liczbę interfejsów (w przeciwieństwie do dziedziczenia po klasie, które jest pojedyncze).</li><li>Interfejsy są często używane do definiowania kontraktów, które muszą być spełnione przez klasy (np. obsługa kliknięć, komunikacja między komponentami).</li></ul>
+<p><strong>Przykład prostego interfejsu:</strong></p>
+<pre><code class="language-kotlin">interface Clickable {
+    fun click()
+}
+
+class Button : Clickable {
+    override fun click() {
+        println(&quot;Kliknięto przycisk&quot;)
+    }
+}
+
+val button = Button()
+button.click() // Kliknięto przycisk
+</code></pre>
+<p><strong>Interfejs z domyślną implementacją:</strong></p>
+<pre><code class="language-kotlin">interface Greetable {
+    fun greet(name: String) {
+        println(&quot;Cześć, $name!&quot;)
+    }
+}
+
+class User : Greetable
+
+val user = User()
+user.greet(&quot;Anna&quot;) // Cześć, Anna!
+</code></pre>
+<p><strong>Implementacja wielu interfejsów:</strong></p>
+<pre><code class="language-kotlin">interface Clickable { fun click() }
+interface Flyable { fun fly() }
+
+class SuperBird : Clickable, Flyable {
+    override fun click() { println(&quot;Ptak kliknięty&quot;) }
+    override fun fly() { println(&quot;Ptak leci&quot;) }
+}
+</code></pre>
+<p><strong>Ważne cechy interfejsów w języku Kotlin:</strong></p>
+<ul><li>Interfejs może mieć właściwości (bez stanu), np. <code>val name: String</code></li><li>Interfejs nie może przechowywać stanu (nie może mieć pól z wartościami)</li><li>W jednej klasie można implementować wiele interfejsów</li></ul>
+<p>Interfejsy są szeroko wykorzystywane w Androidzie, np. do obsługi zdarzeń (kliknięcia, callbacki), komunikacji między fragmentami, adapterami itp.</p>
+<h4 is-upgraded>Klasy abstrakcyjne</h4>
+<p>Klasa abstrakcyjna (<code>abstract class</code>) to klasa, której nie można bezpośrednio instancjonować — służy jako szablon dla klas pochodnych. Może zawierać zarówno metody abstrakcyjne (bez implementacji), jak i metody z implementacją, a także pola przechowujące stan.</p>
+<pre><code class="language-kotlin">abstract class Shape {
+    // abstract — każda podklasa MUSI dostarczyć własną implementację;
+    // Shape nie wie, jak liczyć pole (inaczej robi to koło, prostokąt, trójkąt)
+    abstract fun area(): Double
+
+    // metoda z implementacją — wspólna dla wszystkich podklas;
+    // open pozwala ją nadpisać w podklasie
+    open fun describe() {
+        println(&quot;Pole powierzchni: ${area()}&quot;)
+    }
+}
+
+class Circle(val radius: Double) : Shape() {
+    override fun area() = Math.PI * radius * radius
+}
+
+class Square(val edge: Double) : Shape() {
+    override fun area() = edge * edge
+    override fun describe() {
+        super.describe() // dostęp do funkcji describe z klasy nadrzędnej
+        println(&quot;To jest kwadrat&quot;)
+    }
+}
+
+val circle = Circle(5.0)
+circle.describe() // Pole powierzchni: 78.53...
+
+val square = Square(5.0)
+square.describe()
+// Pole powierzchni: 25.0
+// To jest kwadrat
+</code></pre>
+<p><strong>Różnice między <code>abstract class</code> a <code>interface</code>:</strong></p>
+<table><thead><tr><th>Cecha</th><th><code>abstract class</code></th><th><code>interface</code></th></tr></thead><tbody><tr><td>Instancjonowanie</td><td>nie można</td><td>nie można</td></tr><tr><td>Pola ze stanem</td><td>tak</td><td>nie</td></tr><tr><td>Konstruktor</td><td>tak</td><td>nie</td></tr><tr><td>Implementacja metod</td><td>tak — metody mogą być abstrakcyjne (bez ciała) lub konkretne (z ciałem)</td><td>tak — metody mogą mieć domyślną implementację, ale nie muszą; bez ciała klasa implementująca musi dostarczyć własną</td></tr><tr><td>Dziedziczenie</td><td>tylko po jednej klasie</td><td>wiele interfejsów jednocześnie</td></tr></tbody></table>
+<p><strong>Kiedy stosować które rozwiązanie:</strong></p>
+<ul><li><code>abstract class</code> — gdy klasy pochodne mają wspólny stan (pola) lub logikę bazową; gdy hierarchia klas reprezentuje relację „jest rodzajem&quot; (np. <code>Circle</code> jest <code>Shape</code>)</li><li><code>interface</code> — gdy zależy wyłącznie na zdefiniowaniu kontraktu (co klasa potrafi robić); gdy jedna klasa powinna spełniać wiele niezależnych kontraktów</li></ul>
+      </section>
+    
+      <section class="codelab-step" data-label="Klasy specjalne" data-duration="0">
+        <ul><li><strong>Data class</strong> – specjalny typ klasy do przechowywania danych. Automatycznie generuje metody <code>equals()</code>, <code>hashCode()</code>, <code>toString()</code>, <code>copy()</code> i <code>componentN()</code>:</li></ul>
+<pre><code class="language-kotlin">data class Product(val name: String, val price: Double)
+val coffee = Product(&quot;Kawa&quot;, 12.99)
+println(coffee) // Product(name=Kawa, price=12.99)
+val cheaperCoffee = coffee.copy(price = 10.99)
+</code></pre>
+<ul><li><strong>object</strong> – słowo kluczowe do tworzenia singletonów (pojedynczych instancji klas) lub obiektów anonimowych.</li></ul>
+<ul><li><strong>Singleton:</strong></li></ul>
+<pre><code class="language-kotlin">object Logger {
+    fun log(msg: String) {
+        println(&quot;LOG: $msg&quot;)
+    }
+}
+Logger.log(&quot;Start aplikacji&quot;)
+</code></pre>
+<ul><li><strong>Obiekt anonimowy</strong> – przydatny np. do implementacji interfejsów „w locie”:</li></ul>
+<pre><code class="language-kotlin">val listener = object : Clickable {
+    override fun click() {
+        println(&quot;Kliknięto anonimowy obiekt&quot;)
+    }
+}
+listener.click()
+</code></pre>
+<ul><li><strong>companion object</strong> – obiekt towarzyszący w klasie, pozwala na tworzenie statycznych metod/pól (bez konieczności tworzenia oddzielnej instancji):</li></ul>
+<pre><code class="language-kotlin">class User(val name: String) {
+    companion object {
+        fun createAnonymous() = User(&quot;Anonim&quot;)
+    }
+}
+val anonymous = User.createAnonymous()
+</code></pre>
+<ul><li><strong>enum class</strong> – typ wyliczeniowy, pozwala zdefiniować ograniczony zbiór stałych wartości. Przydatny np. do reprezentowania stanów, typów, kategorii:</li></ul>
+<pre><code class="language-kotlin">enum class Status {
+    LOADING, SUCCESS, ERROR
+}
+
+val status = Status.SUCCESS
+when (status) {
+    Status.LOADING -&gt; println(&quot;Trwa ładowanie...&quot;)
+    Status.SUCCESS -&gt; println(&quot;Sukces!&quot;)
+    Status.ERROR   -&gt; println(&quot;Wystąpił błąd&quot;)
+}
+</code></pre>
+<p>Enum w języku Kotlin może mieć własne właściwości, metody oraz konstruktory. Dzięki temu enumy mogą przechowywać dodatkowe dane i zachowanie.</p>
+<pre><code class="language-kotlin">enum class OrderStatus(val description: String, val isFinal: Boolean) {
+    NEW(&quot;Nowe zamówienie&quot;, false),
+    IN_PROGRESS(&quot;W realizacji&quot;, false),
+    COMPLETED(&quot;Zrealizowane&quot;, true),
+    CANCELLED(&quot;Anulowane&quot;, true); // zwróć uwagę na średnik
+}
+</code></pre>
+      </section>
+    
+      <section class="codelab-step" data-label="Funkcje zakresu" data-duration="0">
+        <p>Funkcje zakresu (ang. <em>scope functions</em>) to wbudowane funkcje języka Kotlin, które pozwalają wykonać blok kodu w kontekście danego obiektu. Dzięki nim kod staje się bardziej zwięzły, szczególnie przy inicjalizacji obiektów i obsłudze wartości nullable.</p>
+<p>W języku Kotlin wyróżnia się pięć funkcji zakresu: <code>let</code>, <code>apply</code>, <code>run</code>, <code>also</code>, <code>with</code>. Różnią się sposobem odwoływania się do obiektu (<code>this</code> lub <code>it</code>) oraz tym, co zwracają.</p>
+<table><thead><tr><th>Funkcja</th><th>Odwołanie do obiektu</th><th>Zwraca</th></tr></thead><tbody><tr><td><code>let</code></td><td><code>it</code></td><td>wynik bloku</td></tr><tr><td><code>apply</code></td><td><code>this</code></td><td>obiekt</td></tr><tr><td><code>run</code></td><td><code>this</code></td><td>wynik bloku</td></tr><tr><td><code>also</code></td><td><code>it</code></td><td>obiekt</td></tr><tr><td><code>with</code></td><td><code>this</code></td><td>wynik bloku</td></tr></tbody></table>
+<h3 is-upgraded><code>apply</code> — konfiguracja obiektu</h3>
+<p>Stosowany głównie do inicjalizacji lub konfiguracji obiektu. Wewnątrz bloku obiekt jest dostępny jako <code>this</code>. Zwraca sam obiekt.</p>
+<pre><code class="language-kotlin">data class Config(var host: String = &quot;&quot;, var port: Int = 0, var timeout: Int = 0)
+
+val config = Config().apply {
+    host = &quot;localhost&quot;
+    port = 8080
+    timeout = 30
+}
+</code></pre>
+<h3 is-upgraded><code>let</code> — operacje na wartości, obsługa null</h3>
+<p>Często używany z operatorem <code>?.</code> do bezpiecznej obsługi wartości nullable. Obiekt jest dostępny jako <code>it</code>.</p>
+<pre><code class="language-kotlin">val text: String? = fetchText()
+text?.let {
+    println(&quot;Długość: ${it.length}&quot;) // wykonane tylko gdy text != null
+}
+
+// let do transformacji wartości:
+val doubleLength = &quot;Kotlin&quot;.let { it.length * 2 } // 12
+</code></pre>
+<h3 is-upgraded><code>run</code> — blok operacji zwracający wynik</h3>
+<p>Występuje w dwóch wariantach:</p>
+<ul><li><strong>Na obiekcie</strong> — podobny do <code>apply</code>, ale zwraca wynik bloku (nie obiekt). Obiekt dostępny jako <code>this</code>:</li></ul>
+<pre><code class="language-kotlin">val result = StringBuilder().run {
+    append(&quot;Kotlin &quot;)
+    append(&quot;jest świetny&quot;)
+    toString() // ta wartość zostanie zwrócona
+}
+println(result) // Kotlin jest świetny
+</code></pre>
+<ul><li><strong>Bez obiektu</strong> — blok kodu wykonywany w miejscu, zwracający wartość. Przydatny do wyodrębnienia fragmentu logiki lub inicjalizacji zmiennej wymagającej kilku kroków:</li></ul>
+<pre><code class="language-kotlin">val value = run {
+    val base = 10
+    val factor = 3
+    base * factor // wynik bloku przypisany do value
+}
+println(value) // 30
+</code></pre>
+<h3 is-upgraded><code>also</code> — efekty uboczne</h3>
+<p>Stosowany gdy potrzebne jest wykonanie dodatkowej operacji (np. logowanie) bez modyfikowania obiektu. Zwraca obiekt.</p>
+<pre><code class="language-kotlin">val list = mutableListOf(1, 2, 3)
+    .also { println(&quot;Lista przed: $it&quot;) }
+list.add(4)
+</code></pre>
+<h3 is-upgraded><code>with</code> — operacje na obiekcie bez rozszerzenia</h3>
+<p>Przyjmuje obiekt jako argument (nie jako odbiorcę wywołania). Przydatny gdy obiekt jest już znany i nie jest wynikiem wyrażenia.</p>
+<pre><code class="language-kotlin">val person = Person(&quot;Anna&quot;, 25)
+with(person) {
+    println(&quot;Imię: $name&quot;)
+    println(&quot;Wiek: $age&quot;)
+}
+</code></pre>
+<p><strong>Wskazówki — kiedy używać której funkcji:</strong></p>
+<ul><li><code>apply</code> — konfiguracja lub inicjalizacja obiektu.</li><li><code>let</code> — operacje na wartości nullable lub ograniczenie zakresu zmiennej.</li><li><code>also</code> — efekt uboczny (np. logowanie) bez zmiany obiektu.</li><li><code>run</code> / <code>with</code> — ciąg operacji na obiekcie, gdy potrzebny jest wynik bloku.</li></ul>
+      </section>
+    
+      <section class="codelab-step" data-label="Funkcje i właściwości rozszerzające" data-duration="0">
+        <p>Funkcje i właściwości rozszerzające (extension functions, extension properties) pozwalają dodać nowe metody lub właściwości do istniejących klas – nawet tych, których nie można modyfikować (np. klasy z bibliotek lub Javy).</p>
+<h3 is-upgraded>Funkcje rozszerzające</h3>
+<ul><li>Definiuje się je poza klasą, poprzedzając nazwą typu, który jest rozszerzany:</li></ul>
+<pre><code class="language-kotlin">fun String.reverse(): String = this.reversed()
+
+val text = &quot;Kotlin&quot;
+println(text.reverse()) // &quot;niltoK&quot;
+</code></pre>
+<ul><li>Można rozszerzać dowolny typ, także klasy Androida:</li></ul>
+<pre><code class="language-kotlin">fun Context.toast(msg: String) =
+    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+</code></pre>
+<ul><li>Funkcje rozszerzające mają dostęp do publicznych metod i właściwości rozszerzanego typu przez słowo kluczowe <code>this</code>.</li></ul>
+<ul><li>Funkcje rozszerzające nie modyfikują oryginalnej klasy</li></ul>
+<h3 is-upgraded>Właściwości rozszerzające</h3>
+<ul><li>Pozwalają dodać „pseudo-właściwości” do istniejących klas:</li></ul>
+<pre><code class="language-kotlin">val String.reversed: String
+    get() = this.reversed()
+
+println(&quot;Android&quot;.reversed) // &quot;diordnA&quot;
+</code></pre>
+<ul><li>Właściwości rozszerzające nie mogą mieć stanu (nie można zadeklarować pola), tylko getter.</li></ul>
+<p><strong>Podsumowanie:</strong></p>
+<ul><li>Funkcje i właściwości rozszerzające poprawiają czytelność kodu i pozwalają pisać bardziej idiomatyczne API.</li><li>Nie modyfikują oryginalnych klas – są bezpieczne i wygodne.</li></ul>
+      </section>
+    
+      <section class="codelab-step" data-label="Dokumentacja" data-duration="0">
+        <ul><li><a href="https://kotlinlang.org/docs/home.html" target="_blank">Oficjalna dokumentacja Kotlin</a></li><li><a href="https://developer.android.com/kotlin" target="_blank">Kotlin for Android Developers</a></li><li><a href="https://developer.android.com/kotlin/learn" target="_blank">Podstawy Kotlin na Android Developers</a></li></ul>
+      </section>
+    
+  </div>
+
+  <script type="application/json" id="codelab-config">{"etykietySlajdow":{},"etykietyNaglowkow":{"kod":{"tekst":"Kod z instrukcji","ikona":"code","tlo":"#dbe7f5","tloCiemne":"#2c4558"},"samodzielne":{"tekst":"Samodzielne","ikona":"edit","tlo":"#c6e7c9","tloCiemne":"#2f4a3b"},"ai":{"tekst":"Z AI","ikona":"auto_awesome","tlo":"#e3dcf5","tloCiemne":"#4d4170"},"wyzwanie":{"tekst":"Wyzwanie","ikona":"emoji_events","tlo":"#f4c2ae","tloCiemne":"#6b3a30"}},"tytulSprawdzenia":{"pl":"Sprawdź wynik","en":"Check the result"},"pomiarCzasu":{"maksPrzerwaMin":15},"rozmiarTekstu":18,"ukryjNotatkiTodo":true}</script>
+  <script src="../../narzedzie/modern-prettify.js"></script>
+  <script src="../../narzedzie/theme-toggle.js"></script>
+  <script src="../../narzedzie/codelab.js"></script>
+</body>
+</html>

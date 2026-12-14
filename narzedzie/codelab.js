@@ -1283,6 +1283,14 @@
      * @param {number} index - Active step index.
      */
     function updateTime(index) {
+      // Material without any Duration (e.g. a reference page): no remaining time shown.
+      var hasDuration = steps.some(function (step) {
+        return (parseFloat(step.getAttribute('data-duration') || '0') || 0) > 0;
+      });
+      time.hidden = !hasDuration;
+      if (!hasDuration) {
+        return;
+      }
       var remaining = 0;
       for (var stepIndex = index; stepIndex < steps.length; stepIndex += 1) {
         remaining += parseFloat(steps[stepIndex].getAttribute('data-duration') || '0') || 0;
