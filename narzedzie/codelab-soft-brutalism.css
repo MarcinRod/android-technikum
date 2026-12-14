@@ -1,0 +1,2864 @@
+/* PLIK GENEROWANY przez tools/style.js z style/struktura.css i style/wyglad-soft-brutalism.css.
+   Nie edytuj go ręcznie: zmiany wprowadza się w plikach w style/, a potem uruchamia tools/style.js. */
+
+/* Struktura stron narzędzia: układ, rozmiary, odstępy, geometria slajdów, animacje.
+   Wspólna dla wszystkich stylów; od tych reguł zależy podział wykładów na slajdy.
+   Plik źródłowy: wynikowy codelab-<styl>.css skleja tools/style.js (struktura, potem wygląd). */
+
+/**
+ * ============================================================================
+ * CODELAB SOFT-BRUTALISM THEME STYLESHEET
+ * ============================================================================
+ * 
+ * Aesthetic:
+ *   Soft-Brutalism combines the raw, structural geometry of traditional Brutalism
+ *   (solid 2-3px dark ink borders, flat offset box-shadows, high-contrast badges)
+ *   with friendly, accessible "soft" attributes (12px rounded radii, warm paper
+ *   backgrounds, pastel accent cards, and readable typography).
+ *
+ * Architecture & Contents:
+ *   1. CSS Custom Properties / Design Tokens (:root & html[data-theme="dark"])
+ *   2. Base Document Resets & Typography
+ *   3. Root Layout (.codelab flex wrapper, #main, #steps)
+ *   4. Fixed Header Bar (#codelab-title, nav buttons, theme toggle, time counter)
+ *   5. Navigation Drawer (#drawer, ordered step cards, counter badges)
+ *   6. Step Viewport & Reading Card (.codelab-step, .instructions)
+ *   7. Content Typography & Spacing (H1-H6, paragraphs, links, inline code)
+ *   8. Code Blocks & Syntax Highlighting (.tok-* tokens)
+ *   9. Media & Image Rows (responsive images, .codelab-image-row)
+ *  10. Custom Elements & Buttons (paper-button, action links)
+ *  11. Callout Asides (aside.special, aside.warning)
+ *  12. Floating Action Controls (#controls, #fabs, Previous/Next/Done buttons)
+ *  13. Step Transitions & Reduced Motion Animations
+ *  14. Responsive Layout Breakpoints (@media max-width: 1100px)
+ */
+
+/* ==========================================================================
+   1. Design Tokens & Theme Palettes
+   ========================================================================== */
+
+/* ==========================================================================
+   2. Base Document Resets & Typography
+   ========================================================================== */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   3. Root Layout
+   ========================================================================== */
+
+/* Fullscreen viewport wrapper, offset 64px for fixed top bar */
+.codelab {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding-top: 64px;
+}
+
+/* ==========================================================================
+   4. Navigation Drawer (#drawer)
+   ========================================================================== */
+
+.codelab #drawer {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  width: 360px;
+  flex-shrink: 0;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.codelab #drawer .steps {
+  flex: 1;
+  overflow: auto;
+  padding: 18px;
+}
+
+/* Step list counter configuration */
+.codelab #drawer .steps ol {
+  counter-reset: codelab-step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.codelab #drawer .steps li {
+  counter-increment: codelab-step;
+}
+
+/* Step card inside drawer */
+.codelab #drawer .steps li a {
+  display: flex;
+  min-height: 82px;
+  position: relative;
+  align-items: center;
+  padding: 14px 16px 14px 62px;
+}
+
+/* Numbered badge on each drawer step card */
+.codelab #drawer .steps li a::before {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  content: counter(codelab-step);
+  place-items: center;
+  font-size: 18px;
+  transform: translateY(-50%);
+}
+
+.codelab #drawer .steps li a:hover {
+  transform: translate(2px, 2px);
+}
+
+/* Active / Selected Step State */
+.codelab #drawer .steps li[selected] a {
+  transform: translate(2px, 2px);
+}
+
+/* Time on steps (course setting `pomiarCzasu`, set by codelab.js): collapsible panel below the step list */
+.codelab #drawer .time-tracker {
+  margin: 0 18px 18px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.codelab #drawer .time-tracker table {
+  width: 100%;
+  margin: 10px 0 6px;
+}
+
+.codelab #drawer .time-tracker th,
+.codelab #drawer .time-tracker td {
+  padding: 3px 4px;
+  text-align: left;
+}
+
+.codelab #drawer .time-tracker td:last-child,
+.codelab #drawer .time-tracker th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.codelab #drawer .time-tracker__note {
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.codelab #drawer .time-tracker__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.codelab #drawer .time-tracker__buttons button {
+  padding: 4px 10px;
+  font: inherit;
+}
+
+/* ==========================================================================
+   5. Fixed Top Title Bar (#codelab-title)
+   ========================================================================== */
+
+.codelab #codelab-title {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px 0 16px;
+}
+
+.codelab #codelab-title h1 {
+  width: 0;
+  flex: 1;
+  margin: 0 8px;
+  overflow: hidden;
+  font-size: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.codelab #codelab-nav-buttons {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.codelab #codelab-nav-buttons #arrow-back,
+.codelab #codelab-nav-buttons #menu {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.codelab #codelab-nav-buttons #arrow-back {
+  display: none;
+}
+
+/* Theme Toggle Button (Light/Dark Switcher) */
+.codelab #codelab-title #theme-toggle {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-left: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.codelab #codelab-title #theme-toggle:hover {
+  transform: translate(2px, 2px);
+}
+
+.codelab #codelab-nav-buttons #arrow-back:hover,
+.codelab #codelab-nav-buttons #menu:hover {
+  transform: translate(2px, 2px);
+}
+
+/* Lab weight (from `weight:` in the front matter), shown before the remaining time */
+.codelab #codelab-title .lab-weight {
+  flex-shrink: 0;
+  margin-right: 16px;
+  padding: 4px 10px;
+  font-size: 16px;
+}
+
+/* Remaining Duration Counter */
+.codelab #time-remaining {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   6. Main Content Viewport & Step Card (.instructions)
+   ========================================================================== */
+
+.codelab #main {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.codelab #steps {
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.codelab-step {
+  display: block;
+  line-height: 24px;
+}
+
+.codelab-step[hidden] {
+  display: none;
+}
+
+/* Card container holding step tutorial content */
+.codelab-step .instructions {
+  width: 75%;
+  margin: 24px auto 32px;
+  padding: 32px;
+  overflow-x: auto;
+}
+
+.codelab-step .instructions > pre,
+.codelab-step .instructions > img,
+.codelab-step .instructions > .image-container {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   7. Typography & Text Elements
+   ========================================================================== */
+
+.codelab-step h2.step-title,
+.codelab-step h2,
+.codelab-step h3,
+.codelab-step h4 {
+  font-size: 18px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.codelab-step h4 {
+  font-size: 16px;
+  margin-top: 12px;
+  margin-bottom: 0px;
+}
+
+.codelab-step h2.step-title {
+  margin: 0px;
+  font-size: 24px !important;
+  line-height: 1.1 !important;
+}
+
+.codelab-step p,
+.codelab-step ul,
+.codelab-step li {
+  text-align: justify;
+  text-justify: inter-word;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.codelab-step p {
+  margin-top: 16px;
+}
+
+/* Paragraph inside a list item (indented lines after a blank line in Markdown):
+   a smaller gap, so that it stays visually attached to its item. */
+.codelab-step li > p {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.codelab-step table {
+  width: 100%;
+  max-width: 100%;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.codelab-step th,
+.codelab-step td {
+  padding: 12px 14px;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word; /* break long words only when they do not fit, so columns keep whole words */
+  word-break: normal;
+}
+
+/* On phones a table keeps a readable width and scrolls in its .table-scroll wrapper (added by codelab.js)
+   instead of breaking words in the middle */
+@media (max-width: 700px) {
+  .codelab-step .table-scroll > table {
+    min-width: 560px;
+  }
+
+}
+
+.codelab-step thead th {
+  font-size: 14px;
+}
+
+.codelab-step code:not(pre code) {
+  font-size: 1em;
+}
+
+/* ==========================================================================
+   8. Code Blocks & Syntax Highlighting
+   ========================================================================== */
+
+.codelab-step pre {
+  margin-top: 0px;
+  margin-bottom: 24px;
+  overflow: auto;
+  padding: 16px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   9. Media & Image Rows
+   ========================================================================== */
+
+.codelab-step img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-right: auto;
+  margin-bottom: 24px;
+  margin-top: 24px;
+  margin-left: auto;
+}
+
+.codelab-step p img,
+.codelab-step li img {
+  display: inline-block;
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* Side-by-side flex layout for adjacent screenshots */
+.codelab-image-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+}
+
+.codelab-image-row img {
+  margin: 0;
+}
+
+/* Small note under a screenshot (Markdown line starting with "^ ") */
+.codelab-step .image-note {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.codelab-step img + .image-note {
+  margin-top: -16px;
+}
+
+/* Note under a table (line `^ Text` right below the table) */
+.codelab-step table + .image-note,
+.codelab-step .table-scroll + .image-note {
+  margin-top: -12px;
+}
+
+/* Scrolling view: codelab.js wraps every table, so a table wider than the card
+   scrolls on its own instead of the whole page. The padding keeps the table shadow,
+   which the scrolling box would otherwise cut off. */
+.codelab-step .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+  padding: 0 4px 4px 0;
+}
+
+.codelab-step .table-scroll > table {
+  margin: 0;
+}
+
+/* On slides the note stays centered and grows with the 26px slide text */
+.codelab.slides .codelab-step .image-note {
+  font-size: 18px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   10. Action Buttons & Focus Outlines
+   ========================================================================== */
+
+.codelab-step paper-button.colored {
+  display: inline-flex;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding: 0.7em 0.9em;
+}
+
+.codelab-step paper-button.colored:hover {
+  transform: translate(2px, 2px);
+}
+
+/* ==========================================================================
+   11. Callout Asides (special / warning)
+   ========================================================================== */
+
+.codelab-step aside {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding: 8px 12px;
+}
+
+.codelab-step aside p {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   12. Floating Action Controls (#controls, #fabs)
+   ========================================================================== */
+
+.codelab #controls {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  left: 0;
+  z-index: 1001;
+  display: flex;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.codelab #controls #fabs {
+  display: flex;
+  width: calc(100% - 32px);
+  align-items: center;
+  gap: 8px;
+}
+
+.codelab #controls #fabs .spacer {
+  flex: 1;
+}
+
+.codelab #controls #previous-step,
+.codelab #controls #next-step,
+.codelab #controls #done {
+  padding: 6px 24px;
+}
+
+.codelab #controls #next-step {
+  margin-right: 12px;
+}
+
+.codelab #controls #previous-step:hover,
+.codelab #controls #next-step:hover,
+.codelab #controls #done:hover {
+  transform: translate(2px, 2px);
+}
+
+/* ==========================================================================
+   13. Step Transitions & Animation Keyframes
+   ========================================================================== */
+
+@keyframes codelab-step-enter-next {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes codelab-step-enter-previous {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.codelab-step.step-enter-next {
+  animation: codelab-step-enter-next 400ms ease-out;
+}
+
+.codelab-step.step-enter-previous {
+  animation: codelab-step-enter-previous 400ms ease-out;
+}
+
+/* Accessibility: shorten animation duration if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .codelab-step.step-enter-next,
+  .codelab-step.step-enter-previous {
+    animation-duration: 200ms;
+  }
+
+}
+
+/* ==========================================================================
+   14. Responsive Layout Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  /* Show hamburger menu icon on mobile/tablet */
+  .codelab #codelab-nav-buttons #menu {
+    display: flex;
+  }
+
+  /* Transform drawer into an off-canvas slide-out sheet */
+  .codelab #drawer {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    width: min(360px, 88vw);
+    transform: translateX(-100%);
+  }
+
+  /* Open state toggled by [drawer--open] attribute on .codelab */
+  .codelab[drawer--open] #drawer {
+    transform: translateX(0);
+  }
+
+  /* Expand instruction card width for smaller displays */
+  .codelab-step .instructions {
+    width: calc(100% - 16px);
+    margin: 16px 8px 24px;
+  }
+
+  .codelab #controls {
+    bottom: 16px;
+  }
+
+  /* Back/Next buttons would be drawn over the open drawer, so they are hidden until it closes */
+  .codelab[drawer--open] #controls {
+    visibility: hidden;
+  }
+
+}
+
+/* Author label styling */
+.codelab #codelab-title .title-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-left: 8px; /* Align with original title margin */
+}
+
+.codelab #codelab-title .title-container h1 {
+  width: auto;
+  flex: none;
+  margin: 0;
+  overflow: visible;
+}
+
+.codelab #codelab-title .author {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* Align ordered lists with normal text (no indentation) */
+.codelab ol {
+  margin-left: 0;
+  padding-left: 0;
+  list-style-position: inside; /* numbers appear inside the block, aligning left */
+}
+
+.codelab ol li {
+  margin-left: 0;
+  padding-left: 0.2rem; /* slight spacing for readability */
+}
+
+/* ==========================================================================
+   15. Lecture Slide Mode (.codelab.slides)
+   Enabled by codelab.js for `data-type="lecture"` on screens at least 1100px wide.
+   Content is split for a 1872x952 design-pixel card (full-screen Full HD below an 80px title bar, scale 1).
+   codelab.js sets --slide-scale and stretches the card (--slide-width/--slide-height) to fill other windows,
+   so every step splits the same way on any screen. Keep sizes in sync with codelab.js.
+   ========================================================================== */
+
+/* Avoid a flash of unsplit content while the lecture waits for images to load */
+.codelab[data-type="lecture"]:not([data-initialized]) {
+  visibility: hidden;
+}
+
+/* Drawer becomes an off-canvas sheet opened with the menu button, leaving the full width to the slide */
+.codelab.slides #codelab-nav-buttons #menu {
+  display: flex;
+}
+
+.codelab.slides #drawer {
+  position: fixed;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  width: 360px;
+  transform: translateX(-100%);
+}
+
+.codelab.slides[drawer--open] #drawer {
+  transform: translateX(0);
+}
+
+/* Back/Next buttons are hidden while the drawer is open and come back when it closes */
+.codelab.slides[drawer--open] #controls {
+  visibility: hidden;
+}
+
+.codelab.slides #drawer .steps li.slide-continuation a {
+  min-height: 48px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.codelab.slides #steps {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Previous/next icon buttons sit at the vertical centre of the whole page, in the side space beside the content.
+   That space is 72px at scale 1: a 24px gap outside the card and its 48px padding. */
+.codelab.slides #controls #previous-step,
+.codelab.slides #controls #next-step {
+  position: fixed;
+  top: 50vh;
+  z-index: 1001;
+  display: flex;
+  width: calc(56px * var(--slide-scale, 1));
+  height: calc(56px * var(--slide-scale, 1));
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+.codelab.slides #controls #previous-step .material-icons,
+.codelab.slides #controls #next-step .material-icons {
+  font-size: calc(48px * var(--slide-scale, 1));
+}
+
+/* Optical centring: the 3px hard shadow widens the button to the right, and the glyphs sit 0.5px off their box */
+.codelab.slides #controls #previous-step .material-icons {
+  transform: translateX(calc(1px * var(--slide-scale, 1)));
+}
+
+.codelab.slides #controls #next-step .material-icons {
+  transform: translateX(calc(1px * var(--slide-scale, 1)));
+}
+
+.codelab.slides #controls #previous-step {
+  left: 4px;
+}
+
+.codelab.slides #controls #next-step {
+  right: 4px;
+}
+
+.codelab.slides #controls #previous-step:hover,
+.codelab.slides #controls #next-step:hover {
+  transform: translate(2px, calc(-50% + 2px));
+}
+
+.codelab.slides #controls #previous-step[hidden],
+.codelab.slides #controls #next-step[hidden],
+.codelab.slides #controls #done {
+  display: none;
+}
+
+.codelab.slides .codelab-step {
+  position: absolute;
+  inset: 0;
+  font-size: 26px;
+  line-height: 1.45;
+}
+
+.codelab.slides .codelab-step .instructions {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: var(--slide-width, 1872px);
+  height: var(--slide-height, 952px);
+  margin: 0;
+  padding: 40px 48px 30px 48px;
+  overflow: auto; /* only matters for oversized blocks or widgets that grew after splitting */
+  transform: translateX(-50%) scale(var(--slide-scale, 1));
+  transform-origin: top center;
+}
+
+/* Hidden measuring card used by codelab.js: same width and typography, natural height */
+.codelab.slides.slide-measure-root {
+  position: absolute;
+  top: 0;
+  left: -100000px;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  visibility: hidden;
+}
+
+.codelab.slides.slide-measure-root .codelab-step {
+  position: static;
+}
+
+.codelab.slides.slide-measure-root .codelab-step .instructions {
+  position: static;
+  width: 1872px; /* minimum slide width: content is always split for this size */
+  height: auto;
+  overflow: visible;
+  transform: none;
+}
+
+/* Slide typography: larger, left-aligned, tighter vertical rhythm */
+
+/* The slide title is shown in the title bar (codelab.js), so the card starts directly with content */
+.codelab.slides .codelab-step h2.step-title {
+  display: none;
+}
+
+.codelab.slides .codelab-step h2.step-title + * {
+  margin-top: 0;
+}
+
+/* Title bar in slide mode: taller (80px), slide title on the left, lecture title / author / counter / time on the right */
+.codelab.slides {
+  padding-top: 80px;
+}
+
+.codelab.slides #codelab-title {
+  height: 80px;
+}
+
+/* Menu on the right in slide mode: the button is the last item of the bar, the drawer slides in from the right */
+.codelab.slides #drawer {
+  top: 78px;
+  right: 0;
+  left: auto;
+  transform: translateX(100%);
+}
+
+.codelab.slides[drawer--open] #drawer {
+  transform: translateX(0);
+}
+
+.codelab.slides #codelab-title {
+  padding-left: 24px; /* the slide title starts in line with the slide card */
+}
+
+.codelab.slides #codelab-nav-buttons {
+  order: 10;
+  margin-left: 12px;
+}
+
+.codelab.slides #codelab-title .title-container {
+  margin-left: 0;
+}
+
+.codelab.slides #codelab-title .title-container {
+  min-width: 0;
+}
+
+.codelab.slides #codelab-title .title-container h1 {
+  overflow: hidden;
+  font-size: 36px;
+  text-overflow: ellipsis;
+}
+
+.codelab.slides #codelab-title .slide-info {
+  display: flex;
+  max-width: 45%;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+  margin-left: 24px;
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.codelab.slides #codelab-title .slide-info-title {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.codelab.slides #codelab-title .slide-info-meta {
+  display: flex;
+  white-space: nowrap;
+}
+
+.codelab.slides #codelab-title .slide-info-meta > * + *::before {
+  content: "\00B7";
+  margin: 0 6px;
+}
+
+.codelab.slides #time-remaining {
+  display: inline;
+  font-size: inherit;
+}
+
+.codelab.slides .codelab-step h3 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-size: 30px;
+}
+
+.codelab.slides .codelab-step h4 {
+  font-size: 26px;
+}
+
+.codelab.slides .codelab-step p,
+.codelab.slides .codelab-step ul,
+.codelab.slides .codelab-step li {
+  text-align: left;
+}
+
+.codelab.slides .codelab-step p {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+/* Line `<br>` between blocks: codelab.js turns it into a spacer that adds 24px
+   to the regular gap (the block below loses its top margin, so the gap is the
+   bottom margin of the block above + 24px). Several lines add up. */
+.codelab.slides .codelab-step .instructions > .slide-gap {
+  height: 24px;
+}
+
+.codelab.slides .codelab-step .instructions > .slide-gap + * {
+  margin-top: 0;
+}
+
+/* No empty space at the top or bottom of a slide. */
+.codelab.slides .codelab-step .instructions > .slide-gap:first-child,
+.codelab.slides .codelab-step .instructions > .slide-gap:last-child {
+  display: none;
+}
+
+/* `slides-fit: spread` in the front matter: codelab.js adds equal extra gaps between blocks
+   (spacers with the height set inline) so that the content fills the slide. */
+.codelab.slides .codelab-step .slide-fit-gap {
+  display: block;
+}
+
+/* `<!-- list: loose -->` above a list: larger gaps between its items (also outside slides). */
+.codelab .codelab-step .list-loose > li + li {
+  margin-top: 0.75em;
+}
+
+.codelab.slides .codelab-step li {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.codelab.slides .codelab-step pre {
+  margin-bottom: 16px;
+  font-size: 20px; /* on pre, not only code: the line box height comes from the pre font */
+  line-height: 1.4;
+}
+
+.codelab.slides .codelab-step pre code {
+  font-size: inherit;
+}
+
+/* Smaller code on a slide: wrap the block (or a code-shot) in <div class="code-small">,
+   or add the class to the code-shot div: <div class="code-shot code-small">. */
+.codelab.slides .codelab-step .code-small pre {
+  font-size: 19px;
+}
+
+.codelab.slides .codelab-step .code-xsmall pre {
+  font-size: 17px;
+}
+
+/* Smaller text on a slide: wrap paragraphs, lists or a table in <div class="text-small">
+   (about 10% smaller; code blocks inside keep their size, use code-small for them). */
+.codelab.slides .codelab-step .text-small p,
+.codelab.slides .codelab-step .text-small li {
+  font-size: 23px;
+}
+
+.codelab.slides .codelab-step .text-small table {
+  font-size: 18px;
+}
+
+.codelab.slides .codelab-step .text-small thead th {
+  font-size: 16px;
+}
+
+/* On slides a table is as wide as its content and centred; long cells widen it up to the full width. */
+.codelab.slides .codelab-step table {
+  width: auto;
+  margin: 16px auto;
+  font-size: 20px;
+}
+
+.codelab.slides .codelab-step th,
+.codelab.slides .codelab-step td {
+  padding: 10px 22px;
+}
+
+.codelab.slides .codelab-step thead th {
+  font-size: 18px;
+}
+
+.codelab.slides .codelab-step aside {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.codelab.slides .codelab-step aside p {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   16. Scrollbars
+   Soft-brutalism scrollbars everywhere: rounded thumb with an ink border.
+   Chromium/Safari use ::-webkit-scrollbar (full styling). Standard properties are applied
+   only where ::-webkit-scrollbar is unsupported (Firefox): Chromium ignores the
+   ::-webkit-scrollbar rules on elements that set scrollbar-color or scrollbar-width.
+   ========================================================================== */
+
+:root {
+  --neo-scrollbar-size: 12px;
+}
+
+::-webkit-scrollbar {
+  width: var(--neo-scrollbar-size);
+  height: var(--neo-scrollbar-size);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+  }
+
+}
+
+/* ==========================================================================
+   17. Code Comparison (.code-compare, built by codelab.js)
+   The main language on the left, one selected language on the right (course setting `porownanie`).
+   The selection is the data-compare attribute on .codelab (a language id or none), shared by the whole page.
+   All variants share one grid cell, so the block keeps the height of the tallest one.
+   ========================================================================== */
+
+.code-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 20px;
+  margin-bottom: 16px;
+}
+
+.code-compare pre {
+  margin-bottom: 0;
+}
+
+.code-compare__label,
+.code-compare__tabs {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.code-compare__tab {
+  padding: 3px 10px;
+  font: inherit;
+}
+
+.code-compare__variants {
+  display: grid;
+}
+
+.code-compare__variant {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.codelab[data-compare="cpp"] .code-compare__variant[data-lang="cpp"],
+.codelab[data-compare="java"] .code-compare__variant[data-lang="java"],
+.codelab[data-compare="python"] .code-compare__variant[data-lang="python"] {
+  visibility: visible;
+}
+
+.code-compare__missing {
+  margin: 0;
+  padding: 16px;
+}
+
+/* "Hide": only the tabs stay visible, so the comparison can be switched back on */
+.codelab[data-compare="none"] .code-compare__variants {
+  display: none;
+}
+
+/* Narrow screens: the comparison goes below the main-language code */
+@media (max-width: 1100px) {
+  .code-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+.codelab.slides .code-compare__label,
+.codelab.slides .code-compare__tabs {
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   18. Flow Diagram (.flow-diagram, raw HTML in Markdown)
+   Steps in boxes connected by labelled arrows; vertical on narrow screens.
+   Every line of the HTML must start with "<" (converter rule).
+   ========================================================================== */
+
+.flow-diagram {
+  display: flex;
+  align-items: stretch;
+  margin: 20px 0;
+}
+
+.flow-step {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.flow-step span {
+  font-size: 0.8em;
+}
+
+.flow-arrow {
+  display: flex;
+  max-width: 120px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font-size: 0.7em;
+  text-align: center;
+}
+
+/* Right arrow drawn with an SVG mask (the font glyph is thin), the same shape as the down arrow */
+.flow-arrow::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 22px;
+  margin: 3px auto;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M0 6h14V0l10 8-10 8v-6H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M0 6h14V0l10 8-10 8v-6H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Vertical variant on every screen: one column, arrows pointing down */
+.flow-diagram--vertical {
+  max-width: 640px;
+  margin-right: auto;
+  margin-left: auto;
+  flex-direction: column;
+}
+
+.flow-diagram--vertical .flow-arrow {
+  max-width: none;
+  padding: 4px 0;
+}
+
+/* Down arrow drawn with an SVG mask (the font glyph is thin and its head overflows the line box) */
+.flow-diagram--vertical .flow-arrow::after {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 24px;
+  margin: 3px auto;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M6 0h4v14h6L8 24 0 14h6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M6 0h4v14h6L8 24 0 14h6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 700px) {
+  .flow-diagram {
+    flex-direction: column;
+  }
+
+  .flow-arrow {
+    max-width: none;
+    padding: 4px 0;
+  }
+
+  .flow-arrow::after {
+    width: 16px;
+    height: 24px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M6 0h4v14h6L8 24 0 14h6z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M6 0h4v14h6L8 24 0 14h6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+}
+
+/* ==========================================================================
+   19. Step Groups (`Group: Name` under a step heading in Markdown)
+   A small gray overline above the step title and a non-numbered label in the drawer.
+   ========================================================================== */
+
+.codelab-step .step-group {
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.codelab #drawer .steps li.drawer-group {
+  counter-increment: none;
+  margin-top: 8px;
+  padding: 0 4px;
+  font-size: 13px;
+}
+
+.codelab #drawer .steps li.drawer-group:first-child {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   20. Author TODO Notes (`> aside todo` in Markdown)
+   Working notes for the author: dashed yellow box with a "TODO" label.
+   md-to-codelab.js warns when a built page still contains them.
+   ========================================================================== */
+
+.codelab-step aside.todo::before {
+  content: "TODO";
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 6px;
+  font-size: 0.75em;
+}
+
+.codelab-step aside.todo p {
+  margin-top: 6px;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   21. Package Structure Diagram (.pkg-tree, raw HTML in Markdown)
+   Nested boxes show packages containing packages and files.
+   Every line of the HTML must start with "<" (converter rule).
+   ========================================================================== */
+
+.pkg-tree {
+  margin: 20px 0;
+}
+
+.pkg-box {
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.pkg-box > .pkg-box {
+  margin-top: 10px;
+}
+
+.pkg-name span {
+  font-size: 0.85em;
+}
+
+.pkg-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 6px;
+}
+
+/* Folder icon before a package name, document icon before a file name */
+.pkg-name::before,
+.pkg-files code::before {
+  margin-right: 4px;
+  font-size: 1.1em;
+  vertical-align: -0.2em;
+}
+
+.pkg-name::before {
+  content: "folder";
+}
+
+.pkg-files code::before {
+  content: "description";
+}
+
+.pkg-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.pkg-row > .pkg-box {
+  flex: 1 1 0;
+}
+
+@media (max-width: 700px) {
+  .pkg-row {
+    flex-direction: column;
+  }
+
+}
+
+/* ==========================================================================
+   22. Code Comment Notes (`> aside note` in Markdown)
+   A low blue callout under commented code, labelled through ::before.
+   ========================================================================== */
+
+.codelab-step aside.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+/* Label inserted by the converter (`noteLabel` in md-to-codelab.js). */
+.codelab-step aside.note .aside-label {
+  padding: 0 6px;
+  font-size: 0.75em;
+}
+
+.codelab-step aside.note p {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   23. Slide Labels (`<!-- live -->` and labels from the course setting `etykietySlajdow`)
+   A small label next to the slide title in the title bar. Colors of course labels are injected by codelab.js.
+   ========================================================================== */
+
+.codelab.slides #codelab-title .slide-live {
+  display: inline-block;
+  margin-left: 16px;
+  padding: 2px 12px;
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   24. Screenshots in Slide Tables
+   Keeps a table row with a small UI screenshot low enough for a slide.
+   ========================================================================== */
+
+.codelab.slides .codelab-step td img {
+  display: inline-block;
+  max-height: 48px;
+  width: auto;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   25. Screenshots Next to Code and in Rows (.code-shot, .shot-row)
+   On slides a screenshot stands to the right of the code block.
+   ========================================================================== */
+
+.codelab.slides .code-shot {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+.codelab.slides .code-shot pre {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.codelab.slides .code-shot img {
+  flex: none;
+  margin: 0;
+}
+
+/* Fragments placed next to the code lines they show (inline `top`). */
+.codelab.slides .code-shot-side {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  align-self: stretch;
+  overflow: hidden;
+}
+
+/* The frame header looks like a table header. The label element is added by codelab.js (strings.example). */
+.code-shot-side__label {
+  display: none;
+}
+
+.codelab.slides .code-shot-side__label {
+  display: block;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.codelab.slides .code-shot-side img {
+  position: absolute;
+  left: 12px;
+}
+
+/* Whole-screen screenshots stay in normal flow, next to each other. */
+.codelab.slides .code-shot-side--flow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+}
+
+.codelab.slides .code-shot-side--flow .code-shot-side__label {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+}
+
+.codelab.slides .code-shot-side--flow img {
+  position: static;
+  margin: 12px 6px;
+}
+
+.shot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.shot-row figure {
+  flex: 1 1 0;
+  min-width: 200px;
+  margin: 0;
+}
+
+.shot-row img {
+  margin: 0 auto 8px;
+}
+
+.shot-row figcaption {
+  font-size: 20px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   26. Horizontal Divider (`---` line in Markdown)
+   The gap above and below matches the `<br>` spacing on slides.
+   ========================================================================== */
+
+.codelab-step hr {
+  height: 0;
+  margin: 24px 0;
+}
+
+/* ==========================================================================
+   27. Table With a Bar Chart (.table-chart, raw HTML in Markdown)
+   On slides the bars stand next to the table, one bar for each table row.
+   ========================================================================== */
+
+.bar-chart {
+  box-sizing: border-box;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.bar-chart-title {
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+}
+
+.bar-track {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-fill {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 4px;
+  height: 22px;
+}
+
+.bar-value {
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.chart-note {
+  font-size: 18px;
+}
+
+.codelab.slides .table-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.codelab.slides .table-chart table {
+  flex: 3 1 0;
+  width: auto;
+  min-width: 0;
+  margin: 16px 0;
+}
+
+.codelab.slides .table-chart .bar-chart {
+  display: flex;
+  flex: 2 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.codelab.slides .table-chart .bar-row {
+  flex: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.codelab.slides .chart-note {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   28. Link Target Highlight (.link-target, set by codelab.js)
+   A link "#s=<heading>" or "#<id>" (also from another page) scrolls to the
+   target and highlights it briefly, so the reader sees which part is meant.
+   ========================================================================== */
+
+@keyframes link-target-flash {
+  0%, 40% {
+    background-color: var(--neo-accent);
+    box-shadow: 0 0 0 8px var(--neo-accent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.codelab-step .link-target {
+  animation: link-target-flash 2.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codelab-step .link-target {
+    animation: none;
+  }
+
+}
+
+/* Space between the title bar and a scrolled-to target; an empty anchor before a paragraph is a block. */
+.codelab-step h3,
+.codelab-step [id] {
+  scroll-margin-top: 24px;
+}
+
+.codelab-step span[id]:empty {
+  display: block;
+}
+
+/* ==========================================================================
+   29. Experiment Callouts (`> aside experiment` in Markdown)
+   A yellow callout for short "what happens if..." experiments in labs,
+   titled with its own ### heading inside the frame.
+   ========================================================================== */
+
+.codelab-step aside.experiment p {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+/* The experiment title (### heading in the frame) replaces the label. */
+.codelab-step aside.experiment h3 {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   30. Table With Equal Columns (.table-fixed, raw HTML in Markdown)
+   <div class="table-fixed"> + empty line + Markdown table + empty line + </div>.
+   ========================================================================== */
+
+.table-fixed table,
+.codelab.slides .codelab-step .table-fixed table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* ==========================================================================
+   31. Two Blocks Side by Side (.block-row, raw HTML in Markdown)
+   e.g. a vertical flow diagram next to a package tree; stacked on narrow screens.
+   ========================================================================== */
+
+.block-row {
+  display: flex;
+  align-items: stretch;
+  gap: 56px;
+  margin: 20px 0;
+}
+
+.block-row > * {
+  min-width: 0;
+  flex: 1 1 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* A vertical flow diagram takes the height of the block next to it */
+.block-row > .flow-diagram--vertical .flow-step {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.block-row > .flow-diagram--vertical .flow-arrow {
+  padding: 0;
+}
+
+@media (max-width: 700px) {
+  .block-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+}
+
+/* Code (or other wide block) with a narrow block on the right, e.g. a vertical flow diagram */
+.block-row--side > :last-child {
+  flex: 0 0 380px;
+}
+
+/* Vertical flow diagram read from bottom to top (events flowing up): arrows point up */
+.flow-diagram--up .flow-arrow::after {
+  /* the box above casts a 3px shadow downwards, so the head needs more space than the 3px gap */
+  margin-top: 6px;
+  transform: rotate(180deg);
+}
+
+/* Arrow label below the arrow in a bottom-to-top diagram */
+.flow-diagram--up .flow-arrow {
+  flex-direction: column-reverse;
+}
+
+/* A code block in a block row has no bottom margin, so the block next to it gets exactly its height */
+.codelab.slides .codelab-step .block-row > pre {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   32. Heading Label (`<!-- reminder -->` or `<!-- label: key -->` under a heading, set by codelab.js)
+   "Przypomnienie" marks a section that repeats material from an earlier lab; other labels come from
+   the course setting `etykietyNaglowkow` (e.g. the kind of a task).
+   ========================================================================== */
+
+.codelab .heading-label {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 1px 10px;
+  font-size: 0.6em;
+  vertical-align: middle;
+}
+
+/* `<!-- label: key -->`: label from the course setting `etykietyNaglowkow`, with an optional icon. */
+.codelab .heading-label--tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  font-size: 0.65em;
+  line-height: 1.5;
+}
+
+.codelab .heading-label--tag .material-icons {
+  font-size: 1.15em;
+}
+
+/* ==========================================================================
+   33. Result Check (`<!-- check -->` above a paragraph, set by codelab.js)
+   A frame titled "Uruchom aplikację" (or the title after `check:`) around
+   the paragraph that tells the student to run the app and compare the result.
+   ========================================================================== */
+
+.codelab-step .check-box {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding: 8px 12px;
+}
+
+.codelab-step .check-box__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 1.1em;
+}
+
+.codelab-step .check-box__title .material-icons {
+  font-size: 24px;
+}
+
+.codelab-step .check-box p {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+/* Ikona w tekście akapitu lub listy, np. przycisk emulatora: wielkość i linia bazowa jak litery */
+.codelab-step :is(p, li) > i.material-icons {
+  font-size: 1.2em;
+  line-height: 1;
+  vertical-align: -0.2em;
+}
+
+.codelab-step .check-box img {
+  display: block;
+  margin: 12px auto 4px;
+}
+
+/* ==========================================================================
+   34. Instruction (`<!-- action -->` above a paragraph, set by codelab.js)
+   A pencil in a rounded outline on the left of a paragraph with something to do.
+   ========================================================================== */
+
+.codelab-step p.action-step {
+  position: relative;
+  padding-left: 32px;
+}
+
+.codelab-step p.action-step::before {
+  content: "edit";
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   35. Optional Explanation (`> aside more` in Markdown, <details class="more">)
+   A collapsed block with a dashed outline for explanations the lab does not
+   require. The ### title inside the aside is the visible <summary>.
+   ========================================================================== */
+
+.codelab-step details.more {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.codelab-step details.more > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  list-style: none;
+}
+
+.codelab-step details.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Label inserted by the converter (`moreLabel` in md-to-codelab.js). */
+.codelab-step details.more > summary .aside-label {
+  flex-shrink: 0;
+  padding: 0 6px;
+  font-size: 0.75em;
+}
+
+.codelab-step details.more .more-chevron {
+  margin-left: auto;
+}
+
+.codelab-step details.more[open] .more-chevron {
+  transform: rotate(180deg);
+}
+
+.codelab-step details.more .more-body {
+  padding: 0 16px 12px;
+}
+
+.codelab-step details.more .more-body > :first-child {
+  margin-top: 0;
+}
+
+.codelab-step details.more .more-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Wygląd „soft-brutalism”: kolory (zmienne --neo-*), tła, obramowania, cienie, czcionki, przejścia.
+   Nowy styl to kopia tego pliku z inną treścią (te same selektory i zmienne).
+   Plik źródłowy: wynikowy codelab-soft-brutalism.css skleja tools/style.js. */
+
+/**
+ * ============================================================================
+ * CODELAB SOFT-BRUTALISM THEME STYLESHEET
+ * ============================================================================
+ * 
+ * Aesthetic:
+ *   Soft-Brutalism combines the raw, structural geometry of traditional Brutalism
+ *   (solid 2-3px dark ink borders, flat offset box-shadows, high-contrast badges)
+ *   with friendly, accessible "soft" attributes (12px rounded radii, warm paper
+ *   backgrounds, pastel accent cards, and readable typography).
+ *
+ * Architecture & Contents:
+ *   1. CSS Custom Properties / Design Tokens (:root & html[data-theme="dark"])
+ *   2. Base Document Resets & Typography
+ *   3. Root Layout (.codelab flex wrapper, #main, #steps)
+ *   4. Fixed Header Bar (#codelab-title, nav buttons, theme toggle, time counter)
+ *   5. Navigation Drawer (#drawer, ordered step cards, counter badges)
+ *   6. Step Viewport & Reading Card (.codelab-step, .instructions)
+ *   7. Content Typography & Spacing (H1-H6, paragraphs, links, inline code)
+ *   8. Code Blocks & Syntax Highlighting (.tok-* tokens)
+ *   9. Media & Image Rows (responsive images, .codelab-image-row)
+ *  10. Custom Elements & Buttons (paper-button, action links)
+ *  11. Callout Asides (aside.special, aside.warning)
+ *  12. Floating Action Controls (#controls, #fabs, Previous/Next/Done buttons)
+ *  13. Step Transitions & Reduced Motion Animations
+ *  14. Responsive Layout Breakpoints (@media max-width: 1100px)
+ */
+
+/* ==========================================================================
+   1. Design Tokens & Theme Palettes
+   ========================================================================== */
+
+:root {
+  /* Core ink & paper tokens (Light Mode) */
+  --neo-ink: #252331; /* Primary text, borders, and hard drop-shadows */
+  --neo-paper: #f6f1e8; /* Main canvas background behind instructions */
+  --neo-surface: #fffdf8; /* Instruction card and list item surface */
+  --neo-drawer-bg: #f9f5ed; /* Sidebar drawer background */
+  /* Interactive & Accent Colors */
+  --neo-accent: #c2d7ef; /* Hover states and secondary highlights */
+  --neo-red: #f2a18f; /* Red accent token */
+  --neo-primary: #e4e4e4; /* Top bar and active step button background */
+  --neo-link: #3d70a8; /* Link text color */
+  /* Callout & Status Colors */
+  --neo-warning: #f4c2ae; /* Warning aside background */
+  --neo-warning-accent: #c97863; /* Warning aside border accent */
+  --neo-special: #c6e7c9; /* Informational aside background & action buttons */
+  --neo-special-accent: #8fc194; /* Informational aside border accent */
+  /* Geometry & Shadows */
+  --neo-shadow: rgba(37, 35, 49, 0.7); /* Hard brutalist shadow color */
+  --neo-radius: 12px; /* Standard corner radius */
+  --neo-radius-small: 8px; /* Smaller corner radius for badges and buttons */
+  /* Font Families */
+  --neo-text-font: Arial, sans-serif;
+  --neo-code-font: "Source Code Pro", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* Dark Theme Tokens (activated via html[data-theme="dark"] by theme-toggle.js) */
+html[data-theme="dark"] {
+  --neo-ink: #f2eef8;
+  --neo-paper: #1c1a24;
+  --neo-surface: #2a2735;
+  --neo-drawer-bg: #221f2b;
+  --neo-accent: #65c0db;
+  --neo-red: #d9614b;
+  --neo-primary: #5f5c6d;
+  --neo-link: #7ec8f0;
+  --neo-warning: hsl(5, 58%, 55%);
+  --neo-warning-accent: #e88c84;
+  --neo-special: #598f70;
+  --neo-special-accent: #79c99a;
+  --neo-shadow: rgba(20, 18, 29, 0.7);
+}
+
+/* ==========================================================================
+   2. Base Document Resets & Typography
+   ========================================================================== */
+
+body {
+  background: var(--neo-paper);
+  color: var(--neo-ink);
+  font-family: var(--neo-text-font);
+}
+
+.codelab,
+.codelab #main,
+.codelab #drawer,
+.codelab #controls,
+.codelab-step,
+.codelab-step .instructions {
+  font-family: var(--neo-text-font);
+}
+
+/* ==========================================================================
+   3. Root Layout
+   ========================================================================== */
+
+/* ==========================================================================
+   4. Navigation Drawer (#drawer)
+   ========================================================================== */
+
+.codelab #drawer {
+  border-right: 3px solid var(--neo-ink);
+  background: var(--neo-drawer-bg);
+}
+
+.codelab #drawer .steps li a {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  color: var(--neo-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.codelab #drawer .steps li a::before {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+  font-weight: 900;
+}
+
+.codelab #drawer .steps li a:hover {
+  background: var(--neo-accent);
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 var(--neo-shadow);
+}
+
+.codelab #drawer .steps li[selected] a {
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 var(--neo-shadow);
+}
+
+.codelab #drawer .steps li[selected] a::before {
+  background: var(--neo-surface);
+}
+
+.codelab #drawer .time-tracker {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  color: var(--neo-ink);
+}
+
+.codelab #drawer .time-tracker summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.codelab #drawer .time-tracker table {
+  border-collapse: collapse;
+}
+
+.codelab #drawer .time-tracker th,
+.codelab #drawer .time-tracker td {
+  border-bottom: 1px solid var(--neo-ink);
+}
+
+.codelab #drawer .time-tracker .time-tracker__total td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.codelab #drawer .time-tracker__buttons button {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. Fixed Top Title Bar (#codelab-title)
+   ========================================================================== */
+
+.codelab #codelab-title {
+  border-bottom: 3px solid var(--neo-ink);
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+}
+
+.codelab #codelab-title h1 {
+  color: var(--neo-ink);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+}
+
+.codelab #codelab-nav-buttons #arrow-back,
+.codelab #codelab-nav-buttons #menu {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-paper);
+  color: var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  text-decoration: none;
+}
+
+.codelab #codelab-title #theme-toggle {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-paper);
+  color: var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.codelab #codelab-title #theme-toggle:hover {
+  background: var(--neo-accent);
+  box-shadow: 1px 1px 0 var(--neo-shadow);
+}
+
+.codelab #codelab-nav-buttons #arrow-back:hover,
+.codelab #codelab-nav-buttons #menu:hover {
+  background: var(--neo-accent);
+  box-shadow: 1px 1px 0 var(--neo-shadow);
+}
+
+.codelab #codelab-title .lab-weight {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  background: var(--neo-special);
+  font-weight: 700;
+}
+
+.codelab #time-remaining {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   6. Main Content Viewport & Step Card (.instructions)
+   ========================================================================== */
+
+.codelab #main {
+  background: var(--neo-paper);
+}
+
+.codelab-step .instructions {
+  border: 3px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 6px 6px 0 var(--neo-shadow);
+}
+
+.codelab-step img.dark-invert {
+  transition: filter 0.2s ease;
+}
+
+html[data-theme="dark"] .codelab-step img.dark-invert {
+  filter: invert(1) hue-rotate(180deg) contrast(0.75);
+}
+
+/* ==========================================================================
+   7. Typography & Text Elements
+   ========================================================================== */
+
+.codelab-step h2.step-title,
+.codelab-step h2,
+.codelab-step h3,
+.codelab-step h4 {
+  color: var(--neo-ink);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+}
+
+.codelab-step p,
+.codelab-step ul,
+.codelab-step li {
+  color: var(--neo-ink);
+}
+
+.codelab-step table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 3px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 4px 4px 0 var(--neo-shadow);
+}
+
+.codelab-step th,
+.codelab-step td {
+  border-right: 2px solid var(--neo-ink);
+  border-bottom: 2px solid var(--neo-ink);
+  color: var(--neo-ink);
+}
+
+.codelab-step th:last-child,
+.codelab-step td:last-child {
+  border-right: none;
+}
+
+.codelab-step tr:last-child td {
+  border-bottom: none;
+}
+
+.codelab-step thead th {
+  background: var(--neo-primary);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.codelab-step tbody tr:nth-child(even) td {
+  background: rgba(194, 215, 239, 0.28);
+}
+
+.codelab-step a {
+  color: var(--neo-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.codelab-step code:not(pre code) {
+  color: var(--neo-ink);
+  font-family: var(--neo-code-font);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. Code Blocks & Syntax Highlighting
+   ========================================================================== */
+
+.codelab-step pre {
+  border: 3px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: #343342;
+  box-shadow: 4px 4px 0 var(--neo-shadow);
+  color: #f5f7f8;
+}
+
+.codelab-step pre code {
+  background: transparent;
+  color: #f5f7f8;
+  font-family: var(--neo-code-font);
+}
+
+/* Syntax Token Colors (Generated by modern-prettify.js).
+   What gets a color follows Android Studio; code blocks are dark in both page themes. */
+.codelab-step pre code .tok-comment {
+  color: #aab7c4;
+  font-style: italic;
+}
+
+.codelab-step pre code .tok-doc-tag {
+  font-weight: 700;
+}
+
+/* @param in KDoc */
+.codelab-step pre code .tok-keyword,
+.codelab-step pre code .tok-escape {
+  color: #ff79c6;
+}
+
+/* also \n, $name, ${...} */
+.codelab-step pre code .tok-type {
+  color: #8be9fd;
+}
+
+.codelab-step pre code .tok-string {
+  color: #a8e6a3;
+}
+
+.codelab-step pre code .tok-number {
+  color: #2899b5;
+}
+
+.codelab-step pre code .tok-annotation,
+.codelab-step pre code .tok-label {
+  color: #ffb86c;
+}
+
+/* @Composable, return@forEach */
+.codelab-step pre code .tok-function,
+.codelab-step pre code .tok-composable {
+  color: #50fa7b;
+}
+
+/* fun name(, Text( */
+.codelab-step pre code .tok-parameter {
+  color: #38a3d5;
+}
+
+/* named argument: text = */
+.codelab-step pre code .tok-property {
+  color: #bd93f9;
+}
+
+.codelab-step pre code .tok-constant {
+  color: #bd93f9;
+  font-style: italic;
+}
+
+/* Priority.HIGH, R.string.add */
+.codelab-step pre code .tok-mutable {
+  /* var: underlined as in Android Studio */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   9. Media & Image Rows
+   ========================================================================== */
+
+.codelab-step .image-note {
+  color: var(--neo-ink);
+  opacity: 0.6; /* gray in both themes */
+  font-style: italic;
+}
+
+/* ==========================================================================
+   10. Action Buttons & Focus Outlines
+   ========================================================================== */
+
+.codelab-step paper-button.colored {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-special);
+  color: var(--neo-ink);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+}
+
+.codelab-step paper-button.colored:hover {
+  background: var(--neo-accent);
+  box-shadow: 2px 2px 0 var(--neo-shadow);
+}
+
+.codelab-step paper-button.colored:focus-visible,
+.codelab #codelab-nav-buttons a:focus-visible,
+.codelab #controls a:focus-visible {
+  outline: 3px solid var(--neo-ink);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   11. Callout Asides (special / warning)
+   ========================================================================== */
+
+.codelab-step aside {
+  border: 2px solid var(--neo-ink);
+  border-left-width: 8px;
+  border-radius: var(--neo-radius);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  font-weight: 600;
+}
+
+/* Warning callout (from '> aside negative') */
+.codelab-step aside.warning {
+  background: var(--neo-warning);
+  border-color: var(--neo-warning-accent);
+  color: var(--neo-ink);
+}
+
+/* Informational callout (from '> aside positive') */
+.codelab-step aside.special {
+  background: var(--neo-special);
+  border-color: var(--neo-special-accent);
+  color: var(--neo-ink);
+}
+
+/* ==========================================================================
+   12. Floating Action Controls (#controls, #fabs)
+   ========================================================================== */
+
+.codelab #controls #previous-step,
+.codelab #controls #next-step,
+.codelab #controls #done {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-primary);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  color: var(--neo-ink);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.codelab #controls #previous-step:hover,
+.codelab #controls #next-step:hover,
+.codelab #controls #done:hover {
+  background: var(--neo-accent);
+  box-shadow: 2px 2px 0 var(--neo-shadow);
+}
+
+/* ==========================================================================
+   13. Step Transitions & Animation Keyframes
+   ========================================================================== */
+
+/* ==========================================================================
+   14. Responsive Layout Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .codelab #drawer {
+    transition: transform 160ms ease;
+  }
+
+}
+
+.codelab #codelab-title .author {
+  font-style: italic;
+  color: var(--neo-ink);
+}
+
+/* ==========================================================================
+   15. Lecture Slide Mode (.codelab.slides)
+   Enabled by codelab.js for `data-type="lecture"` on screens at least 1100px wide.
+   Content is split for a 1872x952 design-pixel card (full-screen Full HD below an 80px title bar, scale 1).
+   codelab.js sets --slide-scale and stretches the card (--slide-width/--slide-height) to fill other windows,
+   so every step splits the same way on any screen. Keep sizes in sync with codelab.js.
+   ========================================================================== */
+
+.codelab.slides #drawer {
+  transition: transform 160ms ease;
+}
+
+.codelab.slides #drawer .steps li.slide-continuation a {
+  font-weight: 400;
+}
+
+.codelab.slides #controls #previous-step,
+.codelab.slides #controls #next-step {
+  opacity: 0.85;
+}
+
+/* Slide typography: larger, left-aligned, tighter vertical rhythm */
+
+.codelab.slides #drawer {
+  /* Rounded on the side facing the slide; the right edge stays attached to the screen edge */
+  border: 3px solid var(--neo-ink);
+  border-right: none;
+  border-radius: var(--neo-radius) 0 0 var(--neo-radius);
+}
+
+.codelab.slides #codelab-title .slide-info-title {
+  font-weight: 700;
+}
+
+.codelab.slides #codelab-title .slide-author {
+  font-style: italic;
+}
+
+.codelab.slides #time-remaining {
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   16. Scrollbars
+   Soft-brutalism scrollbars everywhere: rounded thumb with an ink border.
+   Chromium/Safari use ::-webkit-scrollbar (full styling). Standard properties are applied
+   only where ::-webkit-scrollbar is unsupported (Firefox): Chromium ignores the
+   ::-webkit-scrollbar rules on elements that set scrollbar-color or scrollbar-width.
+   ========================================================================== */
+
+:root {
+  --neo-code-scrollbar-thumb: #6c6a7c;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  background: var(--neo-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neo-accent);
+}
+
+/* Code blocks have a dark background in both themes */
+.codelab-step pre::-webkit-scrollbar-thumb {
+  border-color: #343342;
+  background: var(--neo-code-scrollbar-thumb);
+}
+
+.codelab-step pre::-webkit-scrollbar-thumb:hover {
+  background: var(--neo-accent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--neo-primary) transparent;
+  }
+
+  .codelab-step pre {
+    scrollbar-color: var(--neo-code-scrollbar-thumb) #343342;
+  }
+
+}
+
+/* ==========================================================================
+   17. Code Comparison (.code-compare, built by codelab.js)
+   The main language on the left, one selected language on the right (course setting `porownanie`).
+   The selection is the data-compare attribute on .codelab (a language id or none), shared by the whole page.
+   All variants share one grid cell, so the block keeps the height of the tallest one.
+   ========================================================================== */
+
+.code-compare__label,
+.code-compare__tabs {
+  font-family: "Arial Black", Impact, sans-serif;
+}
+
+.code-compare__tab {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  background: var(--neo-surface);
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 var(--neo-shadow);
+  cursor: pointer;
+}
+
+.code-compare__tab:hover {
+  background: var(--neo-accent);
+}
+
+.code-compare__tab:focus-visible {
+  outline: 3px solid var(--neo-link);
+  outline-offset: 2px;
+}
+
+.codelab[data-compare="cpp"] .code-compare__tab[data-lang="cpp"],
+.codelab[data-compare="java"] .code-compare__tab[data-lang="java"],
+.codelab[data-compare="python"] .code-compare__tab[data-lang="python"],
+.codelab[data-compare="none"] .code-compare__tab[data-lang="none"] {
+  background: var(--neo-special);
+}
+
+.code-compare__missing {
+  border: 2px dashed var(--neo-ink);
+  border-radius: var(--neo-radius);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   18. Flow Diagram (.flow-diagram, raw HTML in Markdown)
+   Steps in boxes connected by labelled arrows; vertical on narrow screens.
+   Every line of the HTML must start with "<" (converter rule).
+   ========================================================================== */
+
+.flow-step {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+}
+
+.flow-step--device {
+  background: var(--neo-special);
+}
+
+.flow-arrow::after {
+  background: var(--neo-ink);
+}
+
+.flow-diagram--vertical .flow-arrow::after {
+  background: var(--neo-ink);
+}
+
+/* ==========================================================================
+   19. Step Groups (`Group: Name` under a step heading in Markdown)
+   A small gray overline above the step title and a non-numbered label in the drawer.
+   ========================================================================== */
+
+.codelab-step .step-group {
+  color: var(--neo-ink);
+  opacity: 0.6; /* gray in both themes */
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.codelab #drawer .steps li.drawer-group {
+  color: var(--neo-ink);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   20. Author TODO Notes (`> aside todo` in Markdown)
+   Working notes for the author: dashed yellow box with a "TODO" label.
+   md-to-codelab.js warns when a built page still contains them.
+   ========================================================================== */
+
+:root {
+  --neo-todo: #fff1a8;
+}
+
+html[data-theme="dark"] {
+  --neo-todo: #5c5121;
+}
+
+.codelab-step aside.todo {
+  border: 2px dashed var(--neo-ink);
+  border-left-width: 8px;
+  border-left-style: solid;
+  background: var(--neo-todo);
+  color: var(--neo-ink);
+  box-shadow: none;
+}
+
+.codelab-step aside.todo::before {
+  border: 1.5px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   21. Package Structure Diagram (.pkg-tree, raw HTML in Markdown)
+   Nested boxes show packages containing packages and files.
+   Every line of the HTML must start with "<" (converter rule).
+   ========================================================================== */
+
+:root {
+  --neo-pkg-data: #d9eedb;
+  --neo-pkg-ui: #dbe7f5;
+}
+
+html[data-theme="dark"] {
+  --neo-pkg-data: #2f4a3b;
+  --neo-pkg-ui: #2c4558;
+}
+
+.pkg-box {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  background: var(--neo-surface);
+}
+
+.pkg-box--root {
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+}
+
+.pkg-box--data {
+  background: var(--neo-pkg-data);
+}
+
+.pkg-box--ui {
+  background: var(--neo-pkg-ui);
+}
+
+.pkg-name {
+  font-weight: 700;
+}
+
+/* Flow diagram steps in the colours of the package tree layers */
+.flow-step--ui {
+  background: var(--neo-pkg-ui);
+}
+
+.flow-step--data {
+  background: var(--neo-pkg-data);
+}
+
+.pkg-name span {
+  font-weight: 400;
+}
+
+.pkg-name::before,
+.pkg-files code::before {
+  font-family: "Material Icons";
+  font-weight: 400;
+  font-feature-settings: "liga";
+}
+
+/* ==========================================================================
+   22. Code Comment Notes (`> aside note` in Markdown)
+   A low blue callout under commented code, labelled through ::before.
+   ========================================================================== */
+
+:root {
+  --neo-note: #dbe7f5;
+  --neo-note-accent: #3d70a8;
+}
+
+html[data-theme="dark"] {
+  --neo-note: #2c4558;
+  --neo-note-accent: #7ec8f0;
+}
+
+.codelab-step aside.note {
+  border-color: var(--neo-note-accent);
+  background: var(--neo-note);
+  color: var(--neo-ink);
+}
+
+.codelab-step aside.note .aside-label {
+  border: 1.5px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   23. Slide Labels (`<!-- live -->` and labels from the course setting `etykietySlajdow`)
+   A small label next to the slide title in the title bar. Colors of course labels are injected by codelab.js.
+   ========================================================================== */
+
+.codelab.slides #codelab-title .slide-live {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  background: var(--neo-warning);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   24. Screenshots in Slide Tables
+   Keeps a table row with a small UI screenshot low enough for a slide.
+   ========================================================================== */
+
+.codelab.slides .codelab-step td img {
+  border: 0;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   25. Screenshots Next to Code and in Rows (.code-shot, .shot-row)
+   On slides a screenshot stands to the right of the code block.
+   ========================================================================== */
+
+.code-shot img.screen,
+.shot-row img.screen {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+}
+
+.codelab.slides .code-shot-side {
+  border: 3px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 4px 4px 0 var(--neo-shadow);
+}
+
+.codelab.slides .code-shot-side__label {
+  border-bottom: 2px solid var(--neo-ink);
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   26. Horizontal Divider (`---` line in Markdown)
+   The gap above and below matches the `<br>` spacing on slides.
+   ========================================================================== */
+
+.codelab-step hr {
+  border: 0;
+  border-top: 3px solid var(--neo-shadow);
+  box-shadow: 0 1px 0 var(--neo-shadow);
+}
+
+/* ==========================================================================
+   27. Table With a Bar Chart (.table-chart, raw HTML in Markdown)
+   On slides the bars stand next to the table, one bar for each table row.
+   ========================================================================== */
+
+.bar-chart {
+  border: 3px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 4px 4px 0 var(--neo-shadow);
+}
+
+.bar-chart-title {
+  border-bottom: 2px solid var(--neo-ink);
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.bar-fill {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0 4px 4px 0;
+  background: var(--neo-accent);
+}
+
+.bar-value {
+  color: var(--neo-ink);
+}
+
+.chart-note {
+  color: var(--neo-ink);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   28. Link Target Highlight (.link-target, set by codelab.js)
+   A link "#s=<heading>" or "#<id>" (also from another page) scrolls to the
+   target and highlights it briefly, so the reader sees which part is meant.
+   ========================================================================== */
+
+.codelab-step .link-target {
+  border-radius: var(--neo-radius-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codelab-step .link-target {
+    outline: 3px solid var(--neo-accent);
+    outline-offset: 4px;
+  }
+
+}
+
+/* ==========================================================================
+   29. Experiment Callouts (`> aside experiment` in Markdown)
+   A yellow callout for short "what happens if..." experiments in labs,
+   titled with its own ### heading inside the frame.
+   ========================================================================== */
+
+:root {
+  --neo-experiment: #f7e7b4;
+  --neo-experiment-accent: #c9971c;
+}
+
+html[data-theme="dark"] {
+  --neo-experiment: #4d4120;
+  --neo-experiment-accent: #e6c35c;
+}
+
+.codelab-step aside.experiment {
+  border-color: var(--neo-experiment-accent);
+  background: var(--neo-experiment);
+  color: var(--neo-ink);
+}
+
+/* ==========================================================================
+   30. Table With Equal Columns (.table-fixed, raw HTML in Markdown)
+   <div class="table-fixed"> + empty line + Markdown table + empty line + </div>.
+   ========================================================================== */
+
+/* ==========================================================================
+   31. Two Blocks Side by Side (.block-row, raw HTML in Markdown)
+   e.g. a vertical flow diagram next to a package tree; stacked on narrow screens.
+   ========================================================================== */
+
+/* ==========================================================================
+   32. Heading Label (`<!-- reminder -->` or `<!-- label: key -->` under a heading, set by codelab.js)
+   "Przypomnienie" marks a section that repeats material from an earlier lab; other labels come from
+   the course setting `etykietyNaglowkow` (e.g. the kind of a task).
+   ========================================================================== */
+
+.codelab .heading-label {
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.codelab .heading-label--tag {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ==========================================================================
+   33. Result Check (`<!-- check -->` above a paragraph, set by codelab.js)
+   A frame titled "Uruchom aplikację" (or the title after `check:`) around
+   the paragraph that tells the student to run the app and compare the result.
+   ========================================================================== */
+
+:root {
+  --neo-check: #e9e6f0;
+  --neo-check-accent: #6f6a85;
+}
+
+html[data-theme="dark"] {
+  --neo-check: #34303f;
+  --neo-check-accent: #a9a3c2;
+}
+
+.codelab-step .check-box {
+  border: 2px solid var(--neo-check-accent);
+  border-left-width: 8px;
+  border-radius: var(--neo-radius);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  background: var(--neo-check);
+  color: var(--neo-ink);
+}
+
+.codelab-step .check-box__title {
+  font-weight: 700;
+}
+
+.codelab-step .check-box__title .material-icons {
+  color: var(--neo-check-accent);
+}
+
+/* ==========================================================================
+   34. Instruction (`<!-- action -->` above a paragraph, set by codelab.js)
+   A pencil in a rounded outline on the left of a paragraph with something to do.
+   ========================================================================== */
+
+.codelab-step p.action-step::before {
+  border: 2px solid var(--neo-ink);
+  border-radius: 6px;
+  color: var(--neo-ink);
+  font-family: "Material Icons";
+}
+
+/* ==========================================================================
+   35. Optional Explanation (`> aside more` in Markdown, <details class="more">)
+   A collapsed block with a dashed outline for explanations the lab does not
+   require. The ### title inside the aside is the visible <summary>.
+   ========================================================================== */
+
+.codelab-step details.more {
+  border: 2px dashed var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-special);
+}
+
+.codelab-step details.more > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.codelab-step details.more > summary .aside-label {
+  border: 1.5px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.codelab-step details.more > summary:focus-visible {
+  outline: 2px solid var(--neo-link);
+  outline-offset: 2px;
+  border-radius: var(--neo-radius);
+}
+
+.codelab-step details.more .more-chevron {
+  transition: transform 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codelab-step details.more .more-chevron {
+    transition: none;
+  }
+
+}

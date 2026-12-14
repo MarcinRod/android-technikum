@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta charset="UTF-8">
+  <title>Kotlin w praktyce i Gemini w Android Studio</title>
+  <link rel="stylesheet" href="../../narzedzie/assets/material-icons.css">
+  <link rel="stylesheet" href="../../narzedzie/codelab-soft-brutalism.css">
+</head>
+<body>
+    <div class="codelab"
+      id="lab01_kotlin"
+      data-title="Kotlin w praktyce i Gemini w Android Studio"
+      data-author="autor: Marcin Rodziewicz">
+
+      <section class="codelab-step" data-label="Wprowadzenie" data-duration="05" data-group="Wprowadzenie">
+        <h3 is-upgraded>Cel spotkania</h3>
+<p>Przez cały kurs budujesz jedną aplikację: listę zadań. Dziś powstaje jej model danych, czyli opis zadania i operacje na liście zadań, w konsolowym menedżerze zadań. Później ten model pokazują ekrany aplikacji, a baza danych go przechowuje.</p>
+<p>Na koniec poprosisz AI o pierwsze fragmenty kodu.</p>
+<!-- mapa-aplikacji: dzis=model -->
+<svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--neo-text-font, Arial, sans-serif)">
+<defs><marker id="mapa-strzalka" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="340" y="22" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="var(--neo-ink, #252331)">Aplikacja: Lista zadań</text>
+<rect x="20" y="36" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="54" font-size="12" fill="var(--neo-ink, #252331)">Warstwa UI</text>
+<rect x="20" y="276" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="294" font-size="12" fill="var(--neo-ink, #252331)">Warstwa danych</text>
+<g data-blok="ekrany"><rect x="40" y="70" width="400" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="240" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Ekrany</text><text x="240" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">lista zadań, szczegóły zadania, pomysły</text></g>
+<g data-blok="nawigacja"><rect x="460" y="70" width="180" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="550" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Nawigacja</text><text x="550" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">między ekranami</text></g>
+<g data-blok="stan"><rect x="40" y="176" width="600" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="340" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Stan i logika ekranów</text><text x="340" y="217.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">klasy ViewModel</text></g>
+<g data-blok="repozytoria"><rect x="40" y="310" width="420" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="250" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Repozytoria</text><text x="250" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">jedno wejście do każdego rodzaju danych</text></g>
+<g data-blok="baza"><rect x="40" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="140" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Baza danych</text><text x="140" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">zapisane zadania, Room</text></g>
+<g data-blok="serwer"><rect x="260" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="360" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Serwer</text><text x="360" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">pomysły na zadania, Retrofit</text></g>
+<g data-blok="model"><rect x="480" y="310" width="160" height="170" rx="6" fill="var(--neo-primary, #e4e4e4)" stroke="var(--neo-ink, #252331)" stroke-width="4"/><text x="560" y="385.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Model danych</text><text x="560" y="404.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">Task, Priority</text></g>
+<line x1="170" y1="136" x2="170" y2="173" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="300" y1="174" x2="300" y2="137" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="250" y1="308" x2="250" y2="243" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="140" y1="414" x2="140" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="360" y1="414" x2="360" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<text x="180" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">zdarzenia</text>
+<text x="310" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">stan</text>
+<rect x="528" y="299" width="64" height="22" rx="11" fill="var(--neo-warning, #f4c2ae)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
+<text x="560" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="var(--neo-ink, #252331)">dziś</text>
+</svg>
+<!-- /mapa-aplikacji -->
+<p>Mapa pokazuje <a href="https://developer.android.com/topic/architecture" target="_blank">zalecaną architekturę</a> aplikacji na Androida. Każdy blok ma jedną odpowiedzialność, więc aplikację łatwiej rozbudować, a w prośbie do AI wystarczy wskazać blok, który ma się zmienić. Mapę i zasady kursu omawiają <a href="../../lectures/w01_kotlin/index.html" target="_blank">slajdy wstępu</a>.</p>
+<h3 is-upgraded>Zasady pracy z AI</h3>
+<p>AI jest pomocnikiem, a nie autorem. Za każdą linię kodu odpowiadasz Ty i musisz umieć ją wyjaśnić. Podpowiedzi w edytorze przyjmuj tylko wtedy, gdy rozumiesz, co robią. Do AI nie wklejaj danych osobowych ani haseł.</p>
+<p>Każde ćwiczenie ma etykietę rodzaju, która mówi, jak możesz korzystać z AI:</p>
+<table><thead><tr><th>Rodzaj ćwiczenia</th><th>Obowiązkowe</th><th>Co wolno z AI</th></tr></thead><tbody><tr><td><span class="heading-label heading-label--tag heading-label--tag-kod"><i class="material-icons">code</i><span>Kod z instrukcji</span></span></td><td>Tak</td><td>Wyjaśnienie kodu, pojęcia, komunikatu błędu</td></tr><tr><td><span class="heading-label heading-label--tag heading-label--tag-samodzielne"><i class="material-icons">edit</i><span>Samodzielne</span></span></td><td>Tak</td><td>Wyjaśnienie i wskazówka, bez gotowego rozwiązania</td></tr><tr><td><span class="heading-label heading-label--tag heading-label--tag-ai"><i class="material-icons">auto_awesome</i><span>Z AI</span></span></td><td>Tak</td><td>Fragment kodu według karty promptu</td></tr><tr><td><span class="heading-label heading-label--tag heading-label--tag-wyzwanie"><i class="material-icons">emoji_events</i><span>Wyzwanie</span></span></td><td><strong>Nie, dla chętnych</strong> (na końcu instrukcji)</td><td>Fragment kodu według karty promptu</td></tr></tbody></table>
+      </section>
+    
+      <section class="codelab-step" data-label="Plik roboczy" data-duration="05" data-group="Przygotowanie">
+        <p>Menedżer zadań nie potrzebuje Androida, więc kod piszesz w <strong>pliku scratch</strong> (ang. <em>scratch file</em>): pliku roboczym, który nie jest częścią aplikacji, a uruchamiasz go osobno przyciskiem <em>Run</em>.</p>
+<h3 is-upgraded><strong>1. Pierwszy program</strong></h3>
+<!-- label: kod -->
+<ol><li>Otwórz w Android Studio dowolny projekt: plik scratch można utworzyć tylko w otwartym projekcie.</li><li>Wybierz <em>File &gt; New &gt; Scratch File</em> (<em>Ctrl+Alt+Shift+Insert</em>), a z listy <em>Kotlin</em>.</li><li>Wpisz kod:</li></ol>
+<pre><code class="language-kotlin">fun main() {
+    println(&quot;Witaj w menedżerze zadań!&quot;)
+}
+
+main()   // plik scratch wykonuje się od góry do dołu: bez tej linii main() się nie uruchomi
+</code></pre>
+<ol start="4"><li>Na pasku nad edytorem, na liście <em>Use classpath of module</em>, wybierz <code>&lt;no module&gt;</code>: plik nie korzysta z kodu projektu, więc nie czeka na jego zbudowanie.</li></ol>
+<!-- check -->
+<p>Kliknij zieloną strzałkę <em>Run</em> na tym samym pasku. W oknie na dole pojawi się tekst <code>Witaj w menedżerze zadań!</code>.</p>
+<aside class="warning"><p>Cały menedżer piszesz w tym jednym pliku: klasy i funkcje <strong>nad</strong> funkcją <code>main()</code>, kod testujący w jej wnętrzu, a wywołanie <code>main()</code> zawsze na końcu.</p></aside>
+<aside class="special"><p>Jeśli plik scratch sprawia problemy, uruchom kod w przeglądarce w <a href="https://play.kotlinlang.org/" target="_blank">Kotlin Playground</a>, bez wywołania <code>main()</code> na końcu.</p></aside>
+      </section>
+    
+      <section class="codelab-step" data-label="Gemini w Android Studio" data-duration="05" data-group="Przygotowanie">
+        <p>Gemini to asystent AI w Android Studio, który widzi otwarty kod. Odpowiada na pytania w czacie i podpowiada kod w trakcie pisania (szary tekst w edytorze). Podpowiedź przyjmujesz klawiszem <em>Tab</em>, ale tylko wtedy, gdy rozumiesz, co robi.</p>
+<h3 is-upgraded><strong>2. Wyjaśnienie kodu</strong></h3>
+<!-- label: kod -->
+<ol><li>Otwórz panel Gemini: ikona Gemini na prawym pasku albo menu <em>View &gt; Tool Windows</em> (zależnie od wersji Android Studio pozycja <em>Gemini</em> albo <em>Agent</em>). Zaloguj się <strong>własnym</strong> kontem Google.</li><li>Zadaj w czacie pytanie, np. „Czym różni się <code>val</code> od <code>var</code> w języku Kotlin?”.</li><li>Wklej do funkcji <code>main()</code> kod poniżej, zaznacz go i wybierz z menu kontekstowego <em>Gemini &gt; Explain Code</em> (w niektórych wersjach <em>AI &gt; Explain Code</em>).</li></ol>
+<pre><code class="language-kotlin">    val titles = listOf(&quot;Oddać projekt&quot;, &quot;Kupić mleko&quot;, &quot;Podlać kwiatki&quot;)
+    println(titles.sorted())
+    println(titles.size)
+</code></pre>
+<!-- check -->
+<p>Program wypisuje <code>[Kupić mleko, Oddać projekt, Podlać kwiatki]</code> i <code>3</code>. Gemini za każdym razem wyjaśnia trochę innymi słowami. Wyjaśnienie powinno mówić na przykład, że <code>sorted()</code> zwraca nową, posortowaną listę.</p>
+<aside class="warning"><p>Jeśli logowanie się nie udaje, zgłoś to nauczycielowi: Gemini jest potrzebne w ćwiczeniach 13 i 14.</p></aside>
+      </section>
+    
+      <section class="codelab-step" data-label="Model danych" data-duration="20" data-group="Menedżer zadań w języku Kotlin">
+        <p>Pisanie aplikacji zaczynasz od opisu danych, którymi się zajmuje. Tutaj to jedno zadanie: numer, tytuł i priorytet.</p>
+<p>Kod używa dwóch klas specjalnych języka Kotlin, które już znasz:</p>
+<ul><li>Klasa <code>enum class</code> opisuje zamknięty zbiór wartości: priorytet może mieć tylko jedną z wymienionych wartości.</li><li>Klasa <code>data class</code> przechowuje dane. Właściwości wpisane z <code>val</code> w nawiasie są jednocześnie parametrami konstruktora, a obiekt tworzysz bez <code>new</code>: <code>val task = Task(1, &quot;Kupić mleko&quot;)</code>.</li></ul>
+<h3 is-upgraded><strong>3. Model zadania</strong></h3>
+<!-- label: kod -->
+<!-- action -->
+<p>Usuń kod z poprzedniego kroku z wnętrza <code>main()</code>. Nad funkcją <code>main()</code> wpisz:</p>
+<pre><code class="language-kotlin">// enum class: zamknięty zbiór wartości; każda ma polską nazwę w label
+enum class Priority(val label: String) {
+    LOW(&quot;niski&quot;),
+    MEDIUM(&quot;średni&quot;)
+}
+
+// data class: klasa do przechowywania danych
+// właściwości val w nawiasie są jednocześnie parametrami konstruktora
+data class Task(
+    val id: Int,
+    val title: String,
+    val priority: Priority = Priority.MEDIUM   // wartość domyślna: przy tworzeniu można ją pominąć
+) {
+    // funkcja w skróconej formie z =; $id i $title wstawiają wartości do tekstu
+    fun shortInfo(): String = &quot;#$id $title&quot;
+}
+</code></pre>
+<aside class="note"><span class="aside-label">Komentarze</span><p>Przeczytaj komentarze w kodzie: objaśniają <code>enum class</code>, <code>data class</code>, wartość domyślną i skrócony zapis funkcji.</p></aside>
+<h3 is-upgraded><strong>4. Wysoki priorytet</strong></h3>
+<!-- label: samodzielne -->
+<p>Dodaj do <code>Priority</code> trzecią wartość: <code>HIGH</code> z etykietą <code>&quot;wysoki&quot;</code>.</p>
+<h3 is-upgraded><strong>5. Czy zadanie jest wykonane?</strong></h3>
+<!-- label: samodzielne -->
+<p>Dodaj do <code>Task</code> właściwość <code>done</code> typu <code>Boolean</code> z wartością domyślną <code>false</code>.</p>
+<aside class="special"><p><strong>Wskazówka:</strong> wzoruj się na właściwości <code>priority</code>, która też ma wartość domyślną, ale podaj właściwy typ (<code>Boolean</code>).</p></aside>
+<!-- action -->
+<p>Gdy zadanie ma już właściwość <code>done</code>, dopisz w klasie <code>Task</code>, pod <code>shortInfo()</code>, funkcję z opisem zadania:</p>
+<pre><code class="language-kotlin">    fun describe(): String {
+        val mark = if (done) &quot;x&quot; else &quot; &quot;   // if zwraca wartość: &quot;x&quot; dla wykonanego zadania
+        // ${...} jest potrzebne, gdy wstawiasz więcej niż samą nazwę zmiennej
+        return &quot;[$mark] #$id $title (${priority.label})&quot;
+    }
+</code></pre>
+<aside class="note"><span class="aside-label">Komentarze</span><p>Przeczytaj komentarze w kodzie: objaśniają <code>if</code>, które zwraca wartość, i zapis <code>${...}</code>.</p></aside>
+<!-- action -->
+<p>Zastąp funkcję <code>main()</code> kodem testującym:</p>
+<pre><code class="language-kotlin">fun main() {
+    val task = Task(1, &quot;Kupić mleko&quot;)   // priorytet i done mają wartości domyślne
+    println(task)
+    println(task.shortInfo())
+    println(task.describe())
+    // copy tworzy NOWE zadanie ze zmienionymi polami; task się nie zmienia
+    println(task.copy(done = true, priority = Priority.HIGH).describe())
+}
+</code></pre>
+<p>Funkcję <code>copy</code> kompilator tworzy dla każdej <code>data class</code>: pola, których nie podasz, przepisuje bez zmian. Zapis <code>done = true</code> to argument z nazwą: wartość trafia do parametru <code>done</code>, niezależnie od kolejności parametrów.</p>
+<!-- check -->
+<p>Uruchom program. Oczekiwany wynik:</p>
+<pre><code class="language-text">Task(id=1, title=Kupić mleko, priority=MEDIUM, done=false)
+#1 Kupić mleko
+[ ] #1 Kupić mleko (średni)
+[x] #1 Kupić mleko (wysoki)
+</code></pre>
+<p>Pierwszą linię wypisała funkcja <code>toString()</code>, którą kompilator tworzy sam dla każdej <code>data class</code>, razem z <code>equals()</code> (porównuje pola) i <code>copy()</code>. Zwykła klasa wypisałaby tylko nazwę i liczbę, np. <code>Task@1b2c3d</code>.</p>
+      </section>
+    
+      <section class="codelab-step" data-label="Klasa TaskManager" data-duration="20" data-group="Menedżer zadań w języku Kotlin">
+        <p>Masz już opis jednego zadania. Teraz potrzebna jest klasa, która przechowuje listę zadań i udostępnia operacje na niej: dodawanie, wyszukiwanie i zmianę tytułu. Do wyszukania zadania służą funkcje listy, np. <code>filter</code>, którym podajesz warunek, np. „zadanie o numerze 2”. Warunek zapisujesz jako <strong>lambdę</strong> (ang. <em>lambda</em>): kawałek kodu w nawiasach klamrowych, który funkcja wykonuje dla każdego elementu listy:</p>
+<pre><code class="language-kotlin">val titles = listOf(&quot;Oddać projekt&quot;, &quot;Kupić mleko&quot;)
+// filter wykonuje lambdę dla każdego tytułu i zostawia te, dla których daje true
+// pełny zapis: title to nazwa parametru, po strzałce warunek
+println(titles.filter { title -&gt; title.startsWith(&quot;K&quot;) })   // [Kupić mleko]
+// lambda z jednym parametrem może go nie nazywać: wtedy jest to it
+println(titles.filter { it.startsWith(&quot;K&quot;) })               // [Kupić mleko]
+</code></pre>
+<h3 is-upgraded><strong>6. Menedżer zadań</strong></h3>
+<!-- label: kod -->
+<!-- action -->
+<p>Dopisz klasę nad funkcją <code>main()</code>:</p>
+<pre><code class="language-kotlin">class TaskManager {
+    // Lista zadań, którą można zmieniać.
+    // val: tasks zawsze wskazuje tę samą listę, ale jej zawartość można zmieniać.
+    // private: dostępna tylko wewnątrz tej klasy.
+    private val tasks = mutableListOf&lt;Task&gt;()
+    private var nextId = 1      // numer dla następnego zadania
+
+    // Funkcja dodaje zadanie z kolejnym numerem i jednocześnie je zwraca.
+    fun add(title: String, priority: Priority = Priority.MEDIUM): Task {
+        val task = Task(nextId, title, priority)
+        nextId++
+        tasks.add(task)
+        return task
+    }
+
+    // Zwraca listę jako List (tylko do odczytu), więc kod spoza klasy
+    // nie może dodać zadania z pominięciem funkcji add().
+    fun all(): List&lt;Task&gt; = tasks
+
+    /* Funkcja szuka zadania o podanym id. Zwraca Task? (ze znakiem
+     * zapytania), bo wynikiem może być null: zadania o takim id
+     * może nie być.
+     * Funkcja firstOrNull zwraca pierwszy element, dla którego
+     * warunek w nawiasach klamrowych (lambda) jest prawdziwy,
+     * albo null, jeżeli żaden element go nie spełnia.
+     * it to aktualnie sprawdzane zadanie. */
+    fun find(id: Int): Task? = tasks.firstOrNull { it.id == id }
+
+    // Funkcja zmienia tytuł zadania o podanym id i zwraca jego
+    // zmienioną postać (o ile zadanie istnieje).
+    fun rename(id: Int, newTitle: String): Task? {
+        // Jeśli find zwróci null, funkcja od razu kończy się wynikiem null.
+        val task = find(id) ?: return null
+        // copy tworzy NOWE zadanie ze zmienionym tytułem.
+        val renamed = task.copy(title = newTitle)
+        // Nowe zadanie trafia na miejsce starego.
+        tasks[tasks.indexOf(task)] = renamed
+        return renamed
+    }
+}
+</code></pre>
+<aside class="note"><span class="aside-label">Komentarze</span><p>Przeczytaj komentarze w kodzie: objaśniają <code>private</code>, typ <code>Task?</code> i lambdę w <code>find</code>.</p></aside>
+<details class="more"><summary><span class="aside-label">Więcej</span><span class="more-title">Typ ze znakiem zapytania: Task?</span><i class="material-icons more-chevron" aria-hidden="true">expand_more</i></summary><div class="more-body"><p>Znak zapytania w typie <code>Task?</code> oznacza, że wynikiem może być <code>null</code>, czyli brak zadania. Kompilator pilnuje, żeby kod obsłużył taki przypadek, np. operatorem <code>?:</code> w funkcji <code>rename</code>. Co się dzieje, gdy kod go nie obsłuży, pokazuje eksperyment na końcu kroku.</p></div></details>
+<h3 is-upgraded><strong>7. Usuwanie zadania</strong></h3>
+<!-- label: samodzielne -->
+<p>Napisz funkcję <code>remove(id: Int): Boolean</code>, która usuwa zadanie o podanym numerze i zwraca <code>true</code>, jeśli coś usunięto.</p>
+<aside class="special"><p><strong>Wskazówka:</strong> lista ma funkcję <code>removeAll { warunek }</code>, która usuwa pasujące elementy i zwraca <code>Boolean</code>. Warunek wygląda tak samo jak w funkcji <code>find</code>.</p></aside>
+<h3 is-upgraded><strong>8. Przełączanie wykonania</strong></h3>
+<!-- label: samodzielne -->
+<p>Napisz funkcję <code>toggle(id: Int): Task?</code>, która zmienia <code>done</code> zadania na przeciwną wartość i zwraca zmienione zadanie albo <code>null</code>, jeśli zadania nie ma.</p>
+<aside class="special"><p><strong>Wskazówka:</strong> wzoruj się na funkcji <code>rename</code>. Zmienia się tylko pole w <code>copy</code>: przeciwną wartość daje operator <code>!</code>, czyli <code>!task.done</code>.</p></aside>
+<p>Kod testujący tworzy menedżera funkcją <code>apply</code>. Funkcja wykonuje blok na nowym obiekcie i zwraca ten obiekt, więc w bloku <code>add(...)</code> nie wymaga nazwy obiektu. Funkcja <code>forEach</code> wykonuje lambdę dla każdego zadania z listy.</p>
+<!-- action -->
+<p>Zastąp funkcję <code>main()</code> kodem testującym:</p>
+<pre><code class="language-kotlin">fun main() {
+    val manager = TaskManager().apply {
+        add(&quot;Przeczytać instrukcję&quot;, Priority.LOW)
+        add(&quot;Oddać projekt&quot;, Priority.HIGH)
+        add(&quot;Kupić mleko&quot;)
+    }
+    println(&quot;== Wszystkie zadania ==&quot;)
+    manager.all().forEach { println(it.describe()) }
+
+    manager.rename(3, &quot;Kupić mleko i chleb&quot;)
+    manager.toggle(1)
+    println(manager.remove(2))
+    println(manager.remove(9))
+    manager.all().forEach { println(it.describe()) }
+}
+</code></pre>
+<details class="more"><summary><span class="aside-label">Więcej</span><span class="more-title">Ten sam kod bez apply</span><i class="material-icons more-chevron" aria-hidden="true">expand_more</i></summary><div class="more-body"><pre><code class="language-kotlin">val manager = TaskManager()
+manager.add(&quot;Przeczytać instrukcję&quot;, Priority.LOW)
+manager.add(&quot;Oddać projekt&quot;, Priority.HIGH)
+manager.add(&quot;Kupić mleko&quot;)
+</code></pre></div></details>
+<!-- check -->
+<p>Uruchom program. Oczekiwany wynik:</p>
+<pre><code class="language-text">== Wszystkie zadania ==
+[ ] #1 Przeczytać instrukcję (niski)
+[ ] #2 Oddać projekt (wysoki)
+[ ] #3 Kupić mleko (średni)
+true
+false
+[x] #1 Przeczytać instrukcję (niski)
+[ ] #3 Kupić mleko i chleb (średni)
+</code></pre>
+<aside class="experiment"><h3 is-upgraded><strong>Eksperyment: zadanie, którego nie ma</strong></h3>
+<p>Dopisz na końcu <code>main()</code> linię <code>println(manager.find(9).describe())</code>. Kompilator oznaczy ją jako błędną. Najedź na nią kursorem i przeczytaj komunikat błędu. Potem zmień linię na:</p>
+<pre><code class="language-kotlin">// ?. wywołuje describe() tylko wtedy, gdy wynik find nie jest null (inaczej daje null)
+// ?: podaje wartość zastępczą, gdy po lewej stronie jest null
+println(manager.find(9)?.describe() ?: &quot;Brak zadania&quot;)
+</code></pre>
+<p>Uruchom program, a po sprawdzeniu usuń tę linię.</p></aside>
+      </section>
+    
+      <section class="codelab-step" data-label="Filtrowanie i sortowanie" data-duration="15" data-group="Menedżer zadań w języku Kotlin">
+        <p>Lista zadań w aplikacji często pokazuje tylko część zadań albo zadania w innej kolejności. Mogą do tego posłużyć funkcje <code>filter</code> i <code>sortedBy</code>, którym podajesz lambdę, tak jak w <a href="#s=Klasa TaskManager" target="_blank">przykładzie z tytułami</a>.</p>
+<h3 is-upgraded><strong>9. Filtrowanie i sortowanie</strong></h3>
+<!-- label: kod -->
+<!-- action -->
+<p>Dopisz do klasy <code>TaskManager</code> dwie funkcje:</p>
+<pre><code class="language-kotlin">    // filter zostawia elementy, dla których lambda zwraca true
+    fun pending(): List&lt;Task&gt; = tasks.filter { !it.done }
+
+    // sortedBy sortuje według właściwości wskazanej w lambdzie
+    fun sortedByTitle(): List&lt;Task&gt; = tasks.sortedBy { it.title }
+</code></pre>
+<aside class="note"><span class="aside-label">Komentarze</span><p>Przeczytaj komentarze w kodzie: objaśniają, co robią <code>filter</code> i <code>sortedBy</code>.</p></aside>
+<p>Obie funkcje zwracają <strong>nową</strong> listę, a lista <code>tasks</code> się nie zmienia.</p>
+<h3 is-upgraded><strong>10. Zadania wykonane</strong></h3>
+<!-- label: samodzielne -->
+<p>Na wzór funkcji <code>pending</code> napisz funkcję <code>completed(): List&lt;Task&gt;</code>, która zwraca tylko wykonane zadania.</p>
+<h3 is-upgraded><strong>11. Zadania o danym priorytecie</strong></h3>
+<!-- label: samodzielne -->
+<p>Na wzór funkcji <code>pending</code> napisz funkcję <code>withPriority(priority: Priority): List&lt;Task&gt;</code>, która zwraca zadania o podanym priorytecie.</p>
+<h3 is-upgraded><strong>12. Sortowanie według priorytetu</strong></h3>
+<!-- label: samodzielne -->
+<p>Napisz funkcję <code>sortedByPriority(): List&lt;Task&gt;</code>, która zwraca zadania od najwyższego priorytetu.</p>
+<aside class="special"><p><strong>Wskazówka:</strong> wartości <code>enum</code> są uporządkowane w kolejności deklaracji (<code>LOW</code> &lt; <code>MEDIUM</code> &lt; <code>HIGH</code>). Sortowanie malejące daje <code>sortedByDescending { ... }</code>.</p></aside>
+<!-- action -->
+<p>Dopisz na końcu funkcji <code>main()</code>:</p>
+<pre><code class="language-kotlin">    manager.add(&quot;Podlać kwiatki&quot;, Priority.HIGH)
+    manager.add(&quot;Zapisać się na konsultacje&quot;, Priority.LOW)
+    println(&quot;== Do zrobienia ==&quot;)
+    manager.pending().forEach { println(it.shortInfo()) }
+    println(&quot;== Wykonane ==&quot;)
+    manager.completed().forEach { println(it.shortInfo()) }
+    println(&quot;== Priorytet niski ==&quot;)
+    manager.withPriority(Priority.LOW).forEach { println(it.shortInfo()) }
+    println(&quot;== Według priorytetu ==&quot;)
+    manager.sortedByPriority().forEach { println(it.describe()) }
+</code></pre>
+<!-- check -->
+<p>Uruchom program. Oczekiwany wynik po liniach z poprzedniego kroku:</p>
+<pre><code class="language-text">== Do zrobienia ==
+#3 Kupić mleko i chleb
+#4 Podlać kwiatki
+#5 Zapisać się na konsultacje
+== Wykonane ==
+#1 Przeczytać instrukcję
+== Priorytet niski ==
+#1 Przeczytać instrukcję
+#5 Zapisać się na konsultacje
+== Według priorytetu ==
+[ ] #4 Podlać kwiatki (wysoki)
+[ ] #3 Kupić mleko i chleb (średni)
+[x] #1 Przeczytać instrukcję (niski)
+[ ] #5 Zapisać się na konsultacje (niski)
+</code></pre>
+      </section>
+    
+      <section class="codelab-step" data-label="Pierwsze ćwiczenia z AI" data-duration="30" data-group="Menedżer zadań w języku Kotlin">
+        <p>Teraz poprosisz AI o fragmenty kodu. AI nie wie, czego potrzebujesz: z krótkiej prośby zgaduje i pisze kod ogólny, który często nie pasuje do Twojego programu.</p>
+<h3 is-upgraded><strong>13. Statystyki</strong></h3>
+<!-- label: ai -->
+<p>Program ma wypisać, ile zadań ma każdy priorytet, np. <code>{LOW=2, MEDIUM=1, HIGH=1}</code>.</p>
+<h4 is-upgraded><strong>a. Prośba bez opisu</strong></h4>
+<!-- action -->
+<p>Wpisz w czacie AI (panel Gemini albo Agent): „Napisz statystyki zadań według priorytetu”. Nie wklejaj kodu do programu.</p>
+<p>Sprawdź, czy kod używa obiektu <code>manager</code> i klas <code>Task</code> i <code>Priority</code>, czy tworzy własne, i czy wynik ma postać jak wyżej. Jeśli kod pasuje, AI zgadło trafnie. W większym programie takie zgadywanie częściej zawodzi, dlatego w punkcie b opisujesz prośbę dokładniej.</p>
+<h4 is-upgraded><strong>b. Prośba z kartą promptu</strong></h4>
+<p><strong>Karta promptu</strong> to trzy pytania, na które odpowiadasz, zanim poprosisz AI o kod. Odpowiedzi podają AI to, czego samo nie wie, więc nie musi zgadywać:</p>
+<table><thead><tr><th>Pytanie</th><th>Po co</th></tr></thead><tbody><tr><td><span style="background: var(--neo-pkg-ui); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Co ma działać?</span></td><td>Przykład wyniku pozwala sprawdzić, czy kod działa</td></tr><tr><td><span style="background: var(--neo-pkg-data); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Gdzie w programie?</span></td><td>AI użyje podanych nazw, zamiast tworzyć własne</td></tr><tr><td><span style="background: var(--neo-warning); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Czego oczekuję?</span></td><td>Decydujesz, czy dostajesz wyjaśnienie, wskazówkę, czy kod</td></tr></tbody></table>
+<p>Odpowiedzi na pytania składasz w jedną prośbę, a kolor pokazuje, z którego pytania pochodzi zdanie:</p>
+<p style="border: 2px solid var(--neo-ink); border-radius: 8px; padding: 12px 16px; line-height: 1.9"><span style="background: var(--neo-pkg-ui); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Chcę, żeby program wypisał, ile zadań ma każdy priorytet. Przykład wyniku: {LOW=2, MEDIUM=1, HIGH=1}.</span> <span style="background: var(--neo-pkg-data); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Kod ma być na końcu funkcji main(). Zadania zwraca manager.all(), a priorytet jest we właściwości priority klasy Task. Nie zmieniaj klasy TaskManager i nie twórz nowych klas.</span> <span style="background: var(--neo-warning); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Podaj kilka linii kodu i krótko wyjaśnij każdą z nich.</span></p>
+<ol><li>Wklej prośbę do czatu AI.</li><li>Porównaj odpowiedź z odpowiedzią z punktu a.</li><li>Przeczytaj kod. Sprawdź, czy umiesz wyjaśnić każdą linię i czy kod nie zmienia klasy <code>TaskManager</code>.</li><li>Wklej kod na końcu funkcji <code>main()</code> i uruchom program.</li></ol>
+<!-- check -->
+<p>Ostatnia linia wyniku:</p>
+<pre><code class="language-text">{LOW=2, MEDIUM=1, HIGH=1}
+</code></pre>
+<details class="more"><summary><span class="aside-label">Więcej</span><span class="more-title">Inne rozwiązania z tym samym wynikiem</span><i class="material-icons more-chevron" aria-hidden="true">expand_more</i></summary><div class="more-body"><p>Ten sam wynik dają różne rozwiązania, np. <code>groupBy { it.priority }</code> z <code>mapValues { it.value.size }</code> albo <code>groupingBy { it.priority }.eachCount()</code>. Każde jest poprawne, jeśli umiesz wyjaśnić, co robi.</p></div></details>
+<h3 is-upgraded><strong>14. Raport w jednej linii</strong></h3>
+<!-- label: ai -->
+<p>Program ma wypisać tytuły zadań posortowanych według priorytetu w jednej linii, rozdzielone średnikami. Tym razem kartę promptu wypełniasz sam.</p>
+<ol><li>Odpowiedz na trzy pytania karty, po jednym lub dwa zdania na każde.</li><li>Złóż odpowiedzi w jedną prośbę i wklej ją do czatu AI.</li><li>Przeczytaj kod. Sprawdź, czy umiesz wyjaśnić każdą linię i czy kod nie zmienia klasy <code>TaskManager</code>.</li><li>Wklej kod na końcu funkcji <code>main()</code> i uruchom program.</li></ol>
+<!-- check -->
+<p>Ostatnia linia wyniku:</p>
+<pre><code class="language-text">Podlać kwiatki; Kupić mleko i chleb; Przeczytać instrukcję; Zapisać się na konsultacje
+</code></pre>
+<details class="more"><summary><span class="aside-label">Więcej</span><span class="more-title">Przykładowa karta</span><i class="material-icons more-chevron" aria-hidden="true">expand_more</i></summary><div class="more-body"><p>Porównaj ją ze swoją dopiero po wysłaniu prośby.</p>
+<ul><li><strong>Co ma działać?</strong> Chcę, żeby program wypisał tytuły zadań posortowanych według priorytetu w jednej linii, rozdzielone średnikami, np. <code>Podlać kwiatki; Kupić mleko i chleb; …</code>.</li><li><strong>Gdzie w programie?</strong> Kod ma być na końcu funkcji <code>main()</code>. Posortowane zadania zwraca <code>manager.sortedByPriority()</code>, a tytuł jest we właściwości <code>title</code> klasy <code>Task</code>. Nie zmieniaj klasy <code>TaskManager</code>.</li><li><strong>Czego oczekuję?</strong> Podaj jedną linię kodu i wyjaśnij, co robi każda jej część.</li></ul></div></details>
+      </section>
+    
+      <section class="codelab-step" data-label="Pytania kontrolne" data-duration="10" data-group="Zaliczenie">
+        <p>Przygotuj się do odpowiedzi na pytania o Twój kod. Prowadzący wybierze kilka z nich.</p>
+<ol><li>Pola w klasie <code>Task</code> są zadeklarowane z <code>val</code>. Jak w takim razie <code>toggle</code> zmienia stan zadania? Co robi <code>copy</code> i dlaczego trzeba jeszcze podmienić element listy?</li><li>Co kompilator generuje dla <code>data class</code>? Co wypisałoby <code>println(task)</code>, gdyby <code>Task</code> było zwykłą klasą?</li><li>Dlaczego kompilator nie pozwolił wywołać <code>describe()</code> na wyniku <code>find(9)</code>? Co robią <code>?.</code> i <code>?:</code> w poprawionej linii?</li><li>Jak działa <code>?: return null</code> w funkcjach <code>rename</code> i <code>toggle</code>?</li><li>Lista <code>tasks</code> jest zadeklarowana z <code>val</code>, a mimo to dodajesz do niej elementy. Dlaczego to działa?</li><li>Dlaczego <code>all()</code> zwraca <code>List&lt;Task&gt;</code>, skoro pole to <code>MutableList&lt;Task&gt;</code>? Czy <code>filter</code> zmienia listę <code>tasks</code>?</li><li>Co oznacza <code>it</code> w <code>tasks.filter { !it.done }</code>? Czym jest wyrażenie w nawiasach klamrowych?</li><li>Dlaczego <code>sortedByDescending { it.priority }</code> zwraca najpierw zadania o priorytecie <code>HIGH</code>?</li></ol>
+      </section>
+    
+      <section class="codelab-step" data-label="Podsumowanie" data-duration="05" data-group="Zaliczenie">
+        <p>Dziś powstał model danych listy zadań: klasy <code>Task</code> i <code>Priority</code>. Klasa <code>TaskManager</code> dodaje, zmienia, usuwa, filtruje i sortuje zadania, a program bezpiecznie obsługuje brak zadania. Gemini wyjaśniało kod, a na koniec napisało fragmenty kodu według karty promptu. Od następnego spotkania ten model pokazują ekrany aplikacji.</p>
+<h3 is-upgraded><strong>Przed wyjściem z pracowni</strong></h3>
+<ol><li>Podaj prowadzącemu nazwę swojego konta GitHub. Jeśli go nie masz, załóż je w domu przed następnymi zajęciami.</li><li><strong>Wyloguj się z Gemini w Android Studio: przycisk wylogowania jest w prawym górnym rogu okna Android Studio. Jeśli go nie znajdziesz, poproś prowadzącego o pomoc.</strong></li></ol>
+      </section>
+    
+      <section class="codelab-step" data-label="Wyzwania" data-duration="00" data-group="Dla chętnych">
+        <p>Wyzwania wykonuj w dowolnej kolejności, a kod dopisuj na końcu funkcji <code>main()</code>. Możesz korzystać z AI tak jak w <a href="#s=Pierwsze ćwiczenia z AI" target="_blank">ćwiczeniach z AI</a>.</p>
+<h3 is-upgraded><strong>15. Przełączanie zadań z danych wejściowych</strong></h3>
+<!-- label: wyzwanie -->
+<p>Numery wpisane przez użytkownika są tekstem: <code>val input = listOf(&quot;3&quot;, &quot;abc&quot;, &quot;9&quot;)</code>. Napisz pętlę po <code>input</code>, która dla każdego poprawnego numeru wywołuje <code>toggle</code> i wypisuje opis zmienionego zadania albo „Brak zadania #9”, a dla tekstu, który nie jest liczbą, wypisuje „„abc” to nie jest numer zadania”.</p>
+<pre><code class="language-text">[x] #3 Kupić mleko i chleb (średni)
+„abc” to nie jest numer zadania
+Brak zadania #9
+</code></pre>
+<details class="more"><summary><span class="aside-label">Więcej</span><span class="more-title">Wskazówka</span><i class="material-icons more-chevron" aria-hidden="true">expand_more</i></summary><div class="more-body"><p><code>text.toIntOrNull()</code> zwraca liczbę albo <code>null</code>, gdy tekst nie jest liczbą. Po sprawdzeniu <code>if (id == null)</code> z <code>continue</code> kompilator wie, że dalej <code>id</code> ma typ <code>Int</code>. Wynik <code>toggle</code> obsłuż tak jak w <a href="#s=Klasa TaskManager" target="_blank">eksperymencie</a>: operatorami <code>?.</code> i <code>?:</code>.</p></div></details>
+<h3 is-upgraded><strong>16. Ocena obciążenia</strong></h3>
+<!-- label: wyzwanie -->
+<p>Policz niewykonane zadania i wypisz ich liczbę z oceną zależną od tej liczby: 0 to „Wszystko zrobione!”, 1-2 to „Prawie gotowe”, więcej to „Sporo pracy”. Po wyzwaniu 15 wynik to <code>Do zrobienia: 2. Prawie gotowe</code>, bez niego <code>Do zrobienia: 3. Sporo pracy</code>.</p>
+<details class="more"><summary><span class="aside-label">Więcej</span><span class="more-title">Wskazówka</span><i class="material-icons more-chevron" aria-hidden="true">expand_more</i></summary><div class="more-body"><p>Liczbę niewykonanych zadań daje <code>manager.pending().size</code>. Ocenę wybierz wyrażeniem <code>when</code>, które zwraca wartość: gałąź <code>0</code>, gałąź <code>in 1..2</code> i gałąź <code>else</code>.</p></div></details>
+<h3 is-upgraded><strong>17. Priorytet z tekstu</strong></h3>
+<!-- label: wyzwanie -->
+<p>Napisz funkcję <code>String.toPriorityOrNull(): Priority?</code>, która zamienia tekst na priorytet bez względu na wielkość liter: <code>&quot;high&quot;.toPriorityOrNull()</code> daje <code>HIGH</code>, a <code>&quot;pilne&quot;.toPriorityOrNull()</code> daje <code>null</code>. To <strong>funkcja rozszerzająca</strong>: dodaje funkcję do typu <code>String</code>, którego kodu nie możesz zmienić. Deklarujesz ją poza klasą, a <code>this</code> w jej wnętrzu to ciąg znaków, na którym ją wywołano.</p>
+<details class="more"><summary><span class="aside-label">Więcej</span><span class="more-title">Wskazówka</span><i class="material-icons more-chevron" aria-hidden="true">expand_more</i></summary><div class="more-body"><p><code>Priority.entries</code> to lista wszystkich wartości, a każda ma właściwość <code>name</code>. Przyda się <code>firstOrNull { ... }</code> i porównanie <code>equals(name, ignoreCase = true)</code>.</p></div></details>
+      </section>
+    
+  </div>
+
+  <script type="application/json" id="codelab-config">{"etykietySlajdow":{},"etykietyNaglowkow":{"kod":{"tekst":"Kod z instrukcji","ikona":"code","tlo":"#dbe7f5","tloCiemne":"#2c4558"},"samodzielne":{"tekst":"Samodzielne","ikona":"edit","tlo":"#c6e7c9","tloCiemne":"#2f4a3b"},"ai":{"tekst":"Z AI","ikona":"auto_awesome","tlo":"#e3dcf5","tloCiemne":"#4d4170"},"wyzwanie":{"tekst":"Wyzwanie","ikona":"emoji_events","tlo":"#f4c2ae","tloCiemne":"#6b3a30"}},"tytulSprawdzenia":{"pl":"Sprawdź wynik","en":"Check the result"},"pomiarCzasu":{"maksPrzerwaMin":15},"rozmiarTekstu":18,"ukryjNotatkiTodo":true}</script>
+  <script src="../../narzedzie/modern-prettify.js"></script>
+  <script src="../../narzedzie/theme-toggle.js"></script>
+  <script src="../../narzedzie/codelab.js"></script>
+</body>
+</html>

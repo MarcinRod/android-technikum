@@ -1,0 +1,256 @@
+/**
+ * landing.css
+ * -----------
+ * Landing-page-specific styles for the Codelabs course index.
+ * Depends on the page style codelab-<styl>.css (default codelab-soft-brutalism.css) for design tokens and base resets.
+ */
+
+/* ── Body layout ───────────────────────────────────────────────────────────── */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Top bar (mirrors #codelab-title from the codelab pages) ────────────────── */
+.landing-title {
+  position: fixed;
+  z-index: 1000;
+  top: 0; left: 0;
+  display: flex;
+  width: 100%;
+  height: 64px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px 0 20px;
+  border-bottom: 3px solid var(--neo-ink);
+  background: var(--neo-primary);
+  color: var(--neo-ink);
+}
+
+.landing-title__brand {
+
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 2px 10px;
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--neo-surface);
+}
+
+/* Reuse the #theme-toggle styles already defined in codelab-soft-brutalism.css
+   by scoping them to the landing bar. The codelab CSS targets
+   `.codelab #codelab-title #theme-toggle`; here we expose the same element
+   without the `.codelab` wrapper. */
+.landing-title #theme-toggle {
+  display: flex;
+  width: 40px;
+  height: 4px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-paper);
+  color: var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.landing-title #theme-toggle:hover {
+  background: var(--neo-accent);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--neo-shadow);
+}
+
+/* ── Hero section ───────────────────────────────────────────────────────────── */
+.hero {
+  margin-top: 32px; /* clear fixed top bar */
+  background: var(--neo-primary);
+  border-bottom: 3px solid var(--neo-ink);
+  padding: 64px 32px 56px;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 14px;
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 3px 3px 0 var(--neo-shadow);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0 0 16px;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--neo-ink);
+}
+
+.hero__subtitle {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--neo-ink);
+}
+
+.hero__meta {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neo-ink);
+  opacity: 0.7;
+}
+
+/* ── Course grid ─────────────────────────────────────────────────────────────── */
+.courses-section {
+  flex: 1;
+  padding: 48px 32px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.courses-section__heading {
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 28px;
+  color: var(--neo-ink);
+  opacity: 0.6;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* ── Course card ─────────────────────────────────────────────────────────────── */
+.course-card {
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  border: 3px solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--neo-surface);
+  box-shadow: 5px 5px 0 var(--neo-shadow);
+  color: var(--neo-ink);
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s;
+}
+
+.course-card:hover {
+  background: var(--card-accent, var(--neo-accent));
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--neo-shadow);
+}
+
+.card-header {
+  margin-bottom: 12px;
+}
+
+.card-main {
+  flex: 1;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.card-title {
+
+  margin: 0 0 10px;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--neo-ink);
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid var(--neo-ink);
+  border-radius: var(--neo-radius-small);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--neo-primary);
+}
+
+.card-badge--category { background: var(--card-accent, var(--neo-accent)); }
+.card-badge--duration  { background: var(--neo-surface); }
+
+.card-summary {
+  flex: 1;
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--neo-ink);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-top: 2px solid var(--neo-ink);
+  background: var(--neo-primary);
+  border-radius: 0px 0px var(--neo-radius) var(--neo-radius);
+}
+
+.card-author {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.card-cta {
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────────── */
+.page-footer {
+  border-top: 3px solid var(--neo-ink);
+  padding: 20px 32px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .hero { padding: 80px 20px 48px; }
+  .courses-section { padding: 32px 16px 48px; }
+  .courses-grid { grid-template-columns: 1fr; }
+}
