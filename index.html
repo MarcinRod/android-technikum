@@ -9,11 +9,11 @@
   <link rel="stylesheet" href="narzedzie/landing.css" />
   <script src="narzedzie/theme-toggle.js"></script>
 </head>
-<body>
+<body class="landing--compact">
 <header class="main-header">
   <!-- Top bar — uses id="codelab-title" so theme-toggle.js injects the toggle automatically -->
   <div id="codelab-title" class="landing-title" style="border-bottom: 0px solid var(--neo-ink);">
-        <span class="landing-title__brand">Android</span>
+
     <!-- theme-toggle.js appends #theme-toggle here -->
     
   </div>
@@ -31,36 +31,39 @@
   <!-- Course cards grid -->
   <main class="courses-section">
     <p class="courses-section__heading">Dostępne materiały</p>
-    <div class="courses-grid">
 
-      <a class="course-card" href="labs/lab01_kotlin/index.html">
-        <div class="card-main">
-          <div class="card-header">
-            <h3 class="card-title">Kotlin w praktyce i Gemini w Android Studio</h3>
-            <div class="card-badges"><span class="card-badge card-badge--duration">⏱ 1 godz. 55 min</span></div>
+    <section class="meeting">
+      <h2 class="meeting__heading"><span class="meeting__label">Spotkanie 1</span> Kotlin w praktyce i Gemini w Android Studio</h2>
+      <div class="meeting__row">
+        <a class="course-card" href="lectures/w01_kotlin/index.html">
+          <div class="card-main">
+            <div class="card-header">
+              <h3 class="card-title">Wstęp</h3>
+              <div class="card-badges"><span class="card-badge card-badge--duration">⏱ 20 min</span></div>
+            </div>
+            <p class="card-summary">Wstęp do spotkania 1. Aplikacja kursu, mapa aplikacji, model danych i zasady pracy z AI</p>
           </div>
-          <p class="card-summary">Konsolowy menedżer zadań w języku Kotlin i pierwsza praca z Gemini w Android Studio</p>
-        </div>
-        <div class="card-footer">
-          <span class="card-author">Marcin Rodziewicz</span>
-          <span class="card-cta">Otwórz →</span>
-        </div>
-      </a>
-
-      <a class="course-card" href="lectures/w01_kotlin/index.html">
-        <div class="card-main">
-          <div class="card-header">
-            <h3 class="card-title">Wstęp: Kotlin w praktyce i Gemini w Android Studio</h3>
-            <div class="card-badges"><span class="card-badge card-badge--duration">⏱ 20 min</span></div>
+          <div class="card-footer">
+            <span class="card-author">Marcin Rodziewicz</span>
+            <span class="card-cta">Otwórz →</span>
           </div>
-          <p class="card-summary">Wstęp do spotkania 1. Aplikacja kursu, mapa aplikacji, model danych i zasady pracy z AI</p>
-        </div>
-        <div class="card-footer">
-          <span class="card-author">Marcin Rodziewicz</span>
-          <span class="card-cta">Otwórz →</span>
-        </div>
-      </a>
-    </div>
+        </a>
+        <span class="meeting-arrow" aria-hidden="true">→</span>
+        <a class="course-card" href="labs/lab01_kotlin/index.html">
+          <div class="card-main">
+            <div class="card-header">
+              <h3 class="card-title">Instrukcja</h3>
+              <div class="card-badges"><span class="card-badge card-badge--duration">⏱ 1 godz. 55 min</span></div>
+            </div>
+            <p class="card-summary">Konsolowy menedżer zadań w języku Kotlin i pierwsza praca z Gemini w Android Studio</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">Marcin Rodziewicz</span>
+            <span class="card-cta">Otwórz →</span>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer class="page-footer">
