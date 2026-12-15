@@ -48,6 +48,7 @@
       live: 'live',
       timeTitle: 'Time on steps',
       timeNote: 'Stored only in this browser. You can download the file and send it to the teacher.',
+      timeNoteSent: 'Stored in this browser and sent anonymously to the teacher (no name, no computer data).',
       timeStep: 'Step',
       timeMinutes: 'min',
       timeTotal: 'Total',
@@ -74,6 +75,7 @@
       live: 'na żywo',
       timeTitle: 'Czas na krokach',
       timeNote: 'Zapisywany tylko w tej przeglądarce. Możesz pobrać plik i przekazać go prowadzącemu.',
+      timeNoteSent: 'Zapisywany w tej przeglądarce i wysyłany anonimowo prowadzącemu (bez imienia i danych komputera).',
       timeStep: 'Krok',
       timeMinutes: 'min',
       timeTotal: 'Razem',
@@ -973,6 +975,11 @@
    * Time counts on the current step from the last interaction with the page for at most `maksPrzerwaMin` minutes,
    * so work in another window (IDE) is counted while the student returns to the instructions now and then,
    * and a long break or a sleeping computer is not. Data stay in localStorage (`czas_<codelab-id>`).
+   * A record belongs to a session with a random id; after `nowaSesjaGodz` hours (default 3) without a save,
+   * the next time starts a new session, so groups sharing one computer account do not add to one record.
+   * With `adres` (URL of a receiving script) the page sends the whole current session state (sendBeacon,
+   * text/plain, so no CORS preflight) on step change, every 5 minutes and when the page is hidden or closed;
+   * the server keeps the latest state per session, so a lost or repeated send does no harm.
    *
    * @param {string} id - Codelab id (storage key).
    * @param {Array<HTMLElement>} steps - Step sections.
@@ -985,7 +992,14 @@
       return null;
     }
     var maxIdle = ((setting && setting.maksPrzerwaMin) || 15) * 60000;
+    var sessionGap = ((setting && setting.nowaSesjaGodz) || 3) * 3600000;
+    var sendUrl = setting && typeof setting.adres === 'string' && setting.adres ? setting.adres : '';
     var storageKey = 'czas_' + id;
+    function newSessionId() {
+      var bytes = new Uint8Array(12);
+      (window.crypto || window.msCrypto).getRandomValues(bytes);
+      return Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
     // Data are read from localStorage before every change, so two tabs with the same page (or an old page
     // during reload) add to the stored time instead of overwriting it with their own copy.
     function load() {
@@ -1019,6 +1033,11 @@
         var added = Math.max(0, countUntil - lastTick);
         if (added > 0) {
           data = load();
+          // A long gap since the last save (another group, another day) starts a new session.
+          if (data.ostatnio && now - Date.parse(data.ostatnio) > sessionGap) {
+            data = { kroki: {} };
+          }
+          data.sesja = data.sesja || newSessionId();
           var entry = data.kroki[current] || (data.kroki[current] = { nazwa: steps[current].getAttribute('data-label') || '', ms: 0 });
           entry.ms += added;
           entry.czasPlanowany = parseFloat(steps[current].getAttribute('data-duration') || '0') || 0;
@@ -1037,21 +1056,54 @@
     ['pointerdown', 'pointermove', 'keydown', 'wheel', 'scroll', 'focus'].forEach(function (name) {
       window.addEventListener(name, activity, { passive: true, capture: true });
     });
+    // Sends the whole current session state when there is something new since the last send.
+    function send() {
+      if (!sendUrl || !navigator.sendBeacon) {
+        return;
+      }
+      data = load();
+      if (!data.sesja || !data.ostatnio || data.wyslano === data.ostatnio) {
+        return;
+      }
+      var kroki = [];
+      steps.forEach(function (step, index) {
+        var entry = data.kroki[index];
+        if (entry) {
+          kroki.push({ krok: index + 1, nazwa: entry.nazwa, minuty: minutes(entry.ms), czasPlanowany: entry.czasPlanowany || 0 });
+        }
+      });
+      var body = JSON.stringify({ material: id, sesja: data.sesja, poczatek: data.poczatek, ostatnio: data.ostatnio, kroki: kroki });
+      try {
+        if (navigator.sendBeacon(sendUrl, new Blob([body], { type: 'text/plain' }))) {
+          data.wyslano = data.ostatnio;
+          save();
+        }
+      } catch (error) {
+        // Sending is best effort; the local record and the CSV download still work.
+      }
+    }
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') {
         activity();
       } else {
         tick();
+        send();
       }
     });
-    window.addEventListener('pagehide', tick);
+    window.addEventListener('pagehide', function () {
+      tick();
+      send();
+    });
     window.setInterval(tick, 15000);
+    if (sendUrl) {
+      window.setInterval(send, 300000);
+    }
 
     // Panel in the drawer: table of minutes per step, CSV download, clearing.
     var panel = createElement('details', 'time-tracker');
     panel.appendChild(createElement('summary', '', t.timeTitle));
     var table = createElement('table');
-    var note = createElement('p', 'time-tracker__note', t.timeNote);
+    var note = createElement('p', 'time-tracker__note', sendUrl ? t.timeNoteSent : t.timeNote);
     var buttons = createElement('div', 'time-tracker__buttons');
     var download = createElement('button', '', t.timeDownload);
     var clear = createElement('button', '', t.timeClear);
@@ -1099,12 +1151,12 @@
       tick();
       data = load();
       var quote = function (value) { return '"' + String(value).replace(/"/g, '""') + '"'; };
-      var lines = ['material;krok;nazwa;minuty;czas_planowany_min;poczatek;ostatnio'];
+      var lines = ['material;krok;nazwa;minuty;czas_planowany_min;poczatek;ostatnio;sesja'];
       steps.forEach(function (step, index) {
         var entry = data.kroki[index];
         if (entry) {
           lines.push([quote(id), index + 1, quote(entry.nazwa), String(minutes(entry.ms)).replace('.', ','),
-            String(entry.czasPlanowany || 0).replace('.', ','), data.poczatek || '', data.ostatnio || ''].join(';'));
+            String(entry.czasPlanowany || 0).replace('.', ','), data.poczatek || '', data.ostatnio || '', data.sesja || ''].join(';'));
         }
       });
       var blob = new Blob(['\ufeff' + lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
@@ -1129,6 +1181,9 @@
     return {
       enter: function (index) {
         tick();
+        if (current >= 0 && current !== index) {
+          send();
+        }
         current = index;
         lastActivity = Date.now();
       }
