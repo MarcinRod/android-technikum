@@ -15,7 +15,7 @@
 
       <section class="codelab-step" data-label="Wprowadzenie" data-duration="05" data-group="Wprowadzenie">
         <h3 is-upgraded>Cel spotkania</h3>
-<p>Przez cały kurs budujesz jedną aplikację: listę zadań. Dziś powstaje jej model danych, czyli opis zadania i operacje na liście zadań, w konsolowym menedżerze zadań. Później ten model pokazują ekrany aplikacji, a baza danych go przechowuje.</p>
+<p>Przez cały kurs budujesz jedną aplikację: listę zadań. Dziś powstaje jej model danych, czyli opis zadania i operacje na liście zadań, w menedżerze zadań, który na razie nie ma ekranów. Później ten model pokazują ekrany aplikacji, a baza danych go przechowuje.</p>
 <p>Na koniec poprosisz AI o pierwsze fragmenty kodu.</p>
 <!-- mapa-aplikacji: dzis=model -->
 <svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--neo-text-font, Arial, sans-serif)">
@@ -50,23 +50,29 @@
 <table><thead><tr><th>Rodzaj ćwiczenia</th><th>Obowiązkowe</th><th>Co wolno z AI</th></tr></thead><tbody><tr><td><span class="heading-label heading-label--tag heading-label--tag-kod"><i class="material-icons">code</i><span>Kod z instrukcji</span></span></td><td>Tak</td><td>Wyjaśnienie kodu, pojęcia, komunikatu błędu</td></tr><tr><td><span class="heading-label heading-label--tag heading-label--tag-samodzielne"><i class="material-icons">edit</i><span>Samodzielne</span></span></td><td>Tak</td><td>Wyjaśnienie i wskazówka, bez gotowego rozwiązania</td></tr><tr><td><span class="heading-label heading-label--tag heading-label--tag-ai"><i class="material-icons">auto_awesome</i><span>Z AI</span></span></td><td>Tak</td><td>Fragment kodu według karty promptu</td></tr><tr><td><span class="heading-label heading-label--tag heading-label--tag-wyzwanie"><i class="material-icons">emoji_events</i><span>Wyzwanie</span></span></td><td><strong>Nie, dla chętnych</strong> (na końcu instrukcji)</td><td>Fragment kodu według karty promptu</td></tr></tbody></table>
       </section>
     
-      <section class="codelab-step" data-label="Plik roboczy" data-duration="05" data-group="Przygotowanie">
-        <p>Menedżer zadań nie potrzebuje Androida, więc kod piszesz w <strong>pliku scratch</strong> (ang. <em>scratch file</em>): pliku roboczym, który nie jest częścią aplikacji, a uruchamiasz go osobno przyciskiem <em>Run</em>.</p>
+      <section class="codelab-step" data-label="Projekt roboczy" data-duration="10" data-group="Przygotowanie">
+        <p>Menedżer zadań nie ma jeszcze ekranów, ale kod uruchamiasz w zwykłym projekcie aplikacji: aplikacja przy starcie wywołuje Twoją funkcję, a to, co wypisuje <code>println</code>, widać w oknie <strong>Logcat</strong>, czyli dzienniku komunikatów aplikacji w Android Studio.</p>
 <p>Gdy nie pamiętasz składni, zajrzyj do <a href="../../materialy/kotlin/index.html" target="_blank">podstaw języka Kotlin</a>: ma przykłady wszystkich konstrukcji używanych w tej instrukcji.</p>
 <h3 is-upgraded><strong>1. Pierwszy program</strong></h3>
 <!-- label: kod -->
-<ol><li>Otwórz w Android Studio dowolny projekt: plik scratch można utworzyć tylko w otwartym projekcie.</li><li>Wybierz <em>File &gt; New &gt; Scratch File</em> (<em>Ctrl+Alt+Shift+Insert</em>), a z listy <em>Kotlin</em>.</li><li>Wpisz kod:</li></ol>
-<pre><code class="language-kotlin">fun main() {
+<ol><li>Utwórz nowy projekt: <em>File &gt; New &gt; New Project</em>, szablon <em>Empty Activity</em>, nazwa <code>TaskManager</code>. Pozostałe ustawienia zostaw bez zmian i kliknij <em>Finish</em>. Poczekaj, aż Android Studio skończy synchronizację projektu (pasek postępu na dole okna).</li><li>Otwórz plik <code>MainActivity.kt</code> (w panelu projektu <em>app &gt; kotlin+java &gt;</em> nazwa pakietu).</li><li>Na końcu pliku, pod klasą <code>MainActivity</code>, wpisz funkcję:</li></ol>
+<pre><code class="language-kotlin">// funkcja z kodem testującym menedżer zadań; wywołuje ją onCreate
+fun main() {
     println(&quot;Witaj w menedżerze zadań!&quot;)
 }
-
-main()   // plik scratch wykonuje się od góry do dołu: bez tej linii main() się nie uruchomi
 </code></pre>
-<ol start="4"><li>Na pasku nad edytorem, na liście <em>Use classpath of module</em>, wybierz <code>&lt;no module&gt;</code>: plik nie korzysta z kodu projektu, więc nie czeka na jego zbudowanie.</li></ol>
+<ol start="4"><li>W funkcji <code>onCreate</code> klasy <code>MainActivity</code>, zaraz pod linią <code>super.onCreate(savedInstanceState)</code>, dopisz wywołanie <code>main()</code>:</li></ol>
+<pre><code class="language-kotlin">    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        main()   // Android wywołuje onCreate przy starcie ekranu aplikacji
+        // dalszy kod funkcji zostaje bez zmian
+</code></pre>
+<ol start="5"><li>Otwórz Logcat: ikona na lewym dolnym pasku albo <em>View &gt; Tool Windows &gt; Logcat</em>. W polu filtra wpisz <code>package:mine tag:System.out</code>: Logcat pokaże wtedy tylko to, co wypisuje <code>println</code>.</li></ol>
 <!-- check -->
-<p>Kliknij zieloną strzałkę <em>Run</em> na tym samym pasku. W oknie na dole pojawi się tekst <code>Witaj w menedżerze zadań!</code>.</p>
-<aside class="warning"><p>Cały menedżer piszesz w tym jednym pliku: klasy i funkcje <strong>nad</strong> funkcją <code>main()</code>, kod testujący w jej wnętrzu, a wywołanie <code>main()</code> zawsze na końcu.</p></aside>
-<aside class="special"><p>Jeśli plik scratch sprawia problemy, uruchom kod w przeglądarce w <a href="https://play.kotlinlang.org/" target="_blank">Kotlin Playground</a>, bez wywołania <code>main()</code> na końcu.</p></aside>
+<p>Uruchom aplikację zieloną strzałką <em>Run</em> na górnym pasku (<em>Shift+F10</em>). Gdy aplikacja wystartuje w emulatorze, w Logcat pojawi się linia zakończona tekstem <code>Witaj w menedżerze zadań!</code>. Na początku linii Logcat dopisuje datę, godzinę i znacznik <code>System.out</code>.</p>
+<aside class="warning"><p>Cały menedżer piszesz w pliku <code>MainActivity.kt</code>, pod klasą <code>MainActivity</code>: klasy i funkcje <strong>nad</strong> funkcją <code>main()</code>, a kod testujący w jej wnętrzu. W klasie <code>MainActivity</code> zmieniasz tylko jedną linię: wywołanie <code>main()</code>.</p></aside>
+<aside class="special"><p>Przed każdym uruchomieniem wyczyść Logcat ikoną kosza na jego pasku: zobaczysz wtedy tylko wynik ostatniego uruchomienia.</p>
+<p>Jeśli emulator nie startuje, uruchom kod w przeglądarce w <a href="https://play.kotlinlang.org/" target="_blank">Kotlin Playground</a>.</p></aside>
       </section>
     
       <section class="codelab-step" data-label="Gemini w Android Studio" data-duration="05" data-group="Przygotowanie">
@@ -79,7 +85,7 @@ main()   // plik scratch wykonuje się od góry do dołu: bez tej linii main() s
     println(titles.size)
 </code></pre>
 <!-- check -->
-<p>Program wypisuje <code>[Kupić mleko, Oddać projekt, Podlać kwiatki]</code> i <code>3</code>. Gemini za każdym razem wyjaśnia trochę innymi słowami. Wyjaśnienie powinno mówić na przykład, że <code>sorted()</code> zwraca nową, posortowaną listę.</p>
+<p>Po uruchomieniu aplikacji Logcat pokazuje <code>[Kupić mleko, Oddać projekt, Podlać kwiatki]</code> i <code>3</code>. Gemini za każdym razem wyjaśnia trochę innymi słowami. Wyjaśnienie powinno mówić na przykład, że <code>sorted()</code> zwraca nową, posortowaną listę.</p>
 <aside class="warning"><p>Jeśli logowanie się nie udaje, zgłoś to nauczycielowi: Gemini jest potrzebne w ćwiczeniach 13 i 14.</p></aside>
       </section>
     
@@ -138,7 +144,7 @@ data class Task(
 </code></pre>
 <p>Funkcję <code>copy</code> kompilator tworzy dla każdej <code>data class</code>: pola, których nie podasz, przepisuje bez zmian. Zapis <code>done = true</code> to argument z nazwą: wartość trafia do parametru <code>done</code>, niezależnie od kolejności parametrów.</p>
 <!-- check -->
-<p>Uruchom program. Oczekiwany wynik:</p>
+<p>Uruchom aplikację. Oczekiwany wynik w Logcat:</p>
 <pre><code class="language-text">Task(id=1, title=Kupić mleko, priority=MEDIUM, done=false)
 #1 Kupić mleko
 [ ] #1 Kupić mleko (średni)
@@ -236,7 +242,7 @@ manager.add(&quot;Oddać projekt&quot;, Priority.HIGH)
 manager.add(&quot;Kupić mleko&quot;)
 </code></pre></div></details>
 <!-- check -->
-<p>Uruchom program. Oczekiwany wynik:</p>
+<p>Uruchom aplikację. Oczekiwany wynik w Logcat:</p>
 <pre><code class="language-text">== Wszystkie zadania ==
 [ ] #1 Przeczytać instrukcję (niski)
 [ ] #2 Oddać projekt (wysoki)
@@ -252,7 +258,7 @@ false
 // ?: podaje wartość zastępczą, gdy po lewej stronie jest null
 println(manager.find(9)?.describe() ?: &quot;Brak zadania&quot;)
 </code></pre>
-<p>Uruchom program, a po sprawdzeniu usuń tę linię.</p></aside>
+<p>Uruchom aplikację, a po sprawdzeniu usuń tę linię.</p></aside>
       </section>
     
       <section class="codelab-step" data-label="Filtrowanie i sortowanie" data-duration="15" data-group="Menedżer zadań w języku Kotlin">
@@ -293,7 +299,7 @@ println(manager.find(9)?.describe() ?: &quot;Brak zadania&quot;)
     manager.sortedByPriority().forEach { println(it.describe()) }
 </code></pre>
 <!-- check -->
-<p>Uruchom program. Oczekiwany wynik po liniach z poprzedniego kroku:</p>
+<p>Uruchom aplikację. Oczekiwany wynik w Logcat po liniach z poprzedniego kroku:</p>
 <pre><code class="language-text">== Do zrobienia ==
 #3 Kupić mleko i chleb
 #4 Podlać kwiatki
@@ -311,7 +317,7 @@ println(manager.find(9)?.describe() ?: &quot;Brak zadania&quot;)
 </code></pre>
       </section>
     
-      <section class="codelab-step" data-label="Pierwsze ćwiczenia z AI" data-duration="30" data-group="Menedżer zadań w języku Kotlin">
+      <section class="codelab-step" data-label="Pierwsze ćwiczenia z AI" data-duration="25" data-group="Menedżer zadań w języku Kotlin">
         <p>Teraz poprosisz AI o fragmenty kodu. AI nie wie, czego potrzebujesz: z krótkiej prośby zgaduje i pisze kod ogólny, który często nie pasuje do Twojego programu.</p>
 <h3 is-upgraded><strong>13. Statystyki</strong></h3>
 <!-- label: ai -->
@@ -325,7 +331,7 @@ println(manager.find(9)?.describe() ?: &quot;Brak zadania&quot;)
 <table><thead><tr><th>Pytanie</th><th>Po co</th></tr></thead><tbody><tr><td><span style="background: var(--neo-pkg-ui); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Co ma działać?</span></td><td>Przykład wyniku pozwala sprawdzić, czy kod działa</td></tr><tr><td><span style="background: var(--neo-pkg-data); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Gdzie w programie?</span></td><td>AI użyje podanych nazw, zamiast tworzyć własne</td></tr><tr><td><span style="background: var(--neo-warning); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Czego oczekuję?</span></td><td>Decydujesz, czy dostajesz wyjaśnienie, wskazówkę, czy kod</td></tr></tbody></table>
 <p>Odpowiedzi na pytania składasz w jedną prośbę, a kolor pokazuje, z którego pytania pochodzi zdanie:</p>
 <p style="border: 2px solid var(--neo-ink); border-radius: 8px; padding: 12px 16px; line-height: 1.9"><span style="background: var(--neo-pkg-ui); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Chcę, żeby program wypisał, ile zadań ma każdy priorytet. Przykład wyniku: {LOW=2, MEDIUM=1, HIGH=1}.</span> <span style="background: var(--neo-pkg-data); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Kod ma być na końcu funkcji main(). Zadania zwraca manager.all(), a priorytet jest we właściwości priority klasy Task. Nie zmieniaj klasy TaskManager i nie twórz nowych klas.</span> <span style="background: var(--neo-warning); color: var(--neo-ink); border-radius: 4px; padding: 1px 4px">Podaj kilka linii kodu i krótko wyjaśnij każdą z nich.</span></p>
-<ol><li>Wklej prośbę do czatu AI.</li><li>Porównaj odpowiedź z odpowiedzią z punktu a.</li><li>Przeczytaj kod. Sprawdź, czy umiesz wyjaśnić każdą linię i czy kod nie zmienia klasy <code>TaskManager</code>.</li><li>Wklej kod na końcu funkcji <code>main()</code> i uruchom program.</li></ol>
+<ol><li>Wklej prośbę do czatu AI.</li><li>Porównaj odpowiedź z odpowiedzią z punktu a.</li><li>Przeczytaj kod. Sprawdź, czy umiesz wyjaśnić każdą linię i czy kod nie zmienia klasy <code>TaskManager</code>.</li><li>Wklej kod na końcu funkcji <code>main()</code> i uruchom aplikację.</li></ol>
 <!-- check -->
 <p>Ostatnia linia wyniku:</p>
 <pre><code class="language-text">{LOW=2, MEDIUM=1, HIGH=1}
@@ -334,7 +340,7 @@ println(manager.find(9)?.describe() ?: &quot;Brak zadania&quot;)
 <h3 is-upgraded><strong>14. Raport w jednej linii</strong></h3>
 <!-- label: ai -->
 <p>Program ma wypisać tytuły zadań posortowanych według priorytetu w jednej linii, rozdzielone średnikami. Tym razem kartę promptu wypełniasz sam.</p>
-<ol><li>Odpowiedz na trzy pytania karty, po jednym lub dwa zdania na każde.</li><li>Złóż odpowiedzi w jedną prośbę i wklej ją do czatu AI.</li><li>Przeczytaj kod. Sprawdź, czy umiesz wyjaśnić każdą linię i czy kod nie zmienia klasy <code>TaskManager</code>.</li><li>Wklej kod na końcu funkcji <code>main()</code> i uruchom program.</li></ol>
+<ol><li>Odpowiedz na trzy pytania karty, po jednym lub dwa zdania na każde.</li><li>Złóż odpowiedzi w jedną prośbę i wklej ją do czatu AI.</li><li>Przeczytaj kod. Sprawdź, czy umiesz wyjaśnić każdą linię i czy kod nie zmienia klasy <code>TaskManager</code>.</li><li>Wklej kod na końcu funkcji <code>main()</code> i uruchom aplikację.</li></ol>
 <!-- check -->
 <p>Ostatnia linia wyniku:</p>
 <pre><code class="language-text">Podlać kwiatki; Kupić mleko i chleb; Przeczytać instrukcję; Zapisać się na konsultacje
