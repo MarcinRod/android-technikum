@@ -23,9 +23,9 @@ body {
   align-items: center;
   justify-content: flex-end;
   padding: 0 24px 0 20px;
-  border-bottom: 3px solid var(--neo-ink);
-  background: var(--neo-primary);
-  color: var(--neo-ink);
+  border-bottom: 3px solid var(--clab-ink);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
 }
 
 .landing-title__brand {
@@ -40,11 +40,11 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 2px 10px;
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: var(--neo-surface);
+  background: var(--clab-surface);
 }
 
 /* Reuse the #theme-toggle styles already defined in codelab-soft-brutalism.css
@@ -58,26 +58,26 @@ body {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-paper);
-  color: var(--neo-ink);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-paper);
+  color: var(--clab-ink);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
   text-decoration: none;
   cursor: pointer;
 }
 
 .landing-title #theme-toggle:hover {
-  background: var(--neo-accent);
+  background: var(--clab-hover);
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--neo-shadow);
+  box-shadow: 1px 1px 0 var(--clab-shadow);
 }
 
 /* ── Hero section ───────────────────────────────────────────────────────────── */
 .hero {
   margin-top: 32px; /* clear fixed top bar */
-  background: var(--neo-primary);
-  border-bottom: 3px solid var(--neo-ink);
+  background: var(--clab-primary);
+  border-bottom: 3px solid var(--clab-ink);
   padding: 64px 32px 56px;
   text-align: center;
 }
@@ -86,10 +86,10 @@ body {
   display: inline-block;
   margin-bottom: 16px;
   padding: 4px 14px;
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -102,7 +102,7 @@ body {
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 900;
   line-height: 1.1;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 .hero__subtitle {
@@ -110,13 +110,13 @@ body {
   margin: 0 auto 32px;
   font-size: 1.05rem;
   line-height: 1.6;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 .hero__meta {
   font-size: 14px;
   font-weight: 700;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   opacity: 0.7;
 }
 
@@ -136,7 +136,7 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin: 0 0 28px;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   opacity: 0.6;
 }
 
@@ -188,16 +188,16 @@ body {
   font-size: 1.2rem;
   font-weight: 900;
   line-height: 1.3;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 .meeting__label {
   display: inline-block;
   margin-right: 8px;
   padding: 2px 10px;
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-primary);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-primary);
   font-size: 0.85rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -221,7 +221,7 @@ body {
   font-family: "Arial Black", Impact, sans-serif;
   font-size: 1.8rem;
   font-weight: 900;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 /* ── Course card ─────────────────────────────────────────────────────────────── */
@@ -229,19 +229,19 @@ body {
   display: flex;
   flex-direction: column;
   padding-top: 24px;
-  border: 3px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 5px 5px 0 var(--neo-shadow);
-  color: var(--neo-ink);
+  border: 3px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 5px 5px 0 var(--clab-shadow);
+  color: var(--clab-ink);
   text-decoration: none;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s;
 }
 
 .course-card:hover {
-  background: var(--card-accent, var(--neo-accent));
+  background: var(--card-accent, var(--clab-hover));
   transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 var(--neo-shadow);
+  box-shadow: 2px 2px 0 var(--clab-shadow);
 }
 
 .card-header {
@@ -261,7 +261,7 @@ body {
   font-size: 1.1rem;
   font-weight: 900;
   line-height: 1.2;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 .card-badges {
@@ -273,24 +273,24 @@ body {
 .card-badge {
   display: inline-block;
   padding: 2px 10px;
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: var(--neo-primary);
+  background: var(--clab-primary);
 }
 
-.card-badge--category { background: var(--card-accent, var(--neo-accent)); }
-.card-badge--duration  { background: var(--neo-surface); }
+.card-badge--category { background: var(--card-accent, var(--clab-hover)); }
+.card-badge--duration  { background: var(--clab-surface); }
 
 .card-summary {
   flex: 1;
   margin: 0 0 20px;
   font-size: 0.9rem;
   line-height: 1.55;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 .card-footer {
@@ -299,9 +299,9 @@ body {
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  border-top: 2px solid var(--neo-ink);
-  background: var(--neo-primary);
-  border-radius: 0px 0px var(--neo-radius) var(--neo-radius);
+  border-top: 2px solid var(--clab-ink);
+  background: var(--clab-primary);
+  border-radius: 0px 0px var(--clab-radius) var(--clab-radius);
 }
 
 .card-author {
@@ -318,7 +318,7 @@ body {
 
 /* ── Footer ──────────────────────────────────────────────────────────────────── */
 .page-footer {
-  border-top: 3px solid var(--neo-ink);
+  border-top: 3px solid var(--clab-ink);
   padding: 20px 32px;
   text-align: center;
   font-size: 13px;

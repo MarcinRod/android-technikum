@@ -54,7 +54,7 @@
 
   /**
    * Applies the theme attribute to the root `<html>` tag and synchronizes
-   * the mobile browser <meta name="theme-color"> with the computed `--neo-primary` CSS token.
+   * the mobile browser <meta name="theme-color"> with the computed `--clab-primary` CSS token.
    *
    * @param {'dark'|'light'} theme - Target theme name.
    */
@@ -62,9 +62,9 @@
     document.documentElement.setAttribute('data-theme', theme);
     updateThemedImages();
 
-    // Synchronize meta theme-color with the active CSS custom property (--neo-primary)
+    // Synchronize meta theme-color with the active CSS custom property (--clab-primary)
     try {
-      var computedColor = getComputedStyle(document.documentElement).getPropertyValue('--neo-primary').trim();
+      var computedColor = getComputedStyle(document.documentElement).getPropertyValue('--clab-primary').trim();
       if (computedColor) {
         var meta = document.querySelector('meta[name="theme-color"]');
         if (!meta) {

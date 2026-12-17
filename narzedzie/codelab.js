@@ -247,7 +247,8 @@
   /**
    * Comments that label a slide in the title bar: `<!-- live -->` (built in) marks a slide shown live,
    * other labels come from the course setting `etykietySlajdow`:
-   * { "kotlin": { "tekst": "Kotlin", "tlo": "#ddd3f3", "tloCiemne": "#4d4170" } } makes `<!-- kotlin -->` a label.
+   * { "kotlin": { "tekst": "Kotlin", "tlo": "var(--clab-accent-purple)" } } makes `<!-- kotlin -->` a label
+   * (`tlo` and optional `tloCiemne` as in `etykietyNaglowkow` below).
    */
   var SLIDE_LABELS = { live: t.live };
   var slideLabelStyles = [];
@@ -287,8 +288,10 @@
    * Labels set by comments under a heading. `<!-- reminder -->` (built in) marks a section that repeats
    * material from an earlier lab ("Przypomnienie"). `<!-- label: key -->` adds a label from the course setting
    * `etykietyNaglowkow`, e.g. the kind of a task:
-   * { "samodzielne": { "tekst": "Samodzielne", "ikona": "edit", "tlo": "#c6e7c9", "tloCiemne": "#2f4a3b" } }.
+   * { "samodzielne": { "tekst": "Samodzielne", "ikona": "edit", "tlo": "var(--clab-accent-green)" } }
+   * (`tlo`: any CSS background, usually a palette variable of the style; optional `tloCiemne` for the dark theme).
    * The comment is removed, so it does not affect slide splitting.
+   * The same label inside text (e.g. a table that explains the kinds): `<span data-label="key"></span>`.
    *
    * @param {HTMLElement} root - The `.codelab` container.
    */
@@ -370,17 +373,31 @@
       var label = HEADING_LABELS[key];
       var heading = headingAbove(marker);
       if (heading && label) {
-        var span = createElement('span', 'heading-label heading-label--tag heading-label--tag-' + key);
-        if (label.icon) {
-          span.appendChild(createElement('i', 'material-icons', label.icon));
-        }
-        span.appendChild(createElement('span', '', label.text));
-        heading.appendChild(span);
+        heading.appendChild(tagLabel(key, label));
       } else if (!label) {
         console.warn('[labels] unknown heading label: ' + key);
       }
       marker.parentNode.removeChild(marker);
     });
+    Array.prototype.forEach.call(root.querySelectorAll('span[data-label]'), function (placeholder) {
+      var key = placeholder.getAttribute('data-label').trim().toLowerCase();
+      var label = HEADING_LABELS[key];
+      if (label) {
+        placeholder.parentNode.replaceChild(tagLabel(key, label), placeholder);
+      } else {
+        console.warn('[labels] unknown label in text: ' + key);
+      }
+    });
+  }
+
+  /** A label from `etykietyNaglowkow`, for `<!-- label: key -->` and `<span data-label="key">`. */
+  function tagLabel(key, label) {
+    var span = createElement('span', 'heading-label heading-label--tag heading-label--tag-' + key);
+    if (label.icon) {
+      span.appendChild(createElement('i', 'material-icons', label.icon));
+    }
+    span.appendChild(createElement('span', '', label.text));
+    return span;
   }
 
   /**

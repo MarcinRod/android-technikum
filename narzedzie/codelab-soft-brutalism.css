@@ -1013,12 +1013,12 @@ body {
    ========================================================================== */
 
 :root {
-  --neo-scrollbar-size: 12px;
+  --clab-scrollbar-size: 12px;
 }
 
 ::-webkit-scrollbar {
-  width: var(--neo-scrollbar-size);
-  height: var(--neo-scrollbar-size);
+  width: var(--clab-scrollbar-size);
+  height: var(--clab-scrollbar-size);
 }
 
 @supports not selector(::-webkit-scrollbar) {
@@ -1531,8 +1531,8 @@ body {
 
 @keyframes link-target-flash {
   0%, 40% {
-    background-color: var(--neo-accent);
-    box-shadow: 0 0 0 8px var(--neo-accent);
+    background-color: var(--clab-hover);
+    box-shadow: 0 0 0 8px var(--clab-hover);
   }
   100% {
     background-color: transparent;
@@ -1793,7 +1793,7 @@ body {
   margin-bottom: 0;
 }
 
-/* Wygląd „soft-brutalism”: kolory (zmienne --neo-*), tła, obramowania, cienie, czcionki, przejścia.
+/* Wygląd „soft-brutalism”: kolory (zmienne --clab-*), tła, obramowania, cienie, czcionki, przejścia.
    Nowy styl to kopia tego pliku z inną treścią (te same selektory i zmienne).
    Plik źródłowy: wynikowy codelab-soft-brutalism.css skleja tools/style.js. */
 
@@ -1808,67 +1808,111 @@ body {
  *   with friendly, accessible "soft" attributes (12px rounded radii, warm paper
  *   backgrounds, pastel accent cards, and readable typography).
  *
- * Architecture & Contents:
- *   1. CSS Custom Properties / Design Tokens (:root & html[data-theme="dark"])
- *   2. Base Document Resets & Typography
- *   3. Root Layout (.codelab flex wrapper, #main, #steps)
- *   4. Fixed Header Bar (#codelab-title, nav buttons, theme toggle, time counter)
- *   5. Navigation Drawer (#drawer, ordered step cards, counter badges)
- *   6. Step Viewport & Reading Card (.codelab-step, .instructions)
- *   7. Content Typography & Spacing (H1-H6, paragraphs, links, inline code)
- *   8. Code Blocks & Syntax Highlighting (.tok-* tokens)
- *   9. Media & Image Rows (responsive images, .codelab-image-row)
- *  10. Custom Elements & Buttons (paper-button, action links)
- *  11. Callout Asides (aside.special, aside.warning)
- *  12. Floating Action Controls (#controls, #fabs, Previous/Next/Done buttons)
- *  13. Step Transitions & Reduced Motion Animations
- *  14. Responsive Layout Breakpoints (@media max-width: 1100px)
+ * Sections:
+ *   Sections 1-35 have the same numbers and titles as in style/struktura.css, so the structure
+ *   and the look of one element are found under the same number. A section without rules here
+ *   is kept as a heading so the numbers stay in step. All colors are variables in section 1.
  */
 
 /* ==========================================================================
    1. Design Tokens & Theme Palettes
    ========================================================================== */
 
+/* All colors of the style are here: one light block (:root) and one dark block (html[data-theme="dark"],
+   set by theme-toggle.js), in the same groups. Rules below use only these variables.
+   The prefix --clab- does not depend on the style: another look defines the same names.
+   Contract for course materials (SVG, diagrams, label colors in kurs.config.json; SKLADNIA.md):
+   the base colors, the accent palette, fonts and radii, and the callout backgrounds --clab-special and
+   --clab-warning. The other variables belong to the style and may change. */
+
 :root {
-  /* Core ink & paper tokens (Light Mode) */
-  --neo-ink: #252331; /* Primary text, borders, and hard drop-shadows */
-  --neo-paper: #f6f1e8; /* Main canvas background behind instructions */
-  --neo-surface: #fffdf8; /* Instruction card and list item surface */
-  --neo-drawer-bg: #f9f5ed; /* Sidebar drawer background */
-  /* Interactive & Accent Colors */
-  --neo-accent: #c2d7ef; /* Hover states and secondary highlights */
-  --neo-red: #f2a18f; /* Red accent token */
-  --neo-primary: #e4e4e4; /* Top bar and active step button background */
-  --neo-link: #3d70a8; /* Link text color */
-  /* Callout & Status Colors */
-  --neo-warning: #f4c2ae; /* Warning aside background */
-  --neo-warning-accent: #c97863; /* Warning aside border accent */
-  --neo-special: #c6e7c9; /* Informational aside background & action buttons */
-  --neo-special-accent: #8fc194; /* Informational aside border accent */
-  /* Geometry & Shadows */
-  --neo-shadow: rgba(37, 35, 49, 0.7); /* Hard brutalist shadow color */
-  --neo-radius: 12px; /* Standard corner radius */
-  --neo-radius-small: 8px; /* Smaller corner radius for badges and buttons */
-  /* Font Families */
-  --neo-text-font: Arial, sans-serif;
-  --neo-code-font: "Source Code Pro", ui-monospace, SFMono-Regular, Consolas, monospace;
+  /* Contract: base colors */
+  --clab-ink: #252331; /* Text, borders, and hard drop-shadows */
+  --clab-paper: #f6f1e8; /* Page background behind instructions */
+  --clab-surface: #fffdf8; /* Instruction card and box background */
+  --clab-primary: #e4e4e4; /* Top bar, table headers, active step button */
+  --clab-shadow: rgba(37, 35, 49, 0.7); /* Hard brutalist shadow color */
+
+  /* Contract: accent palette (labels, diagram layers, SVG fills) */
+  --clab-accent-blue: #dbe7f5;
+  --clab-accent-green: #c6e7c9;
+  --clab-accent-purple: #e3dcf5;
+  --clab-accent-orange: #f4c2ae;
+  --clab-accent-red: #f2a18f;
+
+  /* Contract: geometry and fonts */
+  --clab-radius: 12px; /* Standard corner radius */
+  --clab-radius-small: 8px; /* Smaller corner radius for badges and buttons */
+  --clab-text-font: Arial, sans-serif;
+  --clab-code-font: "Source Code Pro", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Style: page elements */
+  --clab-drawer-bg: #f9f5ed; /* Sidebar drawer background */
+  --clab-hover: #c2d7ef; /* Hover states and secondary highlights */
+  --clab-link: #3d70a8; /* Link text color */
+  --clab-table-stripe: rgba(194, 215, 239, 0.28); /* Even table rows, both themes */
+
+  /* Style: callouts, background and border */
+  --clab-warning: #f4c2ae; /* > aside negative */
+  --clab-warning-border: #c97863;
+  --clab-special: #c6e7c9; /* > aside positive, action buttons, > aside more */
+  --clab-special-border: #8fc194;
+  --clab-note: var(--clab-accent-blue); /* > aside note */
+  --clab-note-border: #3d70a8;
+  --clab-experiment: #f7e7b4; /* > aside experiment */
+  --clab-experiment-border: #c9971c;
+  --clab-check: #e9e6f0; /* <!-- check --> */
+  --clab-check-border: #6f6a85;
+  --clab-todo: #fff1a8; /* > aside todo */
+
+  /* Style: code blocks, dark in both page themes, so there are no dark values.
+     What gets a color follows Android Studio (tokens from modern-prettify.js). */
+  --clab-code-bg: #343342;
+  --clab-code-text: #f5f7f8;
+  --clab-code-scrollbar-thumb: #6c6a7c;
+  --clab-syntax-comment: #aab7c4;
+  --clab-syntax-keyword: #ff79c6;
+  --clab-syntax-type: #8be9fd;
+  --clab-syntax-string: #a8e6a3;
+  --clab-syntax-number: #2899b5;
+  --clab-syntax-annotation: #ffb86c;
+  --clab-syntax-function: #50fa7b;
+  --clab-syntax-parameter: #38a3d5;
+  --clab-syntax-property: #bd93f9;
+  --clab-syntax-constant: #bd93f9;
 }
 
-/* Dark Theme Tokens (activated via html[data-theme="dark"] by theme-toggle.js) */
 html[data-theme="dark"] {
-  --neo-ink: #f2eef8;
-  --neo-paper: #1c1a24;
-  --neo-surface: #2a2735;
-  --neo-drawer-bg: #221f2b;
-  --neo-accent: #65c0db;
-  --neo-red: #d9614b;
-  --neo-primary: #5f5c6d;
-  --neo-link: #7ec8f0;
-  --neo-warning: hsl(5, 58%, 55%);
-  --neo-warning-accent: #e88c84;
-  --neo-special: #598f70;
-  --neo-special-accent: #79c99a;
-  --neo-shadow: rgba(20, 18, 29, 0.7);
+  /* Contract: base colors */
+  --clab-ink: #f2eef8;
+  --clab-paper: #1c1a24;
+  --clab-surface: #2a2735;
+  --clab-primary: #5f5c6d;
+  --clab-shadow: rgba(20, 18, 29, 0.7);
+
+  /* Contract: accent palette */
+  --clab-accent-blue: #2c4558;
+  --clab-accent-green: #2f4a3b;
+  --clab-accent-purple: #4d4170;
+  --clab-accent-orange: #6b3a30;
+  --clab-accent-red: #d9614b;
+
+  /* Style: page elements */
+  --clab-drawer-bg: #221f2b;
+  --clab-hover: #65c0db;
+  --clab-link: #7ec8f0;
+
+  /* Style: callouts, background and border */
+  --clab-warning: hsl(5, 58%, 55%);
+  --clab-warning-border: #e88c84;
+  --clab-special: #598f70;
+  --clab-special-border: #79c99a;
+  --clab-note-border: #7ec8f0;
+  --clab-experiment: #4d4120;
+  --clab-experiment-border: #e6c35c;
+  --clab-check: #34303f;
+  --clab-check-border: #a9a3c2;
+  --clab-todo: #5c5121;
 }
 
 /* ==========================================================================
@@ -1876,9 +1920,9 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 body {
-  background: var(--neo-paper);
-  color: var(--neo-ink);
-  font-family: var(--neo-text-font);
+  background: var(--clab-paper);
+  color: var(--clab-ink);
+  font-family: var(--clab-text-font);
 }
 
 .codelab,
@@ -1887,7 +1931,7 @@ body {
 .codelab #controls,
 .codelab-step,
 .codelab-step .instructions {
-  font-family: var(--neo-text-font);
+  font-family: var(--clab-text-font);
 }
 
 /* ==========================================================================
@@ -1899,49 +1943,49 @@ body {
    ========================================================================== */
 
 .codelab #drawer {
-  border-right: 3px solid var(--neo-ink);
-  background: var(--neo-drawer-bg);
+  border-right: 3px solid var(--clab-ink);
+  background: var(--clab-drawer-bg);
 }
 
 .codelab #drawer .steps li a {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
-  color: var(--neo-ink);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
+  color: var(--clab-ink);
   font-weight: 700;
   text-decoration: none;
 }
 
 .codelab #drawer .steps li a::before {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-primary);
-  color: var(--neo-ink);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
   font-weight: 900;
 }
 
 .codelab #drawer .steps li a:hover {
-  background: var(--neo-accent);
-  color: var(--neo-ink);
-  box-shadow: 2px 2px 0 var(--neo-shadow);
+  background: var(--clab-hover);
+  color: var(--clab-ink);
+  box-shadow: 2px 2px 0 var(--clab-shadow);
 }
 
 .codelab #drawer .steps li[selected] a {
-  background: var(--neo-primary);
-  color: var(--neo-ink);
-  box-shadow: 2px 2px 0 var(--neo-shadow);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
+  box-shadow: 2px 2px 0 var(--clab-shadow);
 }
 
 .codelab #drawer .steps li[selected] a::before {
-  background: var(--neo-surface);
+  background: var(--clab-surface);
 }
 
 .codelab #drawer .time-tracker {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  color: var(--neo-ink);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  color: var(--clab-ink);
 }
 
 .codelab #drawer .time-tracker summary {
@@ -1955,7 +1999,7 @@ body {
 
 .codelab #drawer .time-tracker th,
 .codelab #drawer .time-tracker td {
-  border-bottom: 1px solid var(--neo-ink);
+  border-bottom: 1px solid var(--clab-ink);
 }
 
 .codelab #drawer .time-tracker .time-tracker__total td {
@@ -1964,10 +2008,10 @@ body {
 }
 
 .codelab #drawer .time-tracker__buttons button {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-primary);
-  color: var(--neo-ink);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
   font-weight: 700;
   cursor: pointer;
 }
@@ -1977,52 +2021,52 @@ body {
    ========================================================================== */
 
 .codelab #codelab-title {
-  border-bottom: 3px solid var(--neo-ink);
-  background: var(--neo-primary);
-  color: var(--neo-ink);
+  border-bottom: 3px solid var(--clab-ink);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
 }
 
 .codelab #codelab-title h1 {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   font-family: "Arial Black", Impact, sans-serif;
   font-weight: 900;
 }
 
 .codelab #codelab-nav-buttons #arrow-back,
 .codelab #codelab-nav-buttons #menu {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-paper);
-  color: var(--neo-ink);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-paper);
+  color: var(--clab-ink);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
   text-decoration: none;
 }
 
 .codelab #codelab-title #theme-toggle {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-paper);
-  color: var(--neo-ink);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-paper);
+  color: var(--clab-ink);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
   text-decoration: none;
   cursor: pointer;
 }
 
 .codelab #codelab-title #theme-toggle:hover {
-  background: var(--neo-accent);
-  box-shadow: 1px 1px 0 var(--neo-shadow);
+  background: var(--clab-hover);
+  box-shadow: 1px 1px 0 var(--clab-shadow);
 }
 
 .codelab #codelab-nav-buttons #arrow-back:hover,
 .codelab #codelab-nav-buttons #menu:hover {
-  background: var(--neo-accent);
-  box-shadow: 1px 1px 0 var(--neo-shadow);
+  background: var(--clab-hover);
+  box-shadow: 1px 1px 0 var(--clab-shadow);
 }
 
 .codelab #codelab-title .lab-weight {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-special);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-special);
   font-weight: 700;
 }
 
@@ -2035,14 +2079,14 @@ body {
    ========================================================================== */
 
 .codelab #main {
-  background: var(--neo-paper);
+  background: var(--clab-paper);
 }
 
 .codelab-step .instructions {
-  border: 3px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 6px 6px 0 var(--neo-shadow);
+  border: 3px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 6px 6px 0 var(--clab-shadow);
 }
 
 .codelab-step img.dark-invert {
@@ -2061,7 +2105,7 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 .codelab-step h2,
 .codelab-step h3,
 .codelab-step h4 {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   font-family: "Arial Black", Impact, sans-serif;
   font-weight: 900;
 }
@@ -2069,23 +2113,23 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 .codelab-step p,
 .codelab-step ul,
 .codelab-step li {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 .codelab-step table {
   border-collapse: separate;
   border-spacing: 0;
-  border: 3px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 4px 4px 0 var(--neo-shadow);
+  border: 3px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 4px 4px 0 var(--clab-shadow);
 }
 
 .codelab-step th,
 .codelab-step td {
-  border-right: 2px solid var(--neo-ink);
-  border-bottom: 2px solid var(--neo-ink);
-  color: var(--neo-ink);
+  border-right: 2px solid var(--clab-ink);
+  border-bottom: 2px solid var(--clab-ink);
+  color: var(--clab-ink);
 }
 
 .codelab-step th:last-child,
@@ -2098,7 +2142,7 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 }
 
 .codelab-step thead th {
-  background: var(--neo-primary);
+  background: var(--clab-primary);
   font-family: "Arial Black", Impact, sans-serif;
   font-weight: 900;
   letter-spacing: 0.02em;
@@ -2106,11 +2150,11 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 }
 
 .codelab-step tbody tr:nth-child(even) td {
-  background: rgba(194, 215, 239, 0.28);
+  background: var(--clab-table-stripe);
 }
 
 .codelab-step a {
-  color: var(--neo-link);
+  color: var(--clab-link);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -2118,8 +2162,8 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 }
 
 .codelab-step code:not(pre code) {
-  color: var(--neo-ink);
-  font-family: var(--neo-code-font);
+  color: var(--clab-ink);
+  font-family: var(--clab-code-font);
   font-weight: 700;
 }
 
@@ -2128,78 +2172,77 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    ========================================================================== */
 
 .codelab-step pre {
-  border: 3px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: #343342;
-  box-shadow: 4px 4px 0 var(--neo-shadow);
-  color: #f5f7f8;
+  border: 3px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-code-bg);
+  box-shadow: 4px 4px 0 var(--clab-shadow);
+  color: var(--clab-code-text);
 }
 
 .codelab-step pre code {
   background: transparent;
-  color: #f5f7f8;
-  font-family: var(--neo-code-font);
+  color: var(--clab-code-text);
+  font-family: var(--clab-code-font);
 }
 
-/* Syntax Token Colors (Generated by modern-prettify.js).
-   What gets a color follows Android Studio; code blocks are dark in both page themes. */
+/* Syntax token colors (classes from modern-prettify.js) */
 .codelab-step pre code .tok-comment {
-  color: #aab7c4;
+  color: var(--clab-syntax-comment);
   font-style: italic;
 }
 
+/* @param in KDoc */
 .codelab-step pre code .tok-doc-tag {
   font-weight: 700;
 }
 
-/* @param in KDoc */
+/* escape: also \n, $name, ${...} */
 .codelab-step pre code .tok-keyword,
 .codelab-step pre code .tok-escape {
-  color: #ff79c6;
+  color: var(--clab-syntax-keyword);
 }
 
-/* also \n, $name, ${...} */
 .codelab-step pre code .tok-type {
-  color: #8be9fd;
+  color: var(--clab-syntax-type);
 }
 
 .codelab-step pre code .tok-string {
-  color: #a8e6a3;
+  color: var(--clab-syntax-string);
 }
 
 .codelab-step pre code .tok-number {
-  color: #2899b5;
-}
-
-.codelab-step pre code .tok-annotation,
-.codelab-step pre code .tok-label {
-  color: #ffb86c;
+  color: var(--clab-syntax-number);
 }
 
 /* @Composable, return@forEach */
-.codelab-step pre code .tok-function,
-.codelab-step pre code .tok-composable {
-  color: #50fa7b;
+.codelab-step pre code .tok-annotation,
+.codelab-step pre code .tok-label {
+  color: var(--clab-syntax-annotation);
 }
 
 /* fun name(, Text( */
-.codelab-step pre code .tok-parameter {
-  color: #38a3d5;
+.codelab-step pre code .tok-function,
+.codelab-step pre code .tok-composable {
+  color: var(--clab-syntax-function);
 }
 
 /* named argument: text = */
-.codelab-step pre code .tok-property {
-  color: #bd93f9;
+.codelab-step pre code .tok-parameter {
+  color: var(--clab-syntax-parameter);
 }
 
-.codelab-step pre code .tok-constant {
-  color: #bd93f9;
-  font-style: italic;
+.codelab-step pre code .tok-property {
+  color: var(--clab-syntax-property);
 }
 
 /* Priority.HIGH, R.string.add */
+.codelab-step pre code .tok-constant {
+  color: var(--clab-syntax-constant);
+  font-style: italic;
+}
+
+/* var: underlined as in Android Studio */
 .codelab-step pre code .tok-mutable {
-  /* var: underlined as in Android Studio */
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -2210,7 +2253,7 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    ========================================================================== */
 
 .codelab-step .image-note {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   opacity: 0.6; /* gray in both themes */
   font-style: italic;
 }
@@ -2220,25 +2263,25 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    ========================================================================== */
 
 .codelab-step paper-button.colored {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-special);
-  color: var(--neo-ink);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-special);
+  color: var(--clab-ink);
   font-family: "Arial Black", Impact, sans-serif;
   font-weight: 900;
   text-decoration: none;
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
 }
 
 .codelab-step paper-button.colored:hover {
-  background: var(--neo-accent);
-  box-shadow: 2px 2px 0 var(--neo-shadow);
+  background: var(--clab-hover);
+  box-shadow: 2px 2px 0 var(--clab-shadow);
 }
 
 .codelab-step paper-button.colored:focus-visible,
 .codelab #codelab-nav-buttons a:focus-visible,
 .codelab #controls a:focus-visible {
-  outline: 3px solid var(--neo-ink);
+  outline: 3px solid var(--clab-ink);
   outline-offset: 4px;
 }
 
@@ -2247,25 +2290,25 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    ========================================================================== */
 
 .codelab-step aside {
-  border: 2px solid var(--neo-ink);
+  border: 2px solid var(--clab-ink);
   border-left-width: 8px;
-  border-radius: var(--neo-radius);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  border-radius: var(--clab-radius);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
   font-weight: 600;
 }
 
 /* Warning callout (from '> aside negative') */
 .codelab-step aside.warning {
-  background: var(--neo-warning);
-  border-color: var(--neo-warning-accent);
-  color: var(--neo-ink);
+  background: var(--clab-warning);
+  border-color: var(--clab-warning-border);
+  color: var(--clab-ink);
 }
 
 /* Informational callout (from '> aside positive') */
 .codelab-step aside.special {
-  background: var(--neo-special);
-  border-color: var(--neo-special-accent);
-  color: var(--neo-ink);
+  background: var(--clab-special);
+  border-color: var(--clab-special-border);
+  color: var(--clab-ink);
 }
 
 /* ==========================================================================
@@ -2275,11 +2318,11 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 .codelab #controls #previous-step,
 .codelab #controls #next-step,
 .codelab #controls #done {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-primary);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
-  color: var(--neo-ink);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-primary);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
+  color: var(--clab-ink);
   font-family: "Arial Black", Impact, sans-serif;
   font-weight: 900;
   text-decoration: none;
@@ -2288,8 +2331,8 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 .codelab #controls #previous-step:hover,
 .codelab #controls #next-step:hover,
 .codelab #controls #done:hover {
-  background: var(--neo-accent);
-  box-shadow: 2px 2px 0 var(--neo-shadow);
+  background: var(--clab-hover);
+  box-shadow: 2px 2px 0 var(--clab-shadow);
 }
 
 /* ==========================================================================
@@ -2309,7 +2352,7 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 
 .codelab #codelab-title .author {
   font-style: italic;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 /* ==========================================================================
@@ -2337,9 +2380,9 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 
 .codelab.slides #drawer {
   /* Rounded on the side facing the slide; the right edge stays attached to the screen edge */
-  border: 3px solid var(--neo-ink);
+  border: 3px solid var(--clab-ink);
   border-right: none;
-  border-radius: var(--neo-radius) 0 0 var(--neo-radius);
+  border-radius: var(--clab-radius) 0 0 var(--clab-radius);
 }
 
 .codelab.slides #codelab-title .slide-info-title {
@@ -2362,42 +2405,38 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    ::-webkit-scrollbar rules on elements that set scrollbar-color or scrollbar-width.
    ========================================================================== */
 
-:root {
-  --neo-code-scrollbar-thumb: #6c6a7c;
-}
-
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-primary);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-primary);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--neo-accent);
+  background: var(--clab-hover);
 }
 
 /* Code blocks have a dark background in both themes */
 .codelab-step pre::-webkit-scrollbar-thumb {
-  border-color: #343342;
-  background: var(--neo-code-scrollbar-thumb);
+  border-color: var(--clab-code-bg);
+  background: var(--clab-code-scrollbar-thumb);
 }
 
 .codelab-step pre::-webkit-scrollbar-thumb:hover {
-  background: var(--neo-accent);
+  background: var(--clab-hover);
 }
 
 @supports not selector(::-webkit-scrollbar) {
   * {
-    scrollbar-color: var(--neo-primary) transparent;
+    scrollbar-color: var(--clab-primary) transparent;
   }
 
   .codelab-step pre {
-    scrollbar-color: var(--neo-code-scrollbar-thumb) #343342;
+    scrollbar-color: var(--clab-code-scrollbar-thumb) var(--clab-code-bg);
   }
 
 }
@@ -2415,20 +2454,20 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 }
 
 .code-compare__tab {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-surface);
-  color: var(--neo-ink);
-  box-shadow: 2px 2px 0 var(--neo-shadow);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-surface);
+  color: var(--clab-ink);
+  box-shadow: 2px 2px 0 var(--clab-shadow);
   cursor: pointer;
 }
 
 .code-compare__tab:hover {
-  background: var(--neo-accent);
+  background: var(--clab-hover);
 }
 
 .code-compare__tab:focus-visible {
-  outline: 3px solid var(--neo-link);
+  outline: 3px solid var(--clab-link);
   outline-offset: 2px;
 }
 
@@ -2436,12 +2475,12 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 .codelab[data-compare="java"] .code-compare__tab[data-lang="java"],
 .codelab[data-compare="python"] .code-compare__tab[data-lang="python"],
 .codelab[data-compare="none"] .code-compare__tab[data-lang="none"] {
-  background: var(--neo-special);
+  background: var(--clab-special);
 }
 
 .code-compare__missing {
-  border: 2px dashed var(--neo-ink);
-  border-radius: var(--neo-radius);
+  border: 2px dashed var(--clab-ink);
+  border-radius: var(--clab-radius);
   font-style: italic;
 }
 
@@ -2452,22 +2491,22 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    ========================================================================== */
 
 .flow-step {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
 }
 
 .flow-step--device {
-  background: var(--neo-special);
+  background: var(--clab-special);
 }
 
 .flow-arrow::after {
-  background: var(--neo-ink);
+  background: var(--clab-ink);
 }
 
 .flow-diagram--vertical .flow-arrow::after {
-  background: var(--neo-ink);
+  background: var(--clab-ink);
 }
 
 /* ==========================================================================
@@ -2476,7 +2515,7 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    ========================================================================== */
 
 .codelab-step .step-group {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   opacity: 0.6; /* gray in both themes */
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -2484,7 +2523,7 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
 }
 
 .codelab #drawer .steps li.drawer-group {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2496,26 +2535,18 @@ html[data-theme="dark"] .codelab-step img.dark-invert {
    md-to-codelab.js warns when a built page still contains them.
    ========================================================================== */
 
-:root {
-  --neo-todo: #fff1a8;
-}
-
-html[data-theme="dark"] {
-  --neo-todo: #5c5121;
-}
-
 .codelab-step aside.todo {
-  border: 2px dashed var(--neo-ink);
+  border: 2px dashed var(--clab-ink);
   border-left-width: 8px;
   border-left-style: solid;
-  background: var(--neo-todo);
-  color: var(--neo-ink);
+  background: var(--clab-todo);
+  color: var(--clab-ink);
   box-shadow: none;
 }
 
 .codelab-step aside.todo::before {
-  border: 1.5px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
+  border: 1.5px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
   font-weight: 900;
   letter-spacing: 0.08em;
 }
@@ -2526,32 +2557,22 @@ html[data-theme="dark"] {
    Every line of the HTML must start with "<" (converter rule).
    ========================================================================== */
 
-:root {
-  --neo-pkg-data: #d9eedb;
-  --neo-pkg-ui: #dbe7f5;
-}
-
-html[data-theme="dark"] {
-  --neo-pkg-data: #2f4a3b;
-  --neo-pkg-ui: #2c4558;
-}
-
 .pkg-box {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-surface);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-surface);
 }
 
 .pkg-box--root {
-  box-shadow: 3px 3px 0 var(--neo-shadow);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
 }
 
 .pkg-box--data {
-  background: var(--neo-pkg-data);
+  background: var(--clab-accent-green);
 }
 
 .pkg-box--ui {
-  background: var(--neo-pkg-ui);
+  background: var(--clab-accent-blue);
 }
 
 .pkg-name {
@@ -2560,11 +2581,11 @@ html[data-theme="dark"] {
 
 /* Flow diagram steps in the colours of the package tree layers */
 .flow-step--ui {
-  background: var(--neo-pkg-ui);
+  background: var(--clab-accent-blue);
 }
 
 .flow-step--data {
-  background: var(--neo-pkg-data);
+  background: var(--clab-accent-green);
 }
 
 .pkg-name span {
@@ -2583,25 +2604,15 @@ html[data-theme="dark"] {
    A low blue callout under commented code, labelled through ::before.
    ========================================================================== */
 
-:root {
-  --neo-note: #dbe7f5;
-  --neo-note-accent: #3d70a8;
-}
-
-html[data-theme="dark"] {
-  --neo-note: #2c4558;
-  --neo-note-accent: #7ec8f0;
-}
-
 .codelab-step aside.note {
-  border-color: var(--neo-note-accent);
-  background: var(--neo-note);
-  color: var(--neo-ink);
+  border-color: var(--clab-note-border);
+  background: var(--clab-note);
+  color: var(--clab-ink);
 }
 
 .codelab-step aside.note .aside-label {
-  border: 1.5px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
+  border: 1.5px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2613,9 +2624,9 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 .codelab.slides #codelab-title .slide-live {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-warning);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-warning);
   font-weight: 700;
 }
 
@@ -2636,21 +2647,21 @@ html[data-theme="dark"] {
 
 .code-shot img.screen,
 .shot-row img.screen {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
 }
 
 .codelab.slides .code-shot-side {
-  border: 3px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 4px 4px 0 var(--neo-shadow);
+  border: 3px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 4px 4px 0 var(--clab-shadow);
 }
 
 .codelab.slides .code-shot-side__label {
-  border-bottom: 2px solid var(--neo-ink);
-  background: var(--neo-primary);
-  color: var(--neo-ink);
+  border-bottom: 2px solid var(--clab-ink);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
   font-family: "Arial Black", Impact, sans-serif;
   font-weight: 900;
   letter-spacing: 0.02em;
@@ -2664,8 +2675,8 @@ html[data-theme="dark"] {
 
 .codelab-step hr {
   border: 0;
-  border-top: 3px solid var(--neo-shadow);
-  box-shadow: 0 1px 0 var(--neo-shadow);
+  border-top: 3px solid var(--clab-shadow);
+  box-shadow: 0 1px 0 var(--clab-shadow);
 }
 
 /* ==========================================================================
@@ -2674,16 +2685,16 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 .bar-chart {
-  border: 3px solid var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-surface);
-  box-shadow: 4px 4px 0 var(--neo-shadow);
+  border: 3px solid var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-surface);
+  box-shadow: 4px 4px 0 var(--clab-shadow);
 }
 
 .bar-chart-title {
-  border-bottom: 2px solid var(--neo-ink);
-  background: var(--neo-primary);
-  color: var(--neo-ink);
+  border-bottom: 2px solid var(--clab-ink);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
   font-family: "Arial Black", Impact, sans-serif;
   font-weight: 900;
   letter-spacing: 0.02em;
@@ -2691,17 +2702,17 @@ html[data-theme="dark"] {
 }
 
 .bar-fill {
-  border: 2px solid var(--neo-ink);
+  border: 2px solid var(--clab-ink);
   border-radius: 0 4px 4px 0;
-  background: var(--neo-accent);
+  background: var(--clab-hover);
 }
 
 .bar-value {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
 }
 
 .chart-note {
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   opacity: 0.8;
 }
 
@@ -2712,12 +2723,12 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 .codelab-step .link-target {
-  border-radius: var(--neo-radius-small);
+  border-radius: var(--clab-radius-small);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .codelab-step .link-target {
-    outline: 3px solid var(--neo-accent);
+    outline: 3px solid var(--clab-hover);
     outline-offset: 4px;
   }
 
@@ -2729,20 +2740,10 @@ html[data-theme="dark"] {
    titled with its own ### heading inside the frame.
    ========================================================================== */
 
-:root {
-  --neo-experiment: #f7e7b4;
-  --neo-experiment-accent: #c9971c;
-}
-
-html[data-theme="dark"] {
-  --neo-experiment: #4d4120;
-  --neo-experiment-accent: #e6c35c;
-}
-
 .codelab-step aside.experiment {
-  border-color: var(--neo-experiment-accent);
-  background: var(--neo-experiment);
-  color: var(--neo-ink);
+  border-color: var(--clab-experiment-border);
+  background: var(--clab-experiment);
+  color: var(--clab-ink);
 }
 
 /* ==========================================================================
@@ -2758,14 +2759,14 @@ html[data-theme="dark"] {
 /* ==========================================================================
    32. Heading Label (`<!-- reminder -->` or `<!-- label: key -->` under a heading, set by codelab.js)
    "Przypomnienie" marks a section that repeats material from an earlier lab; other labels come from
-   the course setting `etykietyNaglowkow` (e.g. the kind of a task).
+   the course setting `etykietyNaglowkow` (e.g. the kind of a task), also in text as `<span data-label="key">`.
    ========================================================================== */
 
 .codelab .heading-label {
-  border: 2px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
-  background: var(--neo-primary);
-  color: var(--neo-ink);
+  border: 2px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
+  background: var(--clab-primary);
+  color: var(--clab-ink);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -2782,23 +2783,13 @@ html[data-theme="dark"] {
    the paragraph that tells the student to run the app and compare the result.
    ========================================================================== */
 
-:root {
-  --neo-check: #e9e6f0;
-  --neo-check-accent: #6f6a85;
-}
-
-html[data-theme="dark"] {
-  --neo-check: #34303f;
-  --neo-check-accent: #a9a3c2;
-}
-
 .codelab-step .check-box {
-  border: 2px solid var(--neo-check-accent);
+  border: 2px solid var(--clab-check-border);
   border-left-width: 8px;
-  border-radius: var(--neo-radius);
-  box-shadow: 3px 3px 0 var(--neo-shadow);
-  background: var(--neo-check);
-  color: var(--neo-ink);
+  border-radius: var(--clab-radius);
+  box-shadow: 3px 3px 0 var(--clab-shadow);
+  background: var(--clab-check);
+  color: var(--clab-ink);
 }
 
 .codelab-step .check-box__title {
@@ -2806,7 +2797,7 @@ html[data-theme="dark"] {
 }
 
 .codelab-step .check-box__title .material-icons {
-  color: var(--neo-check-accent);
+  color: var(--clab-check-border);
 }
 
 /* ==========================================================================
@@ -2815,9 +2806,9 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 .codelab-step p.action-step::before {
-  border: 2px solid var(--neo-ink);
+  border: 2px solid var(--clab-ink);
   border-radius: 6px;
-  color: var(--neo-ink);
+  color: var(--clab-ink);
   font-family: "Material Icons";
 }
 
@@ -2828,9 +2819,9 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 .codelab-step details.more {
-  border: 2px dashed var(--neo-ink);
-  border-radius: var(--neo-radius);
-  background: var(--neo-special);
+  border: 2px dashed var(--clab-ink);
+  border-radius: var(--clab-radius);
+  background: var(--clab-special);
 }
 
 .codelab-step details.more > summary {
@@ -2839,17 +2830,17 @@ html[data-theme="dark"] {
 }
 
 .codelab-step details.more > summary .aside-label {
-  border: 1.5px solid var(--neo-ink);
-  border-radius: var(--neo-radius-small);
+  border: 1.5px solid var(--clab-ink);
+  border-radius: var(--clab-radius-small);
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .codelab-step details.more > summary:focus-visible {
-  outline: 2px solid var(--neo-link);
+  outline: 2px solid var(--clab-link);
   outline-offset: 2px;
-  border-radius: var(--neo-radius);
+  border-radius: var(--clab-radius);
 }
 
 .codelab-step details.more .more-chevron {

@@ -28,34 +28,34 @@
     
       <section class="codelab-step" data-label="Aplikacja w działaniu" data-duration="01" data-group="Gdzie jesteśmy">
         <p>Nagranie pokazuje dodanie zadania, oznaczenie zadania jako wykonanego, szczegóły zadania, pomysły pobrane z serwera i usunięcie zadania.</p>
-<video src="img/aplikacja.mp4" controls muted playsinline style="display: block; height: 700px; margin: 16px auto; border: 2px solid var(--neo-ink); border-radius: 12px"></video>
+<video src="img/aplikacja.mp4" controls muted playsinline style="display: block; height: 700px; margin: 16px auto; border: 2px solid var(--clab-ink); border-radius: 12px"></video>
       </section>
     
       <section class="codelab-step" data-label="Mapa aplikacji" data-duration="02" data-group="Gdzie jesteśmy">
         <!-- mapa-aplikacji: dzis=model -->
-<svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--neo-text-font, Arial, sans-serif)">
-<defs><marker id="mapa-strzalka" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<text x="340" y="22" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="var(--neo-ink, #252331)">Aplikacja: Lista zadań</text>
-<rect x="20" y="36" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="32" y="54" font-size="12" fill="var(--neo-ink, #252331)">Warstwa UI</text>
-<rect x="20" y="276" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="32" y="294" font-size="12" fill="var(--neo-ink, #252331)">Warstwa danych</text>
-<g data-blok="ekrany"><rect x="40" y="70" width="400" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="240" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Ekrany</text><text x="240" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">lista zadań, szczegóły zadania, pomysły</text></g>
-<g data-blok="nawigacja"><rect x="460" y="70" width="180" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="550" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Nawigacja</text><text x="550" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">między ekranami</text></g>
-<g data-blok="stan"><rect x="40" y="176" width="600" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="340" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Stan i logika ekranów</text><text x="340" y="217.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">klasy ViewModel</text></g>
-<g data-blok="repozytoria"><rect x="40" y="310" width="420" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="250" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Repozytoria</text><text x="250" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">jedno wejście do każdego rodzaju danych</text></g>
-<g data-blok="baza"><rect x="40" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="140" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Baza danych</text><text x="140" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">zapisane zadania, Room</text></g>
-<g data-blok="serwer"><rect x="260" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="360" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Serwer</text><text x="360" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">pomysły na zadania, Retrofit</text></g>
-<g data-blok="model"><rect x="480" y="310" width="160" height="170" rx="6" fill="var(--neo-primary, #e4e4e4)" stroke="var(--neo-ink, #252331)" stroke-width="4"/><text x="560" y="385.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Model danych</text><text x="560" y="404.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">Task, Priority</text></g>
-<line x1="170" y1="136" x2="170" y2="173" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
-<line x1="300" y1="174" x2="300" y2="137" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
-<line x1="250" y1="308" x2="250" y2="243" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
-<line x1="140" y1="414" x2="140" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
-<line x1="360" y1="414" x2="360" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
-<text x="180" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">zdarzenia</text>
-<text x="310" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">stan</text>
-<rect x="528" y="299" width="64" height="22" rx="11" fill="var(--neo-warning, #f4c2ae)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
-<text x="560" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="var(--neo-ink, #252331)">dziś</text>
+<svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--clab-text-font, Arial, sans-serif)">
+<defs><marker id="mapa-strzalka" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="340" y="22" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="var(--clab-ink, #252331)">Aplikacja: Lista zadań</text>
+<rect x="20" y="36" width="640" height="224" rx="8" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="54" font-size="12" fill="var(--clab-ink, #252331)">Warstwa UI</text>
+<rect x="20" y="276" width="640" height="224" rx="8" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="294" font-size="12" fill="var(--clab-ink, #252331)">Warstwa danych</text>
+<g data-blok="ekrany"><rect x="40" y="70" width="400" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="240" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Ekrany</text><text x="240" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">lista zadań, szczegóły zadania, pomysły</text></g>
+<g data-blok="nawigacja"><rect x="460" y="70" width="180" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="550" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Nawigacja</text><text x="550" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">między ekranami</text></g>
+<g data-blok="stan"><rect x="40" y="176" width="600" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="340" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Stan i logika ekranów</text><text x="340" y="217.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">klasy ViewModel</text></g>
+<g data-blok="repozytoria"><rect x="40" y="310" width="420" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="250" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Repozytoria</text><text x="250" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">jedno wejście do każdego rodzaju danych</text></g>
+<g data-blok="baza"><rect x="40" y="416" width="200" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="140" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Baza danych</text><text x="140" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">zapisane zadania, Room</text></g>
+<g data-blok="serwer"><rect x="260" y="416" width="200" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="360" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Serwer</text><text x="360" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">pomysły na zadania, Retrofit</text></g>
+<g data-blok="model"><rect x="480" y="310" width="160" height="170" rx="6" fill="var(--clab-primary, #e4e4e4)" stroke="var(--clab-ink, #252331)" stroke-width="4"/><text x="560" y="385.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Model danych</text><text x="560" y="404.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">Task, Priority</text></g>
+<line x1="170" y1="136" x2="170" y2="173" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="300" y1="174" x2="300" y2="137" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="250" y1="308" x2="250" y2="243" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="140" y1="414" x2="140" y2="377" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<line x1="360" y1="414" x2="360" y2="377" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka)"/>
+<text x="180" y="159" dominant-baseline="central" font-size="12" fill="var(--clab-ink, #252331)">zdarzenia</text>
+<text x="310" y="159" dominant-baseline="central" font-size="12" fill="var(--clab-ink, #252331)">stan</text>
+<rect x="528" y="299" width="64" height="22" rx="11" fill="var(--clab-warning, #f4c2ae)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
+<text x="560" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="var(--clab-ink, #252331)">dziś</text>
 </svg>
 <!-- /mapa-aplikacji -->
 <p>Mapa pokazuje części, z których składa się aplikacja. Każdy blok odpowiada za jedną rzecz: Ekrany pokazują dane, Baza danych je zapisuje, a Serwer dostarcza pomysły. Dziś powstaje Model danych.</p>
@@ -65,29 +65,29 @@
         <div class="block-row" style="align-items: center">
 <div>
 <!-- mapa-aplikacji: dzis=model -->
-<svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--neo-text-font, Arial, sans-serif)">
-<defs><marker id="mapa-strzalka-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<text x="340" y="22" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="var(--neo-ink, #252331)">Aplikacja: Lista zadań</text>
-<rect x="20" y="36" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="32" y="54" font-size="12" fill="var(--neo-ink, #252331)">Warstwa UI</text>
-<rect x="20" y="276" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="32" y="294" font-size="12" fill="var(--neo-ink, #252331)">Warstwa danych</text>
-<g data-blok="ekrany"><rect x="40" y="70" width="400" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="240" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Ekrany</text><text x="240" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">lista zadań, szczegóły zadania, pomysły</text></g>
-<g data-blok="nawigacja"><rect x="460" y="70" width="180" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="550" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Nawigacja</text><text x="550" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">między ekranami</text></g>
-<g data-blok="stan"><rect x="40" y="176" width="600" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="340" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Stan i logika ekranów</text><text x="340" y="217.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">klasy ViewModel</text></g>
-<g data-blok="repozytoria"><rect x="40" y="310" width="420" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="250" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Repozytoria</text><text x="250" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">jedno wejście do każdego rodzaju danych</text></g>
-<g data-blok="baza"><rect x="40" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="140" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Baza danych</text><text x="140" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">zapisane zadania, Room</text></g>
-<g data-blok="serwer"><rect x="260" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="360" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Serwer</text><text x="360" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">pomysły na zadania, Retrofit</text></g>
-<g data-blok="model"><rect x="480" y="310" width="160" height="170" rx="6" fill="var(--neo-primary, #e4e4e4)" stroke="var(--neo-ink, #252331)" stroke-width="4"/><text x="560" y="385.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Model danych</text><text x="560" y="404.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">Task, Priority</text></g>
-<line x1="170" y1="136" x2="170" y2="173" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
-<line x1="300" y1="174" x2="300" y2="137" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
-<line x1="250" y1="308" x2="250" y2="243" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
-<line x1="140" y1="414" x2="140" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
-<line x1="360" y1="414" x2="360" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
-<text x="180" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">zdarzenia</text>
-<text x="310" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">stan</text>
-<rect x="528" y="299" width="64" height="22" rx="11" fill="var(--neo-warning, #f4c2ae)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
-<text x="560" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="var(--neo-ink, #252331)">dziś</text>
+<svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--clab-text-font, Arial, sans-serif)">
+<defs><marker id="mapa-strzalka-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="340" y="22" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="var(--clab-ink, #252331)">Aplikacja: Lista zadań</text>
+<rect x="20" y="36" width="640" height="224" rx="8" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="54" font-size="12" fill="var(--clab-ink, #252331)">Warstwa UI</text>
+<rect x="20" y="276" width="640" height="224" rx="8" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="294" font-size="12" fill="var(--clab-ink, #252331)">Warstwa danych</text>
+<g data-blok="ekrany"><rect x="40" y="70" width="400" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="240" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Ekrany</text><text x="240" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">lista zadań, szczegóły zadania, pomysły</text></g>
+<g data-blok="nawigacja"><rect x="460" y="70" width="180" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="550" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Nawigacja</text><text x="550" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">między ekranami</text></g>
+<g data-blok="stan"><rect x="40" y="176" width="600" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="340" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Stan i logika ekranów</text><text x="340" y="217.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">klasy ViewModel</text></g>
+<g data-blok="repozytoria"><rect x="40" y="310" width="420" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="250" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Repozytoria</text><text x="250" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">jedno wejście do każdego rodzaju danych</text></g>
+<g data-blok="baza"><rect x="40" y="416" width="200" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="140" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Baza danych</text><text x="140" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">zapisane zadania, Room</text></g>
+<g data-blok="serwer"><rect x="260" y="416" width="200" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="360" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Serwer</text><text x="360" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">pomysły na zadania, Retrofit</text></g>
+<g data-blok="model"><rect x="480" y="310" width="160" height="170" rx="6" fill="var(--clab-primary, #e4e4e4)" stroke="var(--clab-ink, #252331)" stroke-width="4"/><text x="560" y="385.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Model danych</text><text x="560" y="404.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">Task, Priority</text></g>
+<line x1="170" y1="136" x2="170" y2="173" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
+<line x1="300" y1="174" x2="300" y2="137" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
+<line x1="250" y1="308" x2="250" y2="243" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
+<line x1="140" y1="414" x2="140" y2="377" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
+<line x1="360" y1="414" x2="360" y2="377" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-2)"/>
+<text x="180" y="159" dominant-baseline="central" font-size="12" fill="var(--clab-ink, #252331)">zdarzenia</text>
+<text x="310" y="159" dominant-baseline="central" font-size="12" fill="var(--clab-ink, #252331)">stan</text>
+<rect x="528" y="299" width="64" height="22" rx="11" fill="var(--clab-warning, #f4c2ae)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
+<text x="560" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="var(--clab-ink, #252331)">dziś</text>
 </svg>
 <!-- /mapa-aplikacji -->
 </div>
@@ -102,29 +102,29 @@
         <div class="block-row" style="align-items: center">
 <div>
 <!-- mapa-aplikacji: dzis=model -->
-<svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--neo-text-font, Arial, sans-serif)">
-<defs><marker id="mapa-strzalka-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<text x="340" y="22" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="var(--neo-ink, #252331)">Aplikacja: Lista zadań</text>
-<rect x="20" y="36" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="32" y="54" font-size="12" fill="var(--neo-ink, #252331)">Warstwa UI</text>
-<rect x="20" y="276" width="640" height="224" rx="8" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
-<text x="32" y="294" font-size="12" fill="var(--neo-ink, #252331)">Warstwa danych</text>
-<g data-blok="ekrany"><rect x="40" y="70" width="400" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="240" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Ekrany</text><text x="240" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">lista zadań, szczegóły zadania, pomysły</text></g>
-<g data-blok="nawigacja"><rect x="460" y="70" width="180" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="550" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Nawigacja</text><text x="550" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">między ekranami</text></g>
-<g data-blok="stan"><rect x="40" y="176" width="600" height="64" rx="6" fill="var(--neo-pkg-ui, #dbe7f5)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="340" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Stan i logika ekranów</text><text x="340" y="217.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">klasy ViewModel</text></g>
-<g data-blok="repozytoria"><rect x="40" y="310" width="420" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="250" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Repozytoria</text><text x="250" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">jedno wejście do każdego rodzaju danych</text></g>
-<g data-blok="baza"><rect x="40" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="140" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Baza danych</text><text x="140" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">zapisane zadania, Room</text></g>
-<g data-blok="serwer"><rect x="260" y="416" width="200" height="64" rx="6" fill="var(--neo-pkg-data, #d9eedb)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/><text x="360" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Serwer</text><text x="360" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">pomysły na zadania, Retrofit</text></g>
-<g data-blok="model"><rect x="480" y="310" width="160" height="170" rx="6" fill="var(--neo-primary, #e4e4e4)" stroke="var(--neo-ink, #252331)" stroke-width="4"/><text x="560" y="385.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--neo-ink, #252331)">Model danych</text><text x="560" y="404.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--neo-ink, #252331)">Task, Priority</text></g>
-<line x1="170" y1="136" x2="170" y2="173" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
-<line x1="300" y1="174" x2="300" y2="137" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
-<line x1="250" y1="308" x2="250" y2="243" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
-<line x1="140" y1="414" x2="140" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
-<line x1="360" y1="414" x2="360" y2="377" stroke="var(--neo-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
-<text x="180" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">zdarzenia</text>
-<text x="310" y="159" dominant-baseline="central" font-size="12" fill="var(--neo-ink, #252331)">stan</text>
-<rect x="528" y="299" width="64" height="22" rx="11" fill="var(--neo-warning, #f4c2ae)" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
-<text x="560" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="var(--neo-ink, #252331)">dziś</text>
+<svg class="mapa-aplikacji" viewBox="0 0 680 520" role="img" aria-label="Mapa aplikacji Lista zadań: warstwa UI (ekrany, nawigacja, stan i logika ekranów) nad warstwą danych (repozytoria, baza danych, serwer, model danych). Dziś: Model danych" style="display: block; width: 100%; max-width: 760px; margin: 24px auto; font-family: var(--clab-text-font, Arial, sans-serif)">
+<defs><marker id="mapa-strzalka-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="340" y="22" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="var(--clab-ink, #252331)">Aplikacja: Lista zadań</text>
+<rect x="20" y="36" width="640" height="224" rx="8" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="54" font-size="12" fill="var(--clab-ink, #252331)">Warstwa UI</text>
+<rect x="20" y="276" width="640" height="224" rx="8" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="32" y="294" font-size="12" fill="var(--clab-ink, #252331)">Warstwa danych</text>
+<g data-blok="ekrany"><rect x="40" y="70" width="400" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="240" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Ekrany</text><text x="240" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">lista zadań, szczegóły zadania, pomysły</text></g>
+<g data-blok="nawigacja"><rect x="460" y="70" width="180" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="550" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Nawigacja</text><text x="550" y="111.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">między ekranami</text></g>
+<g data-blok="stan"><rect x="40" y="176" width="600" height="64" rx="6" fill="var(--clab-accent-blue, #dbe7f5)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="340" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Stan i logika ekranów</text><text x="340" y="217.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">klasy ViewModel</text></g>
+<g data-blok="repozytoria"><rect x="40" y="310" width="420" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="250" y="332.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Repozytoria</text><text x="250" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">jedno wejście do każdego rodzaju danych</text></g>
+<g data-blok="baza"><rect x="40" y="416" width="200" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="140" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Baza danych</text><text x="140" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">zapisane zadania, Room</text></g>
+<g data-blok="serwer"><rect x="260" y="416" width="200" height="64" rx="6" fill="var(--clab-accent-green, #d9eedb)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/><text x="360" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Serwer</text><text x="360" y="457.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">pomysły na zadania, Retrofit</text></g>
+<g data-blok="model"><rect x="480" y="310" width="160" height="170" rx="6" fill="var(--clab-primary, #e4e4e4)" stroke="var(--clab-ink, #252331)" stroke-width="4"/><text x="560" y="385.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="var(--clab-ink, #252331)">Model danych</text><text x="560" y="404.5" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--clab-ink, #252331)">Task, Priority</text></g>
+<line x1="170" y1="136" x2="170" y2="173" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
+<line x1="300" y1="174" x2="300" y2="137" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
+<line x1="250" y1="308" x2="250" y2="243" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
+<line x1="140" y1="414" x2="140" y2="377" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
+<line x1="360" y1="414" x2="360" y2="377" stroke="var(--clab-ink, #252331)" stroke-width="1.5" marker-end="url(#mapa-strzalka-3)"/>
+<text x="180" y="159" dominant-baseline="central" font-size="12" fill="var(--clab-ink, #252331)">zdarzenia</text>
+<text x="310" y="159" dominant-baseline="central" font-size="12" fill="var(--clab-ink, #252331)">stan</text>
+<rect x="528" y="299" width="64" height="22" rx="11" fill="var(--clab-warning, #f4c2ae)" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
+<text x="560" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="bold" fill="var(--clab-ink, #252331)">dziś</text>
 </svg>
 <!-- /mapa-aplikacji -->
 </div>
@@ -144,10 +144,10 @@
     
       <section class="codelab-step" data-label="Rodzaje ćwiczeń" data-duration="02" data-group="Zasady">
         <div class="slide-center" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 16px">
-<div style="border: 2px solid var(--neo-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-kod" style="font-size: 1.3em; gap: 10px"><i class="material-icons">code</i><span>Kod z instrukcji</span></span><p style="margin: 16px 0 0">Kod jest podany z komentarzami. AI może wyjaśnić kod, pojęcie albo komunikat błędu.</p></div>
-<div style="border: 2px solid var(--neo-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-samodzielne" style="font-size: 1.3em; gap: 10px"><i class="material-icons">edit</i><span>Samodzielne</span></span><p style="margin: 16px 0 0">Piszesz kod na wzór podanego. AI może wyjaśnić i podpowiedzieć, co sprawdzić, ale nie podaje gotowego rozwiązania.</p></div>
-<div style="border: 2px solid var(--neo-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-ai" style="font-size: 1.3em; gap: 10px"><i class="material-icons">auto_awesome</i><span>Z AI</span></span><p style="margin: 16px 0 0">Prosisz AI o fragment kodu według karty promptu, potem czytasz go i sprawdzasz.</p></div>
-<div style="border: 2px solid var(--neo-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-wyzwanie" style="font-size: 1.3em; gap: 10px"><i class="material-icons">emoji_events</i><span>Wyzwanie</span></span><p style="margin: 16px 0 0">Ćwiczenie dla chętnych na końcu instrukcji. Z AI korzystasz tak jak w ćwiczeniu z AI.</p></div>
+<div style="border: 2px solid var(--clab-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-kod" style="font-size: 1.3em; gap: 10px"><i class="material-icons">code</i><span>Kod z instrukcji</span></span><p style="margin: 16px 0 0">Kod jest podany z komentarzami. AI może wyjaśnić kod, pojęcie albo komunikat błędu.</p></div>
+<div style="border: 2px solid var(--clab-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-samodzielne" style="font-size: 1.3em; gap: 10px"><i class="material-icons">edit</i><span>Samodzielne</span></span><p style="margin: 16px 0 0">Piszesz kod na wzór podanego. AI może wyjaśnić i podpowiedzieć, co sprawdzić, ale nie podaje gotowego rozwiązania.</p></div>
+<div style="border: 2px solid var(--clab-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-ai" style="font-size: 1.3em; gap: 10px"><i class="material-icons">auto_awesome</i><span>Z AI</span></span><p style="margin: 16px 0 0">Prosisz AI o fragment kodu według karty promptu, potem czytasz go i sprawdzasz.</p></div>
+<div style="border: 2px solid var(--clab-ink); border-radius: 12px; padding: 20px 24px"><span class="heading-label heading-label--tag heading-label--tag-wyzwanie" style="font-size: 1.3em; gap: 10px"><i class="material-icons">emoji_events</i><span>Wyzwanie</span></span><p style="margin: 16px 0 0">Ćwiczenie dla chętnych na końcu instrukcji. Z AI korzystasz tak jak w ćwiczeniu z AI.</p></div>
 </div>
       </section>
     
@@ -157,83 +157,83 @@
     
       <section class="codelab-step" data-label="Co dziś powstanie" data-duration="02" data-group="Co dziś powstanie">
         <p>Dziś powstaje model danych listy zadań i klasa, która przechowuje zadania i wykonuje na nich operacje. Aplikacja nie ma jeszcze ekranów: wynik programu widać w Logcat. Ekrany dochodzą od następnego spotkania.</p>
-<svg viewBox="0 0 1240 500" role="img" aria-label="Schemat klas: TaskManager przechowuje listę obiektów Task i udostępnia funkcje add, find, rename, remove, toggle, pending, completed, withPriority, sortedByTitle, sortedByPriority; Task ma pola id, title, priority, done i funkcje shortInfo, describe; Task ma priorytet typu Priority z wartościami LOW, MEDIUM, HIGH. Oznaczenia jak w Android Studio: V to właściwość, f to funkcja" style="display: block; width: 100%; max-width: 1300px; margin: 24px auto; font-family: var(--neo-text-font, Arial, sans-serif)">
-<defs><marker id="schemat-strzalka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--neo-ink, #252331)"/></marker></defs>
-<rect x="23" y="23" width="400" height="446" rx="10" fill="var(--neo-shadow, rgba(37,35,49,0.7))"/>
-<rect x="20" y="20" width="400" height="446" rx="10" fill="var(--neo-surface, #fffdf8)"/>
-<rect x="20" y="20" width="400" height="66" rx="10" fill="var(--neo-pkg-ui, #dbe7f5)"/>
-<rect x="20" y="70" width="400" height="16" fill="var(--neo-pkg-ui, #dbe7f5)"/>
-<rect x="20" y="20" width="400" height="446" rx="10" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="2"/>
-<text x="220" y="40" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--neo-ink, #252331)">class</text>
-<text x="220" y="65" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="var(--neo-ink, #252331)">TaskManager</text>
-<line x1="20" y1="86" x2="420" y2="86" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
+<svg viewBox="0 0 1240 500" role="img" aria-label="Schemat klas: TaskManager przechowuje listę obiektów Task i udostępnia funkcje add, find, rename, remove, toggle, pending, completed, withPriority, sortedByTitle, sortedByPriority; Task ma pola id, title, priority, done i funkcje shortInfo, describe; Task ma priorytet typu Priority z wartościami LOW, MEDIUM, HIGH. Oznaczenia jak w Android Studio: V to właściwość, f to funkcja" style="display: block; width: 100%; max-width: 1300px; margin: 24px auto; font-family: var(--clab-text-font, Arial, sans-serif)">
+<defs><marker id="schemat-strzalka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--clab-ink, #252331)"/></marker></defs>
+<rect x="23" y="23" width="400" height="446" rx="10" fill="var(--clab-shadow, rgba(37,35,49,0.7))"/>
+<rect x="20" y="20" width="400" height="446" rx="10" fill="var(--clab-surface, #fffdf8)"/>
+<rect x="20" y="20" width="400" height="66" rx="10" fill="var(--clab-accent-blue, #dbe7f5)"/>
+<rect x="20" y="70" width="400" height="16" fill="var(--clab-accent-blue, #dbe7f5)"/>
+<rect x="20" y="20" width="400" height="446" rx="10" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="2"/>
+<text x="220" y="40" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--clab-ink, #252331)">class</text>
+<text x="220" y="65" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="var(--clab-ink, #252331)">TaskManager</text>
+<line x1="20" y1="86" x2="420" y2="86" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
 <circle cx="52" cy="114" r="10" fill="#FAF5FF" stroke="#834DF0" stroke-width="1.5"/><text x="52" y="114.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#834DF0">V</text>
-<text x="70" y="114" dominant-baseline="central" font-size="19" fill="var(--neo-ink, #252331)"><tspan font-family="'Source Code Pro', Consolas, monospace">tasks</tspan>: lista zadań</text>
-<line x1="20" y1="140" x2="420" y2="140" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
+<text x="70" y="114" dominant-baseline="central" font-size="19" fill="var(--clab-ink, #252331)"><tspan font-family="'Source Code Pro', Consolas, monospace">tasks</tspan>: lista zadań</text>
+<line x1="20" y1="140" x2="420" y2="140" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
 <circle cx="52" cy="168" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="168.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="168" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">add()</text>
+<text x="70" y="168" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">add()</text>
 <circle cx="52" cy="198" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="198.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="198" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">find()</text>
+<text x="70" y="198" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">find()</text>
 <circle cx="52" cy="228" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="228.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="228" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">rename()</text>
+<text x="70" y="228" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">rename()</text>
 <circle cx="52" cy="258" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="258.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="258" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">remove()</text>
+<text x="70" y="258" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">remove()</text>
 <circle cx="52" cy="288" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="288.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="288" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">toggle()</text>
+<text x="70" y="288" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">toggle()</text>
 <circle cx="52" cy="318" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="318.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="318" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">pending()</text>
+<text x="70" y="318" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">pending()</text>
 <circle cx="52" cy="348" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="348.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="348" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">completed()</text>
+<text x="70" y="348" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">completed()</text>
 <circle cx="52" cy="378" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="378.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="378" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">withPriority()</text>
+<text x="70" y="378" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">withPriority()</text>
 <circle cx="52" cy="408" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="408.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="408" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">sortedByTitle()</text>
+<text x="70" y="408" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">sortedByTitle()</text>
 <circle cx="52" cy="438" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="52" y="438.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="70" y="438" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">sortedByPriority()</text>
-<rect x="583" y="84" width="300" height="296" rx="10" fill="var(--neo-shadow, rgba(37,35,49,0.7))"/>
-<rect x="580" y="81" width="300" height="296" rx="10" fill="var(--neo-surface, #fffdf8)"/>
-<rect x="580" y="81" width="300" height="66" rx="10" fill="var(--neo-pkg-data, #d9eedb)"/>
-<rect x="580" y="131" width="300" height="16" fill="var(--neo-pkg-data, #d9eedb)"/>
-<rect x="580" y="81" width="300" height="296" rx="10" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="2"/>
-<text x="730" y="101" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--neo-ink, #252331)">data class</text>
-<text x="730" y="126" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="var(--neo-ink, #252331)">Task</text>
-<line x1="580" y1="147" x2="880" y2="147" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
+<text x="70" y="438" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">sortedByPriority()</text>
+<rect x="583" y="84" width="300" height="296" rx="10" fill="var(--clab-shadow, rgba(37,35,49,0.7))"/>
+<rect x="580" y="81" width="300" height="296" rx="10" fill="var(--clab-surface, #fffdf8)"/>
+<rect x="580" y="81" width="300" height="66" rx="10" fill="var(--clab-accent-green, #d9eedb)"/>
+<rect x="580" y="131" width="300" height="16" fill="var(--clab-accent-green, #d9eedb)"/>
+<rect x="580" y="81" width="300" height="296" rx="10" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="2"/>
+<text x="730" y="101" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--clab-ink, #252331)">data class</text>
+<text x="730" y="126" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="var(--clab-ink, #252331)">Task</text>
+<line x1="580" y1="147" x2="880" y2="147" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
 <circle cx="612" cy="175" r="10" fill="#FAF5FF" stroke="#834DF0" stroke-width="1.5"/><text x="612" y="175.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#834DF0">V</text>
-<text x="630" y="175" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">id</text>
+<text x="630" y="175" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">id</text>
 <circle cx="612" cy="205" r="10" fill="#FAF5FF" stroke="#834DF0" stroke-width="1.5"/><text x="612" y="205.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#834DF0">V</text>
-<text x="630" y="205" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">title</text>
+<text x="630" y="205" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">title</text>
 <circle cx="612" cy="235" r="10" fill="#FAF5FF" stroke="#834DF0" stroke-width="1.5"/><text x="612" y="235.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#834DF0">V</text>
-<text x="630" y="235" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">priority</text>
+<text x="630" y="235" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">priority</text>
 <circle cx="612" cy="265" r="10" fill="#FAF5FF" stroke="#834DF0" stroke-width="1.5"/><text x="612" y="265.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#834DF0">V</text>
-<text x="630" y="265" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">done</text>
-<line x1="580" y1="291" x2="880" y2="291" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
+<text x="630" y="265" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">done</text>
+<line x1="580" y1="291" x2="880" y2="291" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
 <circle cx="612" cy="319" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="612" y="319.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="630" y="319" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">shortInfo()</text>
+<text x="630" y="319" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">shortInfo()</text>
 <circle cx="612" cy="349" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="612" y="349.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="630" y="349" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">describe()</text>
-<rect x="1013" y="205" width="210" height="180" rx="10" fill="var(--neo-shadow, rgba(37,35,49,0.7))"/>
-<rect x="1010" y="202" width="210" height="180" rx="10" fill="var(--neo-surface, #fffdf8)"/>
-<rect x="1010" y="202" width="210" height="66" rx="10" fill="var(--neo-pkg-data, #d9eedb)"/>
-<rect x="1010" y="252" width="210" height="16" fill="var(--neo-pkg-data, #d9eedb)"/>
-<rect x="1010" y="202" width="210" height="180" rx="10" fill="none" stroke="var(--neo-ink, #252331)" stroke-width="2"/>
-<text x="1115" y="222" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--neo-ink, #252331)">enum class</text>
-<text x="1115" y="247" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="var(--neo-ink, #252331)">Priority</text>
-<line x1="1010" y1="268" x2="1220" y2="268" stroke="var(--neo-ink, #252331)" stroke-width="1.5"/>
-<text x="1034" y="296" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">LOW</text>
-<text x="1034" y="326" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">MEDIUM</text>
-<text x="1034" y="356" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--neo-ink, #252331)">HIGH</text>
-<path d="M420,114 L577,114" stroke="var(--neo-ink, #252331)" stroke-width="2.5" marker-end="url(#schemat-strzalka)"/>
-<text x="498" y="92" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="bold" fill="var(--neo-ink, #252331)">przechowuje</text>
-<text x="498" y="136" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--neo-ink, #252331)">listę zadań</text>
-<path d="M880,235 L1007,235" stroke="var(--neo-ink, #252331)" stroke-width="2.5" marker-end="url(#schemat-strzalka)"/>
-<text x="944" y="213" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="bold" fill="var(--neo-ink, #252331)">ma priorytet</text>
-<text x="944" y="257" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--neo-ink, #252331)">jedna z wartości</text>
+<text x="630" y="349" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">describe()</text>
+<rect x="1013" y="205" width="210" height="180" rx="10" fill="var(--clab-shadow, rgba(37,35,49,0.7))"/>
+<rect x="1010" y="202" width="210" height="180" rx="10" fill="var(--clab-surface, #fffdf8)"/>
+<rect x="1010" y="202" width="210" height="66" rx="10" fill="var(--clab-accent-green, #d9eedb)"/>
+<rect x="1010" y="252" width="210" height="16" fill="var(--clab-accent-green, #d9eedb)"/>
+<rect x="1010" y="202" width="210" height="180" rx="10" fill="none" stroke="var(--clab-ink, #252331)" stroke-width="2"/>
+<text x="1115" y="222" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--clab-ink, #252331)">enum class</text>
+<text x="1115" y="247" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="var(--clab-ink, #252331)">Priority</text>
+<line x1="1010" y1="268" x2="1220" y2="268" stroke="var(--clab-ink, #252331)" stroke-width="1.5"/>
+<text x="1034" y="296" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">LOW</text>
+<text x="1034" y="326" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">MEDIUM</text>
+<text x="1034" y="356" dominant-baseline="central" font-size="19" font-family="'Source Code Pro', Consolas, monospace" fill="var(--clab-ink, #252331)">HIGH</text>
+<path d="M420,114 L577,114" stroke="var(--clab-ink, #252331)" stroke-width="2.5" marker-end="url(#schemat-strzalka)"/>
+<text x="498" y="92" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="bold" fill="var(--clab-ink, #252331)">przechowuje</text>
+<text x="498" y="136" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--clab-ink, #252331)">listę zadań</text>
+<path d="M880,235 L1007,235" stroke="var(--clab-ink, #252331)" stroke-width="2.5" marker-end="url(#schemat-strzalka)"/>
+<text x="944" y="213" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="bold" fill="var(--clab-ink, #252331)">ma priorytet</text>
+<text x="944" y="257" text-anchor="middle" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--clab-ink, #252331)">jedna z wartości</text>
 <circle cx="592" cy="422" r="10" fill="#FAF5FF" stroke="#834DF0" stroke-width="1.5"/><text x="592" y="422.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#834DF0">V</text>
-<text x="610" y="422" dominant-baseline="central" font-size="17" fill="var(--neo-ink, #252331)">właściwość</text>
+<text x="610" y="422" dominant-baseline="central" font-size="17" fill="var(--clab-ink, #252331)">właściwość</text>
 <circle cx="732" cy="422" r="10" fill="#FFF7F7" stroke="#DB3B4B" stroke-width="1.5"/><text x="732" y="422.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#DB3B4B">f</text>
-<text x="750" y="422" dominant-baseline="central" font-size="17" fill="var(--neo-ink, #252331)">funkcja</text>
-<text x="580" y="454" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--neo-ink, #252331)">te same znaki widać w Android Studio</text>
-<text x="580" y="476" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--neo-ink, #252331)">w podpowiedziach i w strukturze klasy</text>
+<text x="750" y="422" dominant-baseline="central" font-size="17" fill="var(--clab-ink, #252331)">funkcja</text>
+<text x="580" y="454" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--clab-ink, #252331)">te same znaki widać w Android Studio</text>
+<text x="580" y="476" dominant-baseline="central" font-size="15" opacity="0.72" fill="var(--clab-ink, #252331)">w podpowiedziach i w strukturze klasy</text>
 </svg>
       </section>
     
@@ -244,7 +244,7 @@
     
   </div>
 
-  <script type="application/json" id="codelab-config">{"etykietySlajdow":{},"etykietyNaglowkow":{"kod":{"tekst":"Kod z instrukcji","ikona":"code","tlo":"#dbe7f5","tloCiemne":"#2c4558"},"samodzielne":{"tekst":"Samodzielne","ikona":"edit","tlo":"#c6e7c9","tloCiemne":"#2f4a3b"},"ai":{"tekst":"Z AI","ikona":"auto_awesome","tlo":"#e3dcf5","tloCiemne":"#4d4170"},"wyzwanie":{"tekst":"Wyzwanie","ikona":"emoji_events","tlo":"#f4c2ae","tloCiemne":"#6b3a30"}},"tytulSprawdzenia":{"pl":"Sprawdź wynik","en":"Check the result"},"pomiarCzasu":{"maksPrzerwaMin":15,"adres":"https://marrod.dev/kursy_pomiar/zapis.php"},"rozmiarTekstu":18,"ukryjNotatkiTodo":true}</script>
+  <script type="application/json" id="codelab-config">{"etykietyNaglowkow":{"kod":{"tekst":"Kod z instrukcji","ikona":"code","tlo":"var(--clab-accent-blue)"},"samodzielne":{"tekst":"Samodzielne","ikona":"edit","tlo":"var(--clab-accent-green)"},"ai":{"tekst":"Z AI","ikona":"auto_awesome","tlo":"var(--clab-accent-purple)"},"wyzwanie":{"tekst":"Wyzwanie","ikona":"emoji_events","tlo":"var(--clab-accent-orange)"}},"tytulSprawdzenia":{"pl":"Sprawdź wynik","en":"Check the result"},"pomiarCzasu":{"maksPrzerwaMin":15,"adres":"https://marrod.dev/kursy_pomiar/zapis.php"},"rozmiarTekstu":18,"ukryjNotatkiTodo":true}</script>
   <script src="../../narzedzie/modern-prettify.js"></script>
   <script src="../../narzedzie/theme-toggle.js"></script>
   <script src="../../narzedzie/codelab.js"></script>
